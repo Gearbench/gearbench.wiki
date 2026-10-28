@@ -1,47 +1,56 @@
-"The mouse" covers the G502 X PLUS and the G305; each other mouse's section
-is here. Each of these eight is a trial. The G502 HERO has been tried on
-one, as its section says; none of the seven others has run on one yet. What
-the eight share comes first; each section then says what its model was built
-from, does and lacks. Gearbench writes the G502 HERO's onboard profile, as
-its section says, so the next three paragraphs hold for the seven others
-alone.
+For the G502 X PLUS and the G305, see [The mouse](https://github.com/gearbench/gearbench/wiki/The-mouse); each other mouse's
+section is here. Of these thirteen, the G502 HERO has been tested on one, and
+Gearbench writes its onboard profile 1, as its section says. None of the
+other twelve has been tested on one yet; Gearbench writes nothing to their
+onboard memory. What the thirteen share comes first. Each section then says
+what its model was built from, does and lacks.
 
-On each of the seven, the report rate, the stages and onboard profile 1 show
-as the mouse holds them. Writing any of them is refused with nothing written.
-The stage rows and Restore profile backup… are grayed out and say beneath
-them that Gearbench does not write that model's onboard profile until that
-is tested on this hardware. Outside host mode, so is the rate row.
-`mouse-rate`, `mouse-dpi-stages`, `mouse-enable-buttons`,
-`mouse-fallback-buttons` and `mouse-restore` answer the same. Each then says
-what stays as it is for that write: the rate or the stages as the profile
-holds them, the buttons doing what it holds outside host mode and without
-Gearbench, or the profile itself.
+The DPI row and `gearbench-ctl mouse-dpi` set the DPI live, in steps of 50.
+The DPI goes from 100 to 25600 on the G502 HERO, the G502 X LIGHTSPEED, the
+PRO X SUPERLIGHT, the G502 X, the G502 X PLUS MILLENNIUM FALCON, the G502
+LIGHTSPEED, the PRO WIRELESS and the G903 LIGHTSPEED HERO, and from 200 to
+8000 on the G203 LIGHTSYNC. On the PRO X SUPERLIGHT 2 models and the PRO X2
+SUPERSTRIKE, they set it in host mode alone, as their sections say. The
+daemon puts back the DPI you chose when a wired one is plugged in again, and
+when a wireless one is switched on again or moves between its receiver and
+its cable.
 
-In host mode, the default, the Report rate row and `mouse-rate` set the rate
-live instead, and a loaded game profile's own stages and rate apply (see
-[Host mode](https://github.com/gearbench/gearbench/wiki/The-mouse#host-mode)). With host mode off, a mouse's buttons do what the onboard
-profile it runs gives them.
+On the twelve, in host mode (the default), the Report rate row and
+`mouse-rate` set the rate live; writing it to profile 1 is refused (below).
+With host mode on and a game profile loaded, the stage and rate rows stay
+on. They, `mouse-dpi-stages` and `mouse-rate` then edit that profile's own
+stages and rate, which apply in host mode (see [Stages and rate per game
+profile](https://github.com/gearbench/gearbench/wiki/The-mouse#stages-and-rate-per-game-profile)). With host mode off, a mouse's buttons do what the onboard profile
+it runs gives them.
 
-Gearbench never switches one of the seven to profile 1, since whether that
-switch stays in the mouse's memory is not known yet. The mouse keeps the profile it
-runs, and `gearbench-ctl mouse` says so when that is another.
+On each of the twelve, the report rate, the stages and onboard profile 1 show
+as the mouse holds them. Writing any of them is refused with nothing sent.
+The stage rows, Programmable buttons and Profile backup are grayed out. The
+DPI stages and Onboard profile 1 groups say writes to profile 1 wait for a
+test on this model. Outside host mode, the rate row is grayed out too and
+says the rate is set live in host mode only. `mouse-rate`,
+`mouse-dpi-stages`, `mouse-enable-buttons`, `mouse-fallback-buttons` and
+`mouse-restore` refuse the same way. Each then says what stays as it is for
+that write: the rate or the stages as the profile holds them, the buttons
+doing what it holds outside host mode and without Gearbench, or the profile
+itself.
 
-On the G502 HERO, the G502 X LIGHTSPEED, the PRO X SUPERLIGHT, the G502 X,
-the G502 X PLUS MILLENNIUM FALCON and the G502 LIGHTSPEED, the DPI row and
-`gearbench-ctl mouse-dpi` set the DPI live, from 100 to 25600 in steps of 50.
-The daemon puts back the DPI you chose when a wired one is plugged in again,
-and when a wireless one is switched on again or moves between its receiver
-and its cable.
+Gearbench never switches one of the twelve to profile 1, since whether that
+switch stays in the mouse's memory is not known yet. The mouse keeps the
+profile it runs, and `gearbench-ctl mouse` says so when that is another.
 
-On the G502 HERO and the G502 X, the udev rule grants the interface that
-carries the mouse's control protocol. That interface also carries the
-keystrokes the mouse sends for a button its onboard profile binds to a key.
-A program you run can read those keystrokes there.
+On the G502 HERO, the G502 X and the G203 LIGHTSYNC, the udev rule grants the
+interface that carries the mouse's control protocol. That interface also
+carries the keystrokes the mouse sends for a button its onboard profile binds
+to a key; a program you run can read them there. Going by the kernel's
+source, a mouse's own node behind its receiver carries them too. "The udev
+rules" says how to limit these grants to one group's accounts on a machine
+several people use.
 
 ## The G502 HERO
 
-The G502 HERO was built from published logs of the mouse, and tried on a
-G502 SE HERO on 2026-10-17 and, its lighting included, on 2026-10-18. It
+The G502 HERO was built from published logs of the mouse, and tested in part
+on a G502 SE HERO on 2026-10-17 and, its lighting included, on 2026-10-18. It
 attaches on its cable alone. Its tab has the mouse's group, the DPI and
 Report rate rows, the DPI stages, Lighting, Buttons and Onboard profile 1.
 
@@ -54,11 +63,13 @@ color or an effect, it shows the lighting its onboard profile holds. Until
 then, Gearbench sends it nothing for its lighting, after a replug or a
 resume too. The one exception is a release as it connects, in case a daemon
 that crashed still held its lighting. The first color or effect set for it,
-or color sync turned on, hands its lighting to Gearbench. When no color or
-effect has been set for it since the daemon started, color sync turned off
-gives it its own lighting back. The Lighting group says under its title
-which of the two the mouse shows, and `gearbench-ctl status` says it under
-its `mouse:` line.
+or its Follow switch turned on, hands its lighting to Gearbench. When no
+color or effect has been set for it since the daemon started, its Follow
+switch turned off gives it its own lighting back. So does Show its own lighting under
+Lighting, or `gearbench-ctl mouse-effect --release`, which also forgets the
+color or effect set for it. The Lighting group says under its title which
+of the two the mouse shows, and `gearbench-ctl status` says it under its
+`mouse:` line.
 
 Its onboard profile 1 is written as the G502 X PLUS's is: the stages, the
 default and shift stage and Use factory stages…, the report rate, Write
@@ -67,11 +78,11 @@ backed up. The stage write was tested on the hardware on 2026-10-21, a
 stage changed and put back, with a replug between; the others have not run
 on it yet.
 Enable… is not offered on it, and `gearbench-ctl mouse-enable-buttons` is
-refused with nothing written: Gearbench reads its buttons in host mode
+refused with nothing sent: Gearbench reads its buttons in host mode
 alone, so enabled they would do nothing outside it. Found on another
 profile, it is switched back to profile 1, as the G502 X PLUS is. Its
 factory stages are 1200, 2400, 3200 and 6400, default
-2400, shift 1200, on the G502 SE HERO Gearbench was tried on.
+2400, shift 1200, on the G502 SE HERO Gearbench was tested on.
 
 Each color and effect is sent for the mouse's working memory alone, which a
 replug clears. Unplugged and plugged in again while Gearbench was stopped, a
@@ -82,8 +93,8 @@ In host mode, G4 to G9 reach Gearbench through the mouse's button reports
 and take their bindings, as on the G502 X PLUS. The G502 HERO's buttons are
 G4 and G5 on the side, G6 the sniper button in front of them, G7 and G8 the
 DPI buttons beside the left button, and G9 behind the wheel. The wheel tilts
-scroll sideways, the daemon making each notch. None of this has run on a
-G502 HERO yet. With host mode off, the Buttons group shows what profile 1
+scroll sideways, the daemon making each notch. None of this has been tested
+on a G502 HERO yet. With host mode off, the Buttons group shows what profile 1
 gives the buttons, its rows grayed out. When the mouse leaves host mode, at
 the switch or when the daemon stops, its firmware writes its running
 profile's two lighting records, unchanged, into its own settings memory.
@@ -91,7 +102,8 @@ profile's two lighting records, unchanged, into its own settings memory.
 If another program that drives these devices never wrote to the mouse, its
 profile 1 may be blank, which fails its CRC. Gearbench then writes nothing
 over it and does not switch the mouse to it. With no backup of it to
-restore, RECOVERY in gearbench-ctl(1) writes the factory copy back.
+restore, RECOVERY in `man gearbench-ctl` says how to write the factory
+copy back.
 
 ## The G502 X LIGHTSPEED
 
@@ -112,8 +124,8 @@ features and G HUB's description of it. It attaches through its LIGHTSPEED
 receiver and on its cable. It has five buttons and no lighting you can set.
 So its tab has the mouse's group with the battery, the DPI and Report rate
 rows, the DPI stages, Buttons and Onboard profile 1, with no Lighting group.
-`mouse-color` and `mouse-effect` say it has no lighting, and color sync
-leaves it as it is.
+`mouse-color` and `mouse-effect` say it has no lighting, and it does not
+follow the keyboard.
 
 In host mode, the default, its side buttons, G4 and G5, reach Gearbench and
 take their bindings, back and forward unless you bind them to something
@@ -121,9 +133,6 @@ else. The left, right and middle buttons work as any mouse's.
 
 When the DPI is one of its stages, the mouse's DPI indicator light takes the
 stage's color: yellow, white, orange, pink and purple, stage 1 first.
-Outside host mode the rate cannot be set, since while it runs its onboard
-profile the mouse refuses a rate sent to it and takes one from that profile
-alone.
 
 ## The G502 X
 
@@ -148,8 +157,8 @@ Its Lighting group, `gearbench-ctl mouse-color`, `mouse-effect` and
 `mouse-sync` drive its lights as the G502 X PLUS's, each write for the
 mouse's working memory alone. So, switched off and on while Gearbench is
 stopped, the mouse should show the lighting its onboard profile holds again.
-That has not been checked on one yet, and `gearbench-ctl status` says its
-lighting is under test until it has. Its two signature effects, which on the
+That has not been tested on one yet, and `gearbench-ctl status` says its
+lighting is not yet tested until it has. Its two signature effects, which on the
 G502 X PLUS are snipe-pulse and neural-wave, are its own animations.
 Gearbench names them as G HUB does, Millennium Falcon: `millennium-falcon`
 for the one G HUB offers and `millennium-falcon-inactive` for the one it
@@ -165,25 +174,25 @@ stages, Lighting, Buttons and Onboard profile 1.
 
 Its two zones, the primary zone and the logo, take colors and effects as the
 G502 HERO's do: static, breathe, cycle and disabled, each for the mouse's
-working memory alone. The mouse shows its own lighting until it is given
-one. Going by the firmware of the PRO WIRELESS, whose lighting answers the
-same, a color sent while Gearbench does not hold the lighting is stored in
-the mouse. The mouse lets go of that hold when its power state changes, as
-when it goes to sleep. So Gearbench takes hold of the lighting again right
-before each color or effect it sends. `gearbench-ctl status` says its
-lighting is under test.
+working memory alone. The mouse shows its own lighting until it is given a
+color or an effect. Going by the firmware of the PRO WIRELESS, whose
+lighting answers the same, a color sent while Gearbench does not hold the
+lighting is stored in the mouse. The mouse lets go of that hold when its
+power state changes, as when it goes to sleep. So Gearbench takes hold of
+the lighting again right before each color or effect it sends, and sends it
+only once the mouse has answered that. `gearbench-ctl status` says its
+lighting is not yet tested.
 
 The mouse reports only its voltage, and the Battery row's percentage comes
 from G HUB's curves for its cell. While it charges, the percentage climbs to
-66 % at 4.19 V, just under the 4.20 V the charger holds until the cell is
+66% at 4.19 V, just under the 4.20 V the charger holds until the cell is
 full. From there it reads "charging, nearly full" with no number.
 
 In host mode, the default, its G4 to G9 and wheel tilts work as the G502
 HERO's, G6 the sniper button. Without Gearbench, its G9 shows the battery
-level. Outside host mode the rate cannot be set, since while it runs its
-onboard profile the mouse refuses a rate sent to it. Through its receiver,
-as on the G502 X PLUS, a setup puts back the wheel's high resolution (see
-[Asleep or switched off](https://github.com/gearbench/gearbench/wiki/The-mouse#asleep-or-switched-off)). Its cable has no high-resolution wheel to keep.
+level. Through its receiver, as on the G502 X PLUS, a setup puts back the
+wheel's high resolution (see [Asleep or switched off](https://github.com/gearbench/gearbench/wiki/The-mouse#asleep-or-switched-off)). Its cable has no
+high-resolution wheel to keep.
 
 ## The PRO WIRELESS
 
@@ -220,13 +229,13 @@ effects the mouse reports: static, breathe, cycle and disabled, each for the
 mouse's working memory alone. Holding its lighting also hands the mouse's
 power saving to Gearbench, which puts no mouse to sleep. So, as on the G502
 HERO, Gearbench takes the lighting only once the mouse is given a color or
-an effect, or color sync is turned on. Until then the mouse is sent nothing
+an effect, or its Follow switch is turned on. Until then the mouse is sent nothing
 for its lighting but one release when it connects, and it dims and sleeps on
 its own. The Lighting group says under its title which lighting it shows. A
 color is each zone's static effect: the mouse has no per-key lighting.
 Whether the mouse still dims and goes to sleep on its own while Gearbench
-holds its lighting has not been checked. `gearbench-ctl status` says its
-lighting is under test.
+holds its lighting has not been tested. `gearbench-ctl status` says its
+lighting is not yet tested.
 
 Its buttons are G4 and G5 on the left side, G6 and G7 on the right side, and
 G8 and G9, its DPI down and up buttons. Which DPI button has which printed
@@ -238,10 +247,82 @@ button does nothing in host mode, where no onboard profile runs, and has no
 binding. With host mode off, the Buttons group shows what profile 1 gives
 the buttons, grayed out.
 
-As on the G502 LIGHTSPEED (see [The G502 LIGHTSPEED](#the-g502-lightspeed)), its DPI is set live
-and put back, and its report rate is set live in host mode alone. Its
-battery reads as the G502 LIGHTSPEED's does, from G HUB's curves for its own
-cell. It reads "charging, nearly full" from 4.18 V, at 86 %, just under the
-4.198 V where its charging curve ends at 88 %. Through its receiver, as on
+Its battery reads as the G502 LIGHTSPEED's does, from G HUB's curves for its
+own cell. It reads "charging, nearly full" from 4.18 V, at 86%, just under the
+4.198 V where its charging curve ends at 88%. Through its receiver, as on
 the G502 X PLUS, a setup puts back the wheel's high resolution. On its
 cable, the kernel leaves the wheel in low resolution, which Gearbench keeps.
+
+## The PRO X SUPERLIGHT 2, DEX and 2c
+
+The PRO X SUPERLIGHT 2, the PRO X SUPERLIGHT 2 DEX and the PRO X
+SUPERLIGHT 2c were built from published listings and logs of their features
+and G HUB's description of them; their firmware cannot be read. No source
+lists the 2c's features, so all of them are taken to be the SUPERLIGHT 2's.
+The PRO X SUPERLIGHT 2 SE has the SUPERLIGHT 2's ids and shows under that
+name. Each attaches through its LIGHTSPEED receiver and on its cable. Each
+has five buttons and no lighting you can set, so its tab has the mouse's
+group with the battery, the DPI and Report rate rows, the DPI stages,
+Buttons and Onboard profile 1, with no Lighting group. `mouse-color` and
+`mouse-effect` say it has no lighting, and it does not follow the keyboard.
+
+These mice take a DPI and a report rate from Gearbench in host mode alone,
+the default. With host mode off, the mouse runs the DPI and the rate of the
+onboard profile it runs: `mouse-dpi` and the DPI row say the mouse refused
+the DPI outside host mode, the Report rate row is grayed out, and the
+daemon puts back no DPI. In host mode its side buttons, G4 and G5, reach
+Gearbench and take their bindings, back and forward unless you bind them to
+something else.
+
+The DPI goes from 100 to 32000, or to 44000 on later firmware, in steps that
+grow with it, as the published logs list them: steps of 1 up to 200, 2 up to
+500, 5 up to 1000, 10 up to 2000, 20 up to 5000, 50 up to 10000, 100 up to
+20000, 125 up to 32000 and 200 up to 44000. A DPI between two steps snaps to
+the nearer. The
+DPI row's tooltip gives the range with its finest and its coarsest step, and
+a click on its + or - moves the DPI by the coarsest.
+The mouse's lift-off distance stays as the mouse holds it. The mice list
+report rates up to 2000 Hz, or 8000 Hz on later firmware; Gearbench sets
+125 to 1000 Hz. When the DPI is one of its stages, the DPI indicator light
+takes the stage's color, by G HUB's description: white, orange, green,
+yellow and pink, stage 1 first.
+
+The receiver can pair a second device. Pair nothing else to it: going by
+the kernel's source, a keyboard paired after the mouse could type on the
+mouse's node, which the udev rule opens to the programs you run.
+
+## The PRO X2 SUPERSTRIKE
+
+The PRO X2 SUPERSTRIKE was built from a published listing of its features
+and G HUB's description of it. It lists the PRO X SUPERLIGHT 2's features
+and its main buttons' tuning, and attaches on the same kind of receiver and
+on its cable. Gearbench drives it as the PRO X SUPERLIGHT 2 (see [The PRO X
+SUPERLIGHT 2, DEX and 2c](#the-pro-x-superlight-2-dex-and-2c)): the battery, G4 and G5, and in host mode alone
+the DPI, to 44000 by retailers' figures, and the report rate. Its own
+settings, the main buttons' actuation point, rapid trigger and click
+haptics, are not set yet: they stay as the mouse holds them, and wait for a
+device report from one (see [Reporting a device](https://github.com/gearbench/gearbench/wiki/Reporting-a-device)), which reads them.
+
+## The G203 LIGHTSYNC
+
+The G203 LIGHTSYNC was built from a published listing of its features,
+published logs of two units and G HUB's description of it. The G102
+LIGHTSYNC is the same mouse under another name and shares its ids: it shows
+as the G203 LIGHTSYNC. It attaches on its cable alone and has no battery.
+Its tab has the mouse's group with the DPI and Report rate rows, the DPI
+stages, Lighting, Buttons and Onboard profile 1.
+
+Its Lighting group, `gearbench-ctl mouse-color`, `mouse-effect` and
+`mouse-sync` drive its lights the way they drive the G502 X PLUS's: a color
+sets the logo zone and its three lights, each for the
+mouse's working memory alone, and the effects are the ones the mouse
+reports. As on the G502 HERO, Gearbench takes the lighting only once the
+mouse is given a color or an effect, or its Follow switch is turned on; until then
+the mouse shows its own. The Lighting group says under its title which
+lighting it shows. `gearbench-ctl status` says its lighting is not yet tested.
+
+Its buttons are G4 and G5 on the left side and G6, the DPI button behind the
+wheel. In host mode, the default, they reach Gearbench at their own
+defaults: back, forward, and the DPI cycle through the stages, from the last
+round to the first, with a DPI notice. With host mode off, the Buttons group
+shows what profile 1 gives the buttons, grayed out.

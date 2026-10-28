@@ -1,33 +1,40 @@
-![The Macros tab](https://github.com/gearbench/gearbench/raw/v1.1.0/docs/images/macros.png)
+![The Macros tab: a macro of keys, a click and a line of text](https://github.com/gearbench/gearbench/raw/v1.2.0/docs/images/macros.png)
 
 A G key or a mouse button bound to `macro:NAME` runs a macro: a list of
-steps, kept as one JSON file per macro in `~/.config/gearbench/macros/`. A
-file that cannot be read costs only that macro, and the Macros tab lists it
-in a dimmed row, with the reason. Two files can hold one name, compared as
-game profile names are (see [Game profiles](https://github.com/gearbench/gearbench/wiki/Game-profiles)), as when a file manager makes
-a copy. The file named for the macro is read (`spam.json` for Spam), or
-else the first by file name, and the other is listed dimmed, naming the
-file read instead.
+steps, kept as one JSON file per macro in `~/.config/gearbench/macros/`.
 
-A macro file edited by hand runs as edited at the next press. Until a
-reload (see [Settings files](https://github.com/gearbench/gearbench/wiki/Settings-files)), the daemon refuses to save over it, rename it or
-delete it; a file deleted by hand holds no edit to keep, so saving the macro
-writes it again. Saving a new macro under the name of a file added by hand
-since the Macros tab read its list is refused; the tab reads the list again
-and asks whether to replace that macro, as it does for a name already
-listed. Once a reload, from the window or `gearbench-ctl reload`, has read
-an edit, the editor shows the open macro as its file holds it. If the editor
-has unsaved changes, it keeps them, says the file changed, and Save writes
-them over it.
-
-The Macros tab has the list of macros on the left, with New and Delete, and
+The Macros tab has the list of macros on the left, with New and Delete…, and
 one macro's editor on the right: its Name and Repeat rows and its Steps.
 Pick a step type from the dropdown and press Add, or press Record…. A Key,
 Key down or Key up step has Change… to pick another key; the other steps are
-edited on their rows. Each step moves up or down with its arrows, and its
-trash button removes it. Each macro in the list says which keys and buttons
-run it, and in which profile, and deleting a macro names them. Play and Save
-stay in a bar at the bottom.
+edited on their rows. A step's menu, at the row's end, has Move up, Move
+down and Remove. Drag a step by its handle, at the row's start, onto another
+row to take that row's place. Undo, on the message that says a step was
+removed, puts it back if the macro is below the 64-step limit and no step
+has been removed, moved or replaced since. Opening a macro, New and a
+recording replace the steps. Each macro in the list says which keys and
+buttons run it, and in which profile; deleting a macro names them. While
+`config.json` cannot be read, the daemon may hold bindings the window does
+not. A macro the window finds bound to no key or button then says nothing of
+which run it, and deleting it says only that the file is removed. Run and
+Save stay in a bar at the bottom.
+
+A file that cannot be read costs only that macro, and the Macros tab lists it
+in a dimmed row, with the reason. Two files can hold one name, compared as
+game profile names are (see [Game profiles](https://github.com/gearbench/gearbench/wiki/Game-profiles)), as when a file manager makes
+a copy. Then the file named for the macro is read (`spam.json` for Spam), or
+else the first by file name; the other is listed dimmed, naming the file
+read instead.
+
+A macro file edited by hand runs as edited at the next press. Until a
+reload, the daemon refuses to save over it, rename it or delete it (see
+[Settings files](https://github.com/gearbench/gearbench/wiki/Settings-files)). Saving a new macro under the name of a file added by hand
+since the Macros tab read its list is refused. The tab then reads the list
+again and asks whether to replace that macro, as it does for a name already
+listed. Once a reload, from the window or `gearbench-ctl reload`, has read
+an edit, the editor shows the open macro as its file holds it. If the editor
+has unsaved changes, it keeps them and says the file changed; Save writes
+them over it.
 
 ## Steps
 
@@ -67,10 +74,12 @@ Nothing stays held when a macro stops. The daemon releases what the macro
 pressed, in reverse order, when:
 
 - the macro ends, a While held one at the end of the pass in progress when
-  its key comes up, or it is toggled off;
+  its key or button comes up, or it is toggled off;
 - another macro takes over;
-- the keyboard or mouse that started it is unplugged or moves between its
-  receiver and its cable, or the daemon stops;
+- the keyboard, mouse or headset that started it is unplugged, or the daemon
+  stops;
+- the keyboard or mouse that started it moves between its receiver and its
+  cable;
 - the mouse that started it is switched off or goes out of range, or the
   keyboard that started a While held macro does;
 - the Host mode switch is turned on or off, for a macro started by a button
@@ -103,7 +112,7 @@ delay added by hand starts at 50 ms too.
 Text steps send key codes, so what they type depends on your keyboard
 layout; they assume US ANSI. A text step takes only what that layout types:
 letters, digits, its punctuation, space, tab and newline. Any other
-character is refused when the macro is saved; in the window, Save and Play
+character is refused when the macro is saved; in the window, Save and Run
 say which step by the number on its row. The pack and G HUB imports, in the
 window and on the command line, show a newline in a text step as ⏎ and a
 tab as ⇥.
@@ -112,13 +121,14 @@ tab as ⇥.
 
 The Repeat row, `repeat` in the file, is Once (`once`), While held
 (`while_held`) or Toggle (`toggle`). A While held macro starts again at the
-end of each pass until its key comes up, then stops at the end of the pass
-in progress. A Toggle macro starts at one press and runs until the same key
-is pressed again, even if its file was deleted, broken or renamed by hand
-after it started. A pass starts at least 50 ms after the previous one
-started, so a macro with no delay in it repeats 20 times a second. End a
-repeating macro with a delay longer than 0 ms, or a game may read a release
-and the next press as no release at all; the editor warns when it does not.
+end of each pass until its key or mouse button comes up, then stops at the
+end of the pass in progress. A Toggle macro starts at one press and runs
+until the same key or button is pressed again, even if its file was deleted,
+broken or renamed by hand after it started. A pass starts at least 50 ms
+after the previous one started, so a macro with no delay in it repeats 20
+times a second. End a repeating macro with a delay longer than 0 ms, or a
+game may read a release and the next press as no release at all; the editor
+warns when it does not.
 
 One macro runs at a time: a new press cancels the one running. A toggled
 macro has no key held down, so `gearbench-ctl status` names the macro
@@ -130,56 +140,58 @@ text step, 60 s in a delay, and 50 ms between the starts of two passes.
 
 No macro starts while the screen is locked or blank, or while the machine is
 about to suspend. The journal says why a macro stopped or did not start, and
-Play and `macro-run` are refused with the reason. A G key bound to a key
+Run and `macro-run` are refused with the reason. A G key bound to a key
 still works while the screen is locked.
 
 While your session is not the one on the screen, after Switch User or
 Ctrl+Alt+F3, no macro starts, no G key or mouse button binding types,
 `back` and `forward` included, and the wheel tilt of a mouse in host mode
-scrolls nothing: they would reach the other session. A G915 TKL's F1
-to F12 type their own keys there, from the keyboard's own profile. Switching
+scrolls nothing: they would reach the other session. A G915 TKL's or PRO X
+TKL's F1 to F12 type their own keys there, from the keyboard's onboard profile. Switching
 away stops a running macro and lets go of held keys. The journal notes when the
-session goes inactive and when it comes back. It names the keys pressed in
-between only with `--verbose`, since they belong to whoever has the screen.
-To follow a lock, a blank, a suspend or a switch to another session, the
-daemon needs `python3-gi`; without it, none of the four stops or refuses
-anything.
+session goes inactive and when it comes back. The keys pressed in between
+belong to whoever has the screen, so only `gearbench-ctl daemon --verbose`,
+the daemon run in a terminal, names them. To follow a lock, a blank, a
+suspend or a switch to another session, the daemon needs `python3-gi`;
+without it, none of the four stops or refuses anything.
 
 ## Editing and saving
 
-New opens a macro named "New macro", set to Once and with no steps, and Save
-refuses until it has a step. Choosing another macro, pressing New or closing
+New opens a macro named "New macro", set to Once and with no steps, and Run
+and Save are grayed out until it has a step. Choosing another macro, pressing New or closing
 the window with unsaved changes asks first. Save writes the open macro
 without asking, and asks only when its name belongs to another macro. Names
 match the way the files are named, so "my macro" belongs to "My Macro".
 Changing the name and saving renames the macro, and every binding that names
-it follows, except in a file changed on disk, one that would not load or one
+it follows, except in a file changed on disk, one that could not be read or one
 whose save failed: that file keeps the old name, with a warning in the
 journal. A name cannot hold a control character, such as ESC, and a file
-whose macro's name holds one, or runs past 1,000 characters, does not load;
+whose macro's name holds one, or runs past 1,000 characters, cannot be read;
 the white space at a name's two ends is cut off first. A save the daemon
 refuses stays in the editor, unsaved, with the reason. While a save or a
-delete is on its way, the list, New, Delete and Save are grayed out. One the
+delete is on its way, the list, New, Delete… and Save are grayed out. One the
 daemon does not answer keeps them grayed out until the daemon answers a
 request sent after it, or that one goes unanswered too. The macro files are
 then read, and a toast says whether the save or the delete went through, or
-that the files could not be read.
+that the files could not be read. When the `macros` folder cannot be listed,
+that save or delete gets no toast, and the tab shows the folder as one
+dimmed row.
 
-## Playing a macro
+## Running a macro
 
-Play runs the macro in the editor, unsaved changes included, 3 s after the
+Run starts the macro in the editor, unsaved changes included, 3 s after the
 click. A macro types wherever the focus is, and the 3 s are the time to click
 into the window it is meant for. Nothing is saved. A banner counts down, then
 says the macro is running, with Stop. The same banner is up whenever a macro
 runs, whatever started it, and its Stop stops any of them.
 
-A played macro has no key held down, so Once and While held run one pass,
+A macro run this way has no key held down, so Once and While held run one pass,
 and Toggle runs until it is stopped: by Stop, `gearbench-ctl macro-stop`,
 another macro, a save or delete of it, a lock, a blank, a suspend, a switch
 to another session, or the daemon stopping. Rebinding a key or switching
 profile leaves it running.
 
-`gearbench-ctl macro-run NAME` plays a saved macro the same way, and `--delay
+`gearbench-ctl macro-run NAME` runs a saved macro the same way, and `--delay
 SECONDS` sets the wait, from 0 (none) to 60. The daemon counts down, so
 the prompt comes back at once, and `gearbench-ctl status` shows the
 countdown on its `macro` line. `macro-stop` cancels the countdown too. With
@@ -187,8 +199,13 @@ no delay, or with the terminal still in front, the macro types into the
 terminal.
 
 A desktop shortcut for `gearbench-ctl macro-stop` stops a runaway macro
-whatever has the focus. In GNOME, add it under Settings, Keyboard, View and
-Customize Shortcuts, Custom Shortcuts, or from a terminal:
+whatever has the focus. Give the shortcut Shift and no other modifier: the
+modifier you hold applies to the keys the macro is typing, and with Ctrl,
+Alt or Super held they act as shortcuts (Super with a typed `l` locks the
+screen). In GNOME, add it under Settings, Keyboard, View and Customize
+Shortcuts, Custom Shortcuts, or from a terminal with the commands below. The
+first `gsettings set` in them replaces the list of custom shortcuts; if you
+have others, add the path in `P` to the list instead:
 
 ```
 P=/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/gearbench-macro-stop/
@@ -198,12 +215,6 @@ gsettings set "$S" name 'Gearbench: stop the running macro'
 gsettings set "$S" command "$(command -v gearbench-ctl) macro-stop"
 gsettings set "$S" binding '<Shift>Pause'
 ```
-
-The first `gsettings set` replaces the list of custom shortcuts; if you have
-others, add the path to the list instead. Give the shortcut Shift and no
-other modifier: the modifier you hold applies to the keys the macro is
-typing, and with Ctrl, Alt or Super held they act as shortcuts (Super with a
-typed `l` locks the screen).
 
 ## Recording a macro
 
@@ -241,7 +252,8 @@ the dialog is recorded.
   click. A second finger is ignored.
 - A key held when the keyboard focus leaves the dialog, for another window
   or the overview, is recorded as released at that moment, since its real
-  release goes where the focus went.
+  release goes where the focus went. A modifier pressed on its own, with
+  nothing recorded since, is left out.
 - Whatever is still held at Stop gets its release at the end. The recording
   keeps room for those releases, and the dialog says when it stops at the
   64-step limit. A modifier pressed on its own, with nothing recorded since,
@@ -255,5 +267,5 @@ if the editor holds any steps. A recording with no steps replaces nothing: a
 toast says Nothing was recorded and the editor keeps its steps. Nothing is
 written until Save, so you can correct the delays or delete a stray click
 first. Cancel and Escape throw the recording away; Escape itself is never
-recorded. A key still held as the dialog closes does nothing in the window
-until you let go of it.
+recorded. A key still held as the dialog opens or closes does nothing until
+you let go of it: Space held on Record… is not recorded.

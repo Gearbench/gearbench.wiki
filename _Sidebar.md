@@ -12,12 +12,15 @@
 
 - [The window](https://github.com/gearbench/gearbench/wiki/The-window)
 - [The keyboard](https://github.com/gearbench/gearbench/wiki/The-keyboard)
+- [Keyboard models](https://github.com/gearbench/gearbench/wiki/Keyboard-models)
 - [Game profiles](https://github.com/gearbench/gearbench/wiki/Game-profiles)
 - [Macros](https://github.com/gearbench/gearbench/wiki/Macros)
 - [The mouse](https://github.com/gearbench/gearbench/wiki/The-mouse)
 - [Mouse models](https://github.com/gearbench/gearbench/wiki/Mouse-models)
 - [The headset](https://github.com/gearbench/gearbench/wiki/The-headset)
 - [The Logitech G432](https://github.com/gearbench/gearbench/wiki/The-Logitech-G432)
+- [The Astro A50 X and A50 Gen 5](https://github.com/gearbench/gearbench/wiki/The-Astro-A50-X-and-A50-Gen-5)
+- [The PRO X 2, G522 and G325 LIGHTSPEED](https://github.com/gearbench/gearbench/wiki/The-PRO-X-2,-G522-and-G325-LIGHTSPEED)
 - [Spatial sound](https://github.com/gearbench/gearbench/wiki/Spatial-sound)
 
 **Around the desktop**
@@ -38,4 +41,5 @@
 **Help and background**
 
 - [Troubleshooting](https://github.com/gearbench/gearbench/wiki/Troubleshooting)
+- [Reporting a device](https://github.com/gearbench/gearbench/wiki/Reporting-a-device)
 - [Why and how we built it](https://github.com/gearbench/gearbench/wiki/Why-and-how-we-built-it)

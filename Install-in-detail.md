@@ -1,5 +1,22 @@
 Gearbench is made for Ubuntu 26.04 with GNOME 50 on Wayland. It needs Python
-3.14 and a kernel with uinput.
+3.14 and a kernel with uinput. Both ways of installing put in udev rules that
+let any program you run open each supported device and `/dev/uinput`. On
+some models a node they open also carries what you type (see [The udev
+rules](https://github.com/gearbench/gearbench/wiki/The-udev-rules)).
+
+On a GNOME other than 50, the Gearbench focus extension, marked for GNOME 50
+alone, does not run, so game profiles follow only X11 windows. On another
+desktop:
+
+- game profiles follow only X11 windows, or with no X server the running
+  programs
+- the lights go off at a lock only where the desktop sets logind's lock
+  hint, and before the unlock only a G, M or MR key brings them back
+- a mouse that follows the keyboard stays lit while the keyboard dims
+- the tray icon shows only where the desktop has a tray
+
+See [Following the game in front](https://github.com/gearbench/gearbench/wiki/Game-profiles#following-the-game-in-front), [Idle, lock and suspend](https://github.com/gearbench/gearbench/wiki/Idle,-lock-and-suspend) and [The tray
+icon](https://github.com/gearbench/gearbench/wiki/The-tray-icon).
 
 Install it one way, the Debian package or `install.sh` from a git checkout,
 never both. The checkout's service file and launcher would shadow the
@@ -7,11 +24,11 @@ package's, so `install.sh` refuses while the package is installed. A udev
 rule that a checkout install left in `/usr/local/lib/udev/rules.d/` takes
 the place of the package's rule of the same name. The package warns about
 each one and never deletes them. After `apt remove` they keep granting
-access, and `./install.sh --uninstall` in that checkout removes them.
+access; `./install.sh --uninstall` in that checkout removes them.
 
 Run no other program that drives these devices alongside Gearbench: two
 programs with one device open each read the other's replies. When the daemon
-finds one it knows running, `gearbench-ctl status` and a banner in the window
+recognizes one running, `gearbench-ctl status` and a banner in the window
 say so and what to do (see [Banners and messages](https://github.com/gearbench/gearbench/wiki/The-window#banners-and-messages)).
 
 ## The Debian package
@@ -30,10 +47,17 @@ group and installs the udev rules (see [The udev rules](https://github.com/gearb
 devices already plugged in. The user service starts at once in each desktop
 session already open, and with each graphical login after that.
 
+Each supported mouse gets an entry in the system's hardware database, in
+`/usr/lib/udev/hwdb.d/`, so its pointer moves at the DPI Gearbench sets.
+Without it the desktop slows some models down, the G502 HERO among them. A
+mouse plugged in during the install moves at the new speed once you plug it
+in again or restart the machine.
+
 The package also carries the window's desktop entry and icons, the man page,
-the README, this guide and the headsets' audio profiles. The audio profiles
-list the A50's Game and Chat as two outputs and give the G432 one output
-with its own volume. They are an ALSA profile set in
+the README, this guide, SECURITY.md and the headsets' audio files. The audio files
+list the A50's and the A50 X's Game and Chat as two outputs, give the G432
+one output with its own volume, and give its ten relatives their analog
+output alone (see [Other Logitech G headsets](https://github.com/gearbench/gearbench/wiki/The-Logitech-G432#other-logitech-g-headsets)). They are two ALSA profile sets in
 `/usr/share/alsa-card-profile/mixer/profile-sets/` and WirePlumber rules in
 `/usr/share/wireplumber/wireplumber.conf.d/`. WirePlumber reads them when
 your user manager next starts: at your next login once every session of
@@ -42,8 +66,8 @@ yours has ended or, with lingering on, when the machine next restarts.
 all sound for a moment (see [Game and Chat](https://github.com/gearbench/gearbench/wiki/The-headset#game-and-chat)).
 
 The spatial sound service, `gearbench-spatial.service`, with its data in
-`/usr/share/gearbench/spatial` (see [Spatial sound](https://github.com/gearbench/gearbench/wiki/Spatial-sound)), and Gearbench's GNOME
-Shell extension (step 7 of "First-time setup") stay off until you turn them
+`/usr/share/gearbench/spatial` (see [Spatial sound](https://github.com/gearbench/gearbench/wiki/Spatial-sound)), and the Gearbench
+focus extension (see [First-time setup](https://github.com/gearbench/gearbench/wiki/First-time-setup), step 7) stay off until you turn them
 on.
 
 To build the package yourself from a checkout, install `build-essential` and
@@ -64,27 +88,36 @@ to its onboard profile.
 
 Run it as yourself from a terminal in your desktop session, not with `sudo`;
 it refuses to run as root. It creates the `gearbench` group, adds you to it
-and installs the udev rules through sudo, asking for your password there.
-The rest goes in as you:
+and installs the udev rules and the mice's hardware database entry, in
+`/etc/udev/hwdb.d/`, through sudo, asking for your password there. A mouse
+plugged in during the install moves at the DPI Gearbench sets once you plug
+it in again or log in again, and the install says so when that entry is new
+or changed. The rest goes in as you:
 
 - a user service that runs the checkout
 - a `gearbench-ctl` launcher in `~/.local/bin`
 - the icons
 - the desktop entry, when GTK 4 and libadwaita import
-- the headsets' audio profiles, under `~/.config/alsa-card-profile/` and
+- the headsets' audio files, under `~/.config/alsa-card-profile/` and
   `~/.config/wireplumber/`
-- the spatial sound service, written and left off
-- the GNOME Shell extension, turned on for your next login
+- the spatial sound service, off until you switch it on
+- the Gearbench focus extension, turned on for your next login
 
-`install.sh` starts the service. It restarts WirePlumber only when one of
-the audio files is new or changed, which stops all sound for a moment. If
-WirePlumber does not restart, the audio files apply when it next starts. Run
-it again after moving the checkout.
+`install.sh` starts the service. It restarts a running WirePlumber only when
+one of the audio files is new or changed, which stops all sound for a moment.
+If WirePlumber is stopped or does not restart, the audio files apply when it
+next starts. Run it again after moving the checkout.
 
 Keep the checkout in a folder only you can write, such as your home folder:
 the daemon runs the checkout's code as you. `install.sh` refuses a checkout
 under `/tmp`, or anywhere else another account owns or can write, a write
-through your own group aside.
+through your own group aside. It also refuses one that holds a link to
+nothing or out of the checkout, such as a Python virtual environment's link
+to its interpreter. It refuses one holding a folder you may enter but not
+list, or a `udev` folder you lack read or search on, since what is in such a
+folder cannot be checked.
+`./install.sh --uninstall` refuses a checkout another account owns or can
+write too, since it removes, through sudo, the udev rules the checkout names.
 
 ## GTK and python3-gi
 
@@ -95,8 +128,8 @@ daemon uses `python3-gi` too, for:
 - exiting at the login screen, where the package's service also starts
 - the screen lock, suspend and notices
 - the tray icon
-- a synced mouse's idle dimming
-- the GNOME Shell extension's focus reports
+- the idle dimming of a mouse or a headset's lights that follow the keyboard
+- the Gearbench focus extension's reports
 - holding bindings and macros back while another account or a text console
   has the seat
 

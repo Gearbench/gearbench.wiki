@@ -3,28 +3,31 @@ on top of the active M profile. Until it is unloaded, it replaces the
 lighting, the G-key bindings with their MR layer, and the mouse button
 bindings. On a mouse in host mode, DPI stages or a report rate of its own
 replace onboard profile 1's too (see [Stages and rate per game profile](https://github.com/gearbench/gearbench/wiki/The-mouse#stages-and-rate-per-game-profile)).
-The M keys keep switching M profiles.
+A mouse that follows the keyboard shows the profile's mouse color, where it
+has one (see [The Game profiles dialog](#the-game-profiles-dialog)). The M keys keep switching M
+profiles.
 
 While a game profile is loaded, the window and the editing commands edit it
 and save its file. The editing commands are `color`, `effect`, `bind`,
-`mouse-bind` and `mouse-defaults`. So are `mouse-dpi-stages` and
+`mouse-bind` and `mouse-factory-bindings`. So are `mouse-dpi-stages` and
 `mouse-rate` for a mouse that has host mode, with host mode switched on,
 whether or not it took (see [Stages and rate per game profile](https://github.com/gearbench/gearbench/wiki/The-mouse#stages-and-rate-per-game-profile)). The
-Keyboard and Mouse tabs say which layer they edit:
+Keyboard and Mouse tabs say which layer they edit, in an Editing row at the
+top of the keys and of the Buttons group:
 `Editing Doom, loaded for DOOMEternalx64vk.exe`, `Editing Doom` for one
 loaded by hand, or `Editing M1 · Profile 1`.
 
 The Keyboard tab's Game profile group, from the top:
 
-- Loaded chooses the profile in force (`gearbench-ctl load`,
+- Loaded chooses the profile in effect (`gearbench-ctl load`,
   `gearbench-ctl unload`). Its list opens with a search box that matches any
   part of a name, in any case: `raiders` finds Arc Raiders. While the list
   is open it does not change; a profile added or loaded meanwhile shows once
   it closes. It also lists a loaded game profile whose file could not be
   read or is gone, so it can be unloaded here. While the loaded profile's
-  file will not load, the Keyboard tab keeps the lighting it showed, and Map
+  file cannot be read, the Keyboard tab keeps the lighting it showed, and Bind
   G keys shows no bindings. The window then sends no binding, keyboard color
-  or keyboard effect change, Save as… or Set as M default, and says why.
+  or keyboard effect change, Save as… or Save to M profile, and says why.
   Loaded and Reload from disk still work.
 - Keep loaded shows while a game profile is loaded; see [Hold-offs and Keep
   loaded](#hold-offs-and-keep-loaded).
@@ -34,17 +37,23 @@ The Keyboard tab's Game profile group, from the top:
 - During a hold-off, a row says so, with Load it now (see [Hold-offs and
   Keep loaded](#hold-offs-and-keep-loaded)).
 - Save as…, on the Save row (`gearbench-ctl save-profile`), saves what shows
-  as a game profile, and the window then loads it. Saving under another game
+  as a game profile, and the window then loads it. It saves the lighting of
+  the keyboard the tab shows, or the leader's with `gearbench-ctl
+  save-profile`. A profile written over keeps the other models' lighting
+  (see [More than one keyboard](https://github.com/gearbench/gearbench/wiki/The-keyboard#more-than-one-keyboard)). Saving under another game
   profile's name asks before writing over it, and names the programs that
   load it. A profile saved from an animation runs the same animation at the
   same speed. One saved from `disabled` has a black Static color and
-  background.
-- Set as M default, on the Save row (`gearbench-ctl promote`), writes the
+  background. The loaded game profile's mouse color goes with it; from an
+  M profile, none does.
+- Save to M profile, on the Save row (`gearbench-ctl promote`), writes the
   loaded game profile's lighting and its G-key, MR and mouse bindings into
-  the active M profile, then unloads the game profile. The lighting keeps
-  its mode, its painted keys and both colors. The game profile's own DPI
-  stages and rate stay with it, since an M profile has none. With no game
-  profile loaded, it saves the active M profile as it shows.
+  the active M profile, then unloads the game profile. The lighting goes
+  whole: its animation with its speeds and direction, its mode, painted keys
+  and every color. The game profile's own DPI stages, rate and mouse color
+  stay with it, since an M profile has none. With a game profile loaded it
+  asks first, Replace M1 with Doom?, since it writes over the M profile. With
+  none loaded, it saves the active M profile as it shows, at once.
 
 Manage…, beside the group's heading, opens the Game profiles dialog.
 
@@ -62,7 +71,7 @@ it coming back. An edit in those seconds is refused.
 
 ## Following the game in front
 
-A profile can name programs. It is active while a window of one of them has
+A profile can name programs. It loads while a window of one of them has
 focus, so with two games running, the one in front shows its profile. With
 focus anywhere else, on the desktop or on a program no profile names, the
 keyboard shows what it showed before: the M profile, or a profile loaded by
@@ -70,7 +79,7 @@ hand. Focus counts once it has stayed on a window for 0.3 s, or 1 s after
 the first of a run of changes. So an Alt-Tab through several windows within
 a second repaints the keyboard once.
 
-Focus comes from Gearbench's own GNOME Shell extension, which sees every
+Focus comes from the Gearbench focus extension, which sees every
 window, native Wayland ones included. It reports the focused window's
 process id only to the daemon `gearbench.service` runs. So a daemon you run
 by hand in a terminal follows focus on Xwayland.
@@ -89,10 +98,8 @@ on, which enables the extension, as this command does:
 gnome-extensions enable gearbench-focus@gearbench.github.io
 ```
 
-Gearbench 1.1.0 gave the extension a new name. `install.sh` removes the old
-one and turns the new one on, as each run does, whether the old one was on
-or off. The new one runs from your next login. With the package, turn it on
-again with the window's Turn on after that login.
+Gearbench 1.1.0 changed the extension's id. For the upgrade from 1.0, see
+[Upgrading and removing](https://github.com/gearbench/gearbench/wiki/Upgrading-and-removing).
 
 While the extension is off, the daemon reads focus from Xwayland, which X11
 programs draw into, and Proton games too unless they run Wine's Wayland
@@ -100,13 +107,16 @@ driver (GE-Proton's `PROTON_ENABLE_WAYLAND=1`). A native Wayland window then
 counts as no program.
 
 `gnome-extensions info gearbench-focus@gearbench.github.io` says why the
-extension is off. `Enabled: No` needs the command above. A `State:` of
-`ERROR` means GNOME could not load it, and
-`journalctl --user -b -t gnome-shell | grep -i gearbench` shows the error.
-`OUT OF DATE` means your GNOME is not version 50, the only one the extension
-is marked for. `doesn't exist` means GNOME has not found it. Either it was
-installed after your login, so log out and back in, or `install.sh` put it
-in your home folder and GNOME's settings allow no extensions from there.
+extension is off:
+
+- `Enabled: No` needs the command above.
+- A `State:` of `ERROR` means GNOME could not load it;
+  `journalctl --user -b -t gnome-shell | grep -i gearbench` shows the error.
+- `OUT OF DATE` means your GNOME is not version 50, the only one the
+  extension is marked for.
+- `doesn't exist` means GNOME has not found it. Either it was installed
+  after your login, so log out and back in, or `install.sh` put it in your
+  home folder and GNOME's settings allow no extensions from there.
 
 With neither the extension nor Xwayland, profiles follow running programs: a
 profile loads when its program starts and hands back when it exits.
@@ -124,12 +134,12 @@ A program's name matches whole, in any case, with `.exe` optional:
 Proton or Wine game matches by its Windows `.exe`. A profile loads for at
 most 64 programs, and a program's name is at most 255 bytes, the longest a
 file name can be. The dialog and `profile-programs` refuse more, and a
-profile file past either does not load. The journal names the program each
+profile file past either cannot be read. The journal names the program each
 time a profile loads or unloads for it.
 
 ## The Game profiles dialog
 
-![The Game profiles dialog](https://github.com/gearbench/gearbench/raw/v1.1.0/docs/images/game-profiles.png)
+![The Game profiles dialog](https://github.com/gearbench/gearbench/raw/v1.2.0/docs/images/game-profiles.png)
 
 Game profiles… in the main menu, or Manage… beside the Game profile heading,
 lists every game profile. The filter at the top shows the profiles whose
@@ -167,19 +177,34 @@ rename, so a hand edit goes with it to the new file.
 
 A profile's name and its programs cannot hold a control character (Unicode
 category Cc, such as ESC or BEL) or a lone surrogate. Emoji and combining
-marks are fine. A file with one does not load, and neither does a file whose
+marks are fine. A file with one cannot be read, and neither can a file whose
 profile's name runs past 1,000 characters, a name a rename refuses too. The
 white space at the two ends of a profile's name, a tab or a newline
 included, is cut off before these checks. At a program's two ends only
 spaces are cut off. `profile-programs`, `save-profile --process` and a file
 refuse a tab or a newline there, and Add by name cuts it off first.
 
+Mouse color sets the color a mouse that follows the keyboard shows while
+the profile is loaded, at the keyboard's brightness, with the window's
+color picker and its saved colors (see [Lighting and following the
+keyboard](https://github.com/gearbench/gearbench/wiki/The-mouse#lighting-and-following-the-keyboard)). A headset whose lights follow the keyboard shows it too. The
+color is saved when you let go of the picker, pause its arrow keys, press
+Enter in Hex or click a saved color, and while the profile is loaded the
+mouse takes it at once. Use the keyboard's color takes it away:
+the mouse then shows the color around the keyboard's painted keys, the
+background under Per-key, as it does without a game profile. A profile
+saved from an M profile has none, and so does one new from G HUB; one a G
+HUB import writes over keeps its own.
+`gearbench-ctl profile-mouse-color NAME '#ff7000'` sets it as the row does,
+and `none` takes it away; `gearbench-ctl save-profile NAME --mouse-color
+'#ff7000'` saves what shows with that color.
+
 Delete profile removes the file, as `gearbench-ctl delete-profile NAME`
 does. Deleting the loaded profile unloads it, and the confirmation says so.
 
 ## The profiles and macros pack
 
-Gearbench comes with a pack of game lighting profiles and macros, and
+Gearbench comes with a pack of game profiles and macros, and
 imports nothing from it until you ask. It holds per-key lighting for 67
 games, among them Baldur's Gate 3, Counter-Strike 2, Cyberpunk 2077, Elden
 Ring, Helldivers 2 and Stardew Valley, and 10 macros.
@@ -204,6 +229,16 @@ Alt that sprints or crouches stays green. Rebind a key in the game and its
 color stays where the default was; paint it on the Keyboard tab after
 loading the profile.
 
+Each pack profile gives a mouse that follows the keyboard its main key color, the color most
+of its painted keys show, in place of the dark gray. A pack profile you
+imported with Gearbench 1.1.0 or earlier has no mouse color, so a mouse that follows
+the keyboard shows its dark background.
+Import the pack again: where such a profile still has the pack's lighting,
+it takes the pack's mouse color without asking, its bindings, programs and
+name left as they are, and the review says so. One whose lighting you
+changed is asked about as before; you can also pick a color in its Mouse
+color row (see [The Game profiles dialog](#the-game-profiles-dialog)).
+
 Import pack…, at the top left of the Game profiles dialog, lists the pack's
 game profiles and macros, each one ticked. A game profile's line says what
 its lighting is, and opening it shows Load for and the programs that load
@@ -211,7 +246,7 @@ it. A macro opens to show every step, one a line, named as the macro editor
 names them. The filter narrows both lists by name or program, and Select
 all and Select none act on what it shows. A file in the pack that Gearbench
 cannot read, that holds more than lighting, or that repeats another file's
-name is listed under Broken, never imported.
+name is listed under Left out, with why, and never imported.
 
 Next shows what will be written, as the G HUB import does. A pack profile is
 lighting only: it brings no G-key bindings, MR layer, mouse buttons, DPI
@@ -220,18 +255,20 @@ stages or report rate.
 Where you have a game profile or macro of the same name, compared as a
 rename compares names, the review page asks about each one. Keep mine, the
 default, leaves yours as it is. Use the pack's writes the pack's name, as
-the pack spells it, and its lighting over your game profile, and the pack's
-programs while Load for is ticked. It leaves your bindings, MR layer, mouse
-buttons, DPI stages and report rate. For a macro, it writes the pack's macro
-over yours.
+the pack spells it, lighting and mouse color over your game profile, and the
+pack's programs while Load for is ticked. It leaves your
+bindings, MR layer, mouse buttons, DPI stages and report rate. For a macro,
+it writes the pack's macro over yours.
 
 The pack's lighting is drawn for the G915. Use the pack's writes the G915's
 and leaves your profile's lighting for another keyboard as it is. A keyboard
-with none of its own copies the G915's (see [One keyboard's lighting,
-another's](https://github.com/gearbench/gearbench/wiki/The-keyboard#one-keyboards-lighting-anothers)). A game profile of yours with the same lighting for the G915, or
-a macro with the same steps and repeat mode, is already there, and nothing
-is asked or written for it. The daemon writes the files, so it must be
-running.
+with none of its own copies another model's (see [More than one keyboard](https://github.com/gearbench/gearbench/wiki/The-keyboard#more-than-one-keyboard)), the
+G915's where the profile has no other. A game profile of
+yours with the same lighting for the G915 and the same mouse color, or a
+macro with the same steps and Repeat, is already there, and nothing is
+asked or written for it. One with the same lighting and no mouse color of
+its own takes the pack's, and nothing else. The daemon writes the files, so
+it must be running.
 
 A pack profile loads for the programs the pack names for its game, such as
 `r5apex_dx12.exe` and `r5apex.exe` for Apex Legends. Untick Load for to load
@@ -282,25 +319,28 @@ No rule on macros was found for Helldivers 2 itself.
 gearbench-ctl import-pack --list                      what the pack holds
 gearbench-ctl import-pack --dry-run                   what importing all of it would write
 gearbench-ctl import-pack "Apex Legends" "Dota 2"     only these
-gearbench-ctl import-pack --replace "Apex Legends"    all of it, the pack's lighting and programs over your Apex Legends
+gearbench-ctl import-pack --replace "Apex Legends"    all of it, the pack's lighting, mouse color and programs over your Apex Legends
 gearbench-ctl import-pack --without-programs          each loads by hand
 ```
 
 With no names, `import-pack` imports all of the pack. Wherever a name is
-taken it keeps yours and imports the rest, and says so when the daemon wrote
-everything it sent. `--replace NAME` takes the pack's for that name, and can
-be given more than once. With names given, NAME must be one of them.
+taken it keeps yours, filling in only a missing mouse color as above; it
+imports the rest, and says so when the daemon wrote everything it sent.
+`--replace NAME` takes the pack's for that name, and can be given more than
+once. With names given, NAME must be one of them.
 
 ## Hold-offs and Keep loaded
 
-Choosing by hand holds off the profile showing for a program that has focus,
-or runs where focus is not followed, however that profile was loaded.
-Choosing by hand is a choice in the Loaded row or the tray menu's Game
-profile, with Save as… or Set as M default, or with `load`, `unload` or
-`promote`. The hold-off lasts until focus moves away from the profile's
-programs or, where focus is not followed, until none of them runs. So the
-next check does not put the profile straight back. The hold-off follows
-focus, or the running program, to another of the profile's programs.
+Choosing a profile by hand is a choice in the Loaded row or the tray menu's
+Game profile, with Save as… or Save to M profile, or with `load`, `unload`
+or `promote`. It holds off the profile that is showing for a program that
+has focus, or for a program that runs where focus is not followed, however
+that profile was loaded: the next check does not put that profile straight
+back. The hold-off lasts until focus moves away from the profile's programs
+or, where focus is not followed, until none of them runs. The hold-off follows
+focus, or the running program, to another of the profile's programs. It
+follows a name edited in the profile's file too, when that file is the one
+named for it (`doom.json` for Doom).
 
 Loading the profile already loaded holds nothing off. A profile a program
 loaded stays that program's: Save as… onto it keeps it loaded for the
