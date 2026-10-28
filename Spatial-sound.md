@@ -1,4 +1,4 @@
-![The Spatial sound group: Gearbench Spatial on, its Head and Room, and the three ways to send a game to it](https://github.com/gearbench/gearbench/raw/v1.2.0/docs/images/headset-spatial.png)
+![The Spatial sound group: Gearbench Spatial on, its Head and Room, and the three ways to send a game to it](https://github.com/gearbench/gearbench/raw/v1.2.1/docs/images/headset-spatial.png)
 
 Gearbench Spatial is a 7.1 output of its own, for games. It plays on the
 headset you use:

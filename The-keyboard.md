@@ -1,4 +1,4 @@
-![The Keyboard tab: a G915 painted key by key](https://github.com/gearbench/gearbench/raw/v1.2.0/docs/images/keyboard.png)
+![The Keyboard tab: a G915 painted key by key](https://github.com/gearbench/gearbench/raw/v1.2.1/docs/images/keyboard.png)
 
 This section and the ones under it cover the G915 and the Keyboard tab's
 controls for every model. Each other model's section under "Keyboard models"
@@ -422,7 +422,7 @@ answers. A keyboard switched off with its receiver plugged in keeps its
 button, grayed out with "Switched off" under its name; it can be picked once
 it is switched on.
 
-![The top of the Keyboard tab with two keyboards plugged in: the G915 grayed and switched off, the G515 TKL connected](https://github.com/gearbench/gearbench/raw/v1.2.0/docs/images/keyboard-switcher.png)
+![The top of the Keyboard tab with two keyboards plugged in: the G915 grayed and switched off, the G515 TKL connected](https://github.com/gearbench/gearbench/raw/v1.2.1/docs/images/keyboard-switcher.png)
 
 Each M profile and each game profile keeps its lighting for each keyboard
 model, the same on its cable and its receiver. The fourteen models are the

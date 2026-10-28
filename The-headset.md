@@ -1,4 +1,4 @@
-![The Headset tab on the Astro A50 Gen 4: its status group, Microphone and Equalizer](https://github.com/gearbench/gearbench/raw/v1.2.0/docs/images/headset.png)
+![The Headset tab on the Astro A50 Gen 4: its status group, Microphone and Equalizer](https://github.com/gearbench/gearbench/raw/v1.2.1/docs/images/headset.png)
 
 The Headset tab has a page for each headset plugged in, and a switcher at
 its top picks one while more than one is plugged in. This section covers the

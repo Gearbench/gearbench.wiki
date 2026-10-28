@@ -139,7 +139,7 @@ time a profile loads or unloads for it.
 
 ## The Game profiles dialog
 
-![The Game profiles dialog](https://github.com/gearbench/gearbench/raw/v1.2.0/docs/images/game-profiles.png)
+![The Game profiles dialog](https://github.com/gearbench/gearbench/raw/v1.2.1/docs/images/game-profiles.png)
 
 Game profiles… in the main menu, or Manage… beside the Game profile heading,
 lists every game profile. The filter at the top shows the profiles whose

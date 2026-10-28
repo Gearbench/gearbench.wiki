@@ -1,4 +1,4 @@
-![The window on its Keyboard tab, with its four tabs and the main menu's button](https://github.com/gearbench/gearbench/raw/v1.2.0/docs/images/hero.png)
+![The window on its Keyboard tab, with its four tabs and the main menu's button](https://github.com/gearbench/gearbench/raw/v1.2.1/docs/images/hero.png)
 
 The four tabs at the top, the main menu at the top right.
 
@@ -93,7 +93,7 @@ row's Device report button opens the form in your browser, and
 refuses until a test, is in "The models and their ids". On a mouse, each
 write to its onboard memory is refused, with nothing written.
 
-![A PRO X SUPERLIGHT's group on the Mouse tab, with the row Not yet tested on this model and its Device report button](https://github.com/gearbench/gearbench/raw/v1.2.0/docs/images/untested-row.png)
+![A PRO X SUPERLIGHT's group on the Mouse tab, with the row Not yet tested on this model and its Device report button](https://github.com/gearbench/gearbench/raw/v1.2.1/docs/images/untested-row.png)
 
 The Battery row gives the percentage, with the state after a comma when the
 device is not on battery, in the tray menu's words: 64%, 64%, charging, or

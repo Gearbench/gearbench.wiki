@@ -35,4 +35,4 @@ until you unplug it. Unplug it once the report is done; that ends the access.
 
 [Reporting a device](https://github.com/gearbench/gearbench/wiki/Reporting-a-device) has what the report asks
 each device and its `--json` form. Report a security problem privately
-instead, as [SECURITY.md](https://github.com/gearbench/gearbench/blob/v1.2.0/SECURITY.md) says.
+instead, as [SECURITY.md](https://github.com/gearbench/gearbench/blob/v1.2.1/SECURITY.md) says.

@@ -43,7 +43,7 @@ Report a problem at https://github.com/gearbench/gearbench/issues, with the
 Debugging Information page's text. The project takes issues, not pull
 requests. For a device Gearbench does not drive yet, or one that misbehaves,
 send a device report (see [Reporting a device](https://github.com/gearbench/gearbench/wiki/Reporting-a-device)). Report a security problem
-privately instead, as [SECURITY.md](https://github.com/gearbench/gearbench/blob/v1.2.0/SECURITY.md) says.
+privately instead, as [SECURITY.md](https://github.com/gearbench/gearbench/blob/v1.2.1/SECURITY.md) says.
 
 ## No virtual keyboard
 

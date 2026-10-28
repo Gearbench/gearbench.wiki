@@ -39,7 +39,7 @@ headset.
 
 ## DPI changes
 
-![A drawing of a DPI notice from Gearbench: G502 X PLUS: 3200 DPI](https://github.com/gearbench/gearbench/raw/v1.2.0/docs/images/dpi-notice.png)
+![A drawing of a DPI notice from Gearbench: G502 X PLUS: 3200 DPI](https://github.com/gearbench/gearbench/raw/v1.2.1/docs/images/dpi-notice.png)
 
 When a button bound to `dpi-up`, `dpi-down` or `dpi-cycle` steps the DPI
 (G8 and G7 on the G502 X PLUS unless rebound), or a mouse's own DPI button,

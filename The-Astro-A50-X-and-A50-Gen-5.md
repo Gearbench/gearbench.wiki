@@ -63,7 +63,7 @@ tab's switcher; it comes back when the headset answers. The page, from the top:
 - Spatial sound, the same group as on the A50 Gen 4's page (see [Spatial
   sound](https://github.com/gearbench/gearbench/wiki/Spatial-sound)).
 
-![The Headset tab on the Astro A50 X, picked on its switcher beside the Astro A50 Gen 4: its group with Balance and the Game and Chat outputs, Microphone, its two equalizers, Stream mix and Settings](https://github.com/gearbench/gearbench/raw/v1.2.0/docs/images/a50x.png)
+![The Headset tab on the Astro A50 X, picked on its switcher beside the Astro A50 Gen 4: its group with Balance and the Game and Chat outputs, Microphone, its two equalizers, Stream mix and Settings](https://github.com/gearbench/gearbench/raw/v1.2.1/docs/images/a50x.png)
 
 A row says Not read where the headset gave no value, and its control stays
 off. The ranges are those G HUB gives the A50 X.

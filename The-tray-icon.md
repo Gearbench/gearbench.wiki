@@ -3,7 +3,7 @@ a menu. Ubuntu's GNOME has a tray, its AppIndicators extension, on by
 default. Stock GNOME has none: there the icon does not show, and nothing
 else changes. `gearbench-ctl status` says which on its `tray icon` line.
 
-![A drawing of the tray icon's three looks on a dark top bar: Gearbench's own icon with nothing wrong, a low battery, and an error sign for a problem](https://github.com/gearbench/gearbench/raw/v1.2.0/docs/images/tray-icon.png)
+![A drawing of the tray icon's three looks on a dark top bar: Gearbench's own icon with nothing wrong, a low battery, and an error sign for a problem](https://github.com/gearbench/gearbench/raw/v1.2.1/docs/images/tray-icon.png)
 
 The icon is Gearbench's own, a headset around a small screen. It turns into:
 
@@ -20,7 +20,7 @@ Where the tray shows tooltips, pointing at the icon gives the problems and
 the batteries, a line each. Ubuntu's tray shows no tooltips; the menu has
 both.
 
-![A drawing of Gearbench's tray menu under its icon: two battery lines, Open Gearbench, five DPI stages and three switches](https://github.com/gearbench/gearbench/raw/v1.2.0/docs/images/tray-menu.png)
+![A drawing of Gearbench's tray menu under its icon: two battery lines, Open Gearbench, five DPI stages and three switches](https://github.com/gearbench/gearbench/raw/v1.2.1/docs/images/tray-menu.png)
 
 A click opens the menu:
 
