@@ -1,1 +1,1 @@
-Gearbench 1.2.1, from README.md and GUIDE.md
+Gearbench 1.3.0, from README.md and GUIDE.md

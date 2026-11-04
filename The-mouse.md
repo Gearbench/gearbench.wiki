@@ -1,9 +1,9 @@
-![The Mouse tab: a G502 X PLUS's DPI, report rate and DPI stages](https://github.com/gearbench/gearbench/raw/v1.2.1/docs/images/mouse.png)
+![The Mouse tab: a G502 X PLUS's DPI, report rate and DPI stages](https://github.com/gearbench/gearbench/raw/v1.3.0/docs/images/mouse.png)
 
 The Mouse tab covers every mouse attached. From the top:
 
 - with two mice or more, a switcher with a button for each
-- the mouse's group, with Status, Battery and Host mode
+- the mouse's group, with Status, Battery, Battery notices, Firmware and Host mode
 - Tuning, with DPI, Report rate and DPI notices
 - DPI stages
 - Lighting
@@ -22,13 +22,16 @@ keeps working whichever one is shown, and a DPI button acts on the mouse it
 is on. If the chosen mouse goes away, the tab shows it again when it is
 back, and Gearbench keeps the choice for its next start.
 
-![The top of the Mouse tab with two mice attached: its switcher on the G502 X PLUS, beside the G502 HERO](https://github.com/gearbench/gearbench/raw/v1.2.1/docs/images/mouse-switcher.png)
+![The top of the Mouse tab with two mice attached: its switcher on the G502 X PLUS, beside the G502 HERO](https://github.com/gearbench/gearbench/raw/v1.3.0/docs/images/mouse-switcher.png)
 
 To reach one mouse whatever the tab shows, as a script should, name it. Each
 command for one mouse takes `--mouse` with a model name or product id, as in
 `gearbench-ctl mouse-dpi 1600 --mouse c08b`. `4099` and `c095` both name a
-G502 X PLUS, on its receiver or its cable. When a command changes a mouse,
-its first line names that mouse: `mouse: G502 X PLUS (4099)`.
+G502 X PLUS, on its receiver or its cable. When a command for one mouse
+writes to it, its first line names that mouse after `mouse:`, as in
+`G502 X PLUS (4099)`. `mouse-bind` and `mouse-factory-bindings` send the
+mouse nothing. They save its model's bindings and name the model, with no
+id, on a later line.
 
 Pair nothing else to a mouse's receiver. Going by the kernel's
 `hid-logitech-dj.c`, a keyboard paired there could have its keystrokes
@@ -48,11 +51,11 @@ until the mouse detaches.
 The G502 X PLUS has six buttons Logitech names G4 to G9. Left, right, the
 wheel click and the wheel tilts cannot be remapped.
 
-| Button | Where | Factory | Default binding |
+| Button | Where | In profile 1 | Factory binding |
 | --- | --- | --- | --- |
 | G4 | side, rear | back | `back` |
 | G5 | side, front | forward | `forward` |
-| G6 | thumb paddle | DPI shift | `dpi-shift` |
+| G6 | paddle | DPI shift | `dpi-shift` |
 | G7 | DPI down | DPI down | `dpi-down` |
 | G8 | DPI up | DPI up | `dpi-up` |
 | G9 | behind the wheel | profile cycle | `none` |
@@ -64,25 +67,28 @@ mode did not take, the factory profile makes G4 and G5 back and forward. G6
 to G9 then do their factory jobs on the mouse and send the daemon no button.
 Run `gearbench-ctl mouse-enable-buttons` once, or Enable… under the Mouse
 tab's Onboard profile 1, and G4 to G9 send mouse buttons 11 to 16 at once,
-which the daemon reads. After G HUB on Windows the mouse can be on onboard
-profile 2, where the buttons are the factory ones again; see [The onboard
-profile and its backups](#the-onboard-profile-and-its-backups). If `gearbench-ctl mouse` says the buttons are
-partly enabled, run `gearbench-ctl mouse-enable-buttons` again.
+which the daemon reads. After another program that drives these devices,
+the mouse can be on onboard profile 2, where the buttons are the factory
+ones again; see [The onboard
+profile and its backups](#the-onboard-profile-and-its-backups). Outside host
+mode, if `gearbench-ctl mouse` says the buttons are partly enabled and names
+`gearbench-ctl mouse-enable-buttons`, run it again.
 
 Onboard profile 1 decides what G4 to G9 do whenever the mouse runs it in
 onboard mode: at the login screen, with the daemon stopped, on another
-computer without G HUB, and while the daemon runs without host mode. Two
-writes set it, and each replaces the other:
+computer with no program that drives these devices, and while the daemon
+runs without host mode. Besides a restore of a backup (see
+[Restoring a backup](#restoring-a-backup)), two writes set it, and each
+replaces the other:
 
 - The fallback, `gearbench-ctl mouse-fallback-buttons` or Write fallback… on
   the Mouse tab, is for a mouse in host mode. It gives G4 to G8 their
-  factory jobs back, which are also their default bindings. It makes G9 do
+  factory jobs back, which match their factory bindings. It makes G9 do
   nothing: from the factory G9 cycles the onboard profiles, and on profile 2
-  nothing Gearbench writes is in effect. In host mode, all six buttons still
+  nothing written to profile 1 is in effect. In host mode, all six buttons still
   reach the daemon whatever profile 1 holds, so their bindings still apply,
   but not on a mouse left in host mode with its buttons dead (see [Host
-  mode](#host-mode)). Without the daemon, G4 and G5 go back and forward, and G6 to G8
-  shift and step the DPI.
+  mode](#host-mode)).
 - The enable write, `gearbench-ctl mouse-enable-buttons` or Enable… outside
   host mode, is for a mouse that runs in onboard mode while the daemon runs,
   with `mouse-host off` or where host mode did not take. The bindings of G4
@@ -110,16 +116,20 @@ what profile 1 has that button do, and the group says why.
 `gearbench-ctl mouse` lists the same under `in profile 1:`.
 
 Each button has a dropdown on the Mouse tab: Nothing, Back, Forward, DPI
-shift, DPI up, DPI down, DPI cycle, then Keystroke…, which opens the Press a
-key dialog (see [G keys and the MR layer](https://github.com/gearbench/gearbench/wiki/The-keyboard#g-keys-and-the-mr-layer)), and Macro…, which opens that
-dialog on its macro list. A row bound to a key or a macro has Change… to
-pick another. Nothing clears the button, and Undo, on the message that says
-so, binds it again, as it does after a binding that took another's place;
-the dialog has no Unbind here.
+shift, DPI up, DPI down, DPI cycle, G-Shift (hold), Balance toward game,
+Balance toward chat, then Keystroke…, which opens the Press a key dialog
+(see [G keys and G-Shift](https://github.com/gearbench/gearbench/wiki/The-keyboard#g-keys-and-g-shift)), and Macro…, which opens that
+dialog on its macro list. The two balance entries move the balance of
+[Outputs](https://github.com/gearbench/gearbench/wiki/Outputs), and a row bound to one says Needs Outputs while
+Outputs is not running. A row bound to a key or a macro has Change… to pick
+another. Nothing clears the button, and Undo, on the message that names
+Nothing, binds it again, as it does after a binding that took another's
+place; the dialog has no Unbind here.
 
 From the command line: `gearbench-ctl mouse-bind G9 ctrl+f15`. With
 `--mouse`, it binds a button of that model, connected or not. Without it, it
-binds a button of the mouse every mouse command acts on, the first of these:
+binds a button of the first of these mice, which while a mouse is connected is
+the one every mouse command acts on:
 
 1. the selected one (see `gearbench-ctl mouse-select`), while it is
    connected
@@ -130,41 +140,67 @@ binds a button of the mouse every mouse command acts on, the first of these:
 With none of these, the command is refused, since the daemon cannot tell
 which model the binding is for. A button the mouse lacks is refused with its
 buttons named. The bindings belong to the M profile or the loaded game profile,
-beside the G keys, and the Editing row at the top of the Buttons group says
-which.
+beside the G keys, and the Buttons group's Editing row says which.
 
 - `back` and `forward` go out as the mouse's back and forward from a virtual
   mouse, pressed and released with the button. The actions match in any
   case, so `Back` is the mouse's back; `key_back` binds the Back key.
-- `dpi-shift` drops to the shift stage while the button is held and puts the
+- `dpi-shift` goes to the shift stage while the button is held and puts the
   DPI back at the release. While the button is held, a DPI chosen with DPI
   up, DPI down, DPI cycle, the DPI row, the tray or
   `gearbench-ctl mouse-dpi` stays, and the release puts nothing back. The
   same goes when, in host mode, a game profile with stages of its own for
   the mouse loads or unloads under the held button. If the mouse's link
-  drops, a read of its event node fails or the daemon stops while the button
-  is held, or the mouse does not answer the release, the DPI from before the
-  shift is put back as soon as it can be. That is when the mouse links again
-  or answers, when you next press and release the button, or at the stop.
+  drops, a read of its event node fails outside host mode, the daemon
+  stops while the button is held, or the mouse does not answer the release,
+  the DPI from before the shift is put back as soon as it can be. That is
+  when the mouse links again or answers, when you next press and release
+  the button, or at the stop. A
+  mouse that may have been switched off and on in the meantime gets the DPI
+  remembered for it instead, and keeps the DPI it is on when none is
+  remembered.
 - `dpi-up` and `dpi-down` step through the stage list from the nearest
   stage, with a desktop notice (see [Battery and DPI notices](https://github.com/gearbench/gearbench/wiki/Battery-and-DPI-notices)). `dpi-cycle`
   steps up as `dpi-up` does, and from the last stage goes back to the first,
   as the PRO WIRELESS's DPI button does from the factory. Its notice is the
   same. A stage that comes out at the DPI the mouse is already on, as two
   stages of a game profile edited by hand can, is skipped.
-
+- `g-shift` holds G-Shift while the button is held, as with
+  `gearbench-ctl mouse-bind G6 g-shift` for the G502 X PLUS's thumb paddle.
+  Every keyboard's G keys, every mouse's buttons and a headset's G keys then
+  send their G-Shift bindings, and the MR LED of each keyboard that has one is
+  lit until you let go. A button that holds the shift sends no G-Shift binding of its own. If
+  the mouse goes away while the button is held, the shift ends with it.
+- `balance-chat` and `balance-game` move the balance between voice chat and
+  the game one stop at each press (see [Outputs](https://github.com/gearbench/gearbench/wiki/Outputs)).
 - A key binding or `macro:NAME` works as on a G key. The key binding is held
   as long as the button is, and the macro runs by its repeat mode (see
-  [Repeat modes and limits](https://github.com/gearbench/gearbench/wiki/Macros#repeat-modes-and-limits)). A lock, a blank, a suspend or a switch to
+  [Repeat modes and limits](https://github.com/gearbench/gearbench/wiki/Macros#repeat-modes-and-limits)). A lock, GNOME's screen blank, a suspend or a switch to
   another session releases a held key, `back` or `forward`. While another
   session has the screen, none of them types.
 
-  Use factory bindings…, after a confirmation, or `gearbench-ctl
-  mouse-factory-bindings` (`mouse-defaults`, its name in Gearbench 1.1.0,
-  too) puts the shown or selected mouse's buttons, or with `--mouse` the
-  named model's, back to their factory bindings. On the
-  G502 X PLUS, those are the default bindings in the table above. The dialog
-  names each one. Another mouse model's bindings stay as they are.
+Each mouse model's buttons have a G-Shift layer too, which they send while
+MR, a G key or a button holds the shift. `gearbench-ctl mouse-bind G4 f13
+--g-shift` binds G4 there; `gearbench-ctl mouse-bind G4 clear --g-shift`
+takes it away, and G4 then sends its base binding while shifted, as does
+every button with nothing on the layer. `gearbench-ctl mouse-bind G4 none
+--g-shift` makes G4 do nothing while shifted. `gearbench-ctl mouse` lists a
+button's G-Shift binding, where it has one, beside its own. On the Mouse tab, pick G-Shift on
+the Layer row at the top of the Buttons group: each row shows the button's
+G-Shift binding, and a pick binds it there. A button with no G-Shift binding
+shows Same as Base, the first entry on that layer, and does the same as on
+Base while shifted, as its tooltip says; picking Same as Base clears a button's
+G-Shift binding, and Nothing makes it do nothing while shifted. The list on
+that layer has no G-Shift (hold): a button holds G-Shift from its base layer
+alone.
+
+Use factory bindings…, after a confirmation, or `gearbench-ctl
+mouse-factory-bindings` (`mouse-defaults`, its name in Gearbench 1.1.0,
+too) puts the shown or selected mouse's buttons, or with `--mouse` the
+named model's, back to their factory bindings. On the
+G502 X PLUS, those are the factory bindings in the table above. The dialog
+names each one. Another mouse model's bindings stay as they are, and the
+G-Shift layer stays as it is.
 
 ## DPI and stages
 
@@ -193,13 +229,13 @@ profile](#stages-and-rate-per-game-profile)).
 
 The stage list is what the DPI buttons step through: one to five distinct
 values, in onboard profile 1, written lowest first. It has a default stage and
-a shift stage, the one the paddle drops to. In host mode a loaded game profile
-can have its own.
+a shift stage, the one the DPI goes to while the DPI shift button is held. In
+host mode a loaded game profile can have its own.
 
 On the Mouse tab each stage has a row, titled with its number and whether it
 is the default or the shift stage: `Stage 3 · default`. Where Gearbench
-knows the model's colors, the row has a dot in the color the mouse flashes
-on that stage. A G502 HERO, G502 LIGHTSPEED, PRO WIRELESS, G903 LIGHTSPEED
+knows the model's colors, the row has a dot in the color of the mouse's DPI
+light on that stage. A G502 HERO, G502 LIGHTSPEED, PRO WIRELESS, G903 LIGHTSPEED
 HERO or G203 LIGHTSYNC gets no dots. The dot's tooltip names the color, and a screen reader
 reads the same words.
 
@@ -208,8 +244,8 @@ one list, sent whole and written lowest first, so a stage you add lands in
 its place, and the default and shift stage stay on their DPI. A stage outside
 the sensor's range is refused with the range named, and nothing is written. A
 value inside it snaps to the sensor's step. A row's trash button removes its
-stage once you confirm; a stage's row emptied and applied is refused. Add a
-stage shows an empty row for a new one, sent when you apply it. Before you
+stage once you confirm, and is grayed out while only one stage is saved; a
+stage's row emptied and applied is refused. Add a stage shows an empty row for a new one, sent when you apply it. Before you
 apply it, that row's trash button takes it away without asking.
 
 The Default stage and Shift stage rows pick which stage is which. The mouse
@@ -230,14 +266,17 @@ After a stage edit, a remembered DPI becomes what the mouse reads then. Edit
 the stage it is on without moving it past another stage, and it is at the
 new value at once and after the next power-on. In host mode, a stage you
 add or change elsewhere leaves the mouse on its DPI while the list still
-holds it, and when the stage it is on changes value it goes to the stage at
-the same place in the list. In onboard mode Gearbench sends the mouse no
+holds it, and when the stage it is on changes value or is removed it goes to
+the stage at the same place in the list. Where the new list ends before that
+place, the mouse stays on its DPI. In onboard mode Gearbench sends the mouse no
 DPI, and the mouse keeps its place in the list, so an edit that changes the
-order puts it on the stage now at that place. With the paddle held, the
-remembered DPI becomes the DPI from before the paddle, kept while the list
-holds it and else at its place in the new list. Letting go of the paddle
-puts the mouse there. With no DPI remembered, nothing is stored and the
-mouse stays on its own stage.
+order puts it on the stage now at that place. With the DPI shift button
+held, the remembered DPI becomes the DPI from before the button was pressed,
+kept while the list holds it and else at its place in the new list. Letting
+go of the DPI shift button puts the mouse there. While a loaded game profile
+has set the mouse's DPI, the remembered DPI is kept the same way, and
+forgotten where the new list ends before its place. With no DPI remembered,
+nothing is stored and the mouse stays on its own stage.
 
 Use factory stages…, after a confirmation, or
 `gearbench-ctl mouse-dpi-stages --factory` writes the factory stages,
@@ -255,7 +294,7 @@ on or off with `gearbench-ctl mouse-host on|off`, the Host mode switch on the Mo
 concerns, and says whether host mode took and why not. For a mouse asleep or
 switched off that has not taken host mode yet, the switch says host mode is
 tried once the mouse answers. With the switch off, it also says when the
-mouse has not yet gone back to onboard profile 1. Outside host mode it says
+mouse has not yet left host mode. Outside host mode it says
 when the mouse runs a profile other than profile 1.
 
 The switch concerns the G502 X PLUS, on its receiver or its cable. Moving
@@ -267,49 +306,48 @@ rules](https://github.com/gearbench/gearbench/wiki/The-udev-rules)). Until the d
 Mouse tab's banner say what is missing. So does the Programmable buttons
 row, once the buttons are enabled.
 
-The switch also concerns the mice whose buttons in host mode are not yet
-tested on the hardware: the G502 HERO, the G502 X, the G502 X LIGHTSPEED,
-the G502 X PLUS MILLENNIUM FALCON, the G502 LIGHTSPEED, the PRO X
-SUPERLIGHT, the PRO WIRELESS, the G903 LIGHTSPEED HERO and the G203
-LIGHTSYNC, and the PRO X SUPERLIGHT 2, its DEX, its 2c and the PRO X2
-SUPERSTRIKE. The last four take their DPI and their rate from Gearbench in
-host mode alone. In host mode each mouse in that list works as below, with
-these differences. Their event nodes are not read.
-So with the switch off, their buttons do what the onboard profile they run
-gives them, and the Buttons group shows what profile 1 gives them. On each
+The switch also concerns each mouse under [Mouse models](https://github.com/gearbench/gearbench/wiki/Mouse-models),
+whose buttons in host mode are not yet tested on the hardware. Of these, the
+PRO X SUPERLIGHT 2, its DEX, its 2c and the PRO X2 SUPERSTRIKE take their DPI
+and their rate from Gearbench in host mode alone.
+
+Each mouse under Mouse models works as below, with these differences.
+Gearbench does not read their event nodes, so with the switch off their
+buttons do what the onboard profile they run gives them, and the Buttons
+group shows what profile 1 gives them. On each
 but the G502 HERO, `gearbench-ctl mouse-rate` and the Report rate row set
 the rate live, with nothing written to the mouse's onboard memory. Gearbench
 keeps the rate for the model in `config.json` and sends it again each time
-it sets the mouse up in host mode: after a replug and at its next start. The
-mouse's onboard profile keeps its own rate. When the daemon stops, each but
+it sets the mouse up in host mode: after a power-on or a replug, when host
+mode is turned on, and at its next start. The mouse's onboard profile keeps
+its own rate. When the daemon stops, each but
 the G502 HERO goes back to the onboard profile it runs, since Gearbench does
 not switch their profiles yet. The G502 HERO's rate and profile go as the
-G502 X PLUS's do (see [The G502 HERO](https://github.com/gearbench/gearbench/wiki/Mouse-models#the-g502-hero)). Leaving host mode, the G502 HERO's
-firmware writes its running profile's two lighting records, unchanged, into
-its own settings memory.
+G502 X PLUS's do (see [The G502 HERO](https://github.com/gearbench/gearbench/wiki/Mouse-models#the-g502-hero)).
 
-While the daemon runs with host mode on, a G502 X PLUS is in host mode. No
-onboard profile runs, and G4 to G9 reach the daemon as the mouse's button
-reports, with no write to its onboard memory. The DPI stages and the report
-rate are onboard profile 1's, or a loaded game profile's own, sent live.
-`gearbench-ctl mouse` starts its `mode:` line with `host`. The wheel tilts
-scroll sideways as before, one notch at the tilt and one every 100 ms while
-it is held. The daemon makes these, and a tilt cannot be bound. A DPI set to
-one of the stages, by a DPI button, the paddle, the DPI row, the tray or
+While the daemon runs with host mode on, a G502 X PLUS is in host mode, and
+G4 to G9 reach the daemon with no write to its onboard memory. The DPI
+stages and the report rate are onboard profile 1's, or a loaded game
+profile's own. `gearbench-ctl mouse` starts its `mode:` line with `host`.
+The wheel tilts scroll sideways as in onboard mode, one notch at the tilt
+and one every 100 ms while it is held. The daemon makes these, and a tilt cannot be bound. A DPI set to
+one of the stages, by a DPI button, the DPI shift button, the DPI row, the tray or
 `mouse-dpi`, flashes the stage's color and leaves the mouse dark, as in
 onboard mode. The lighting comes back 5 s later.
 
-A mouse that refuses host mode runs profile 1 as with the switch off (or,
-for a mouse not yet tested or if the switch to profile 1 does not take, the profile
-it was on). `gearbench-ctl status` and a banner on the Mouse tab say host
+A mouse that refuses host mode runs profile 1 as with the switch off. It
+stays on the profile it was on if it is a model not yet tested, if profile 1
+fails its checksum (CRC), or if the switch to profile 1 does not take.
+`gearbench-ctl status` and a banner on the Mouse tab say host
 mode did not take, with the reason. If the mouse then also fails to switch
 back to onboard mode, it is left in host mode with its programmable buttons
 dead. `gearbench-ctl status` and the banner say so. In both cases Gearbench
 tries again when the mouse is next switched on or attaches, and at
 `gearbench-ctl mouse-host on`.
 
-When the daemon stops, the mouse goes back to onboard mode on profile 1, at
-the DPI it had outside a game profile's own stages. G4 to G9 then do what
+When the daemon stops, the mouse goes back to onboard mode at the DPI it had
+outside a game profile's own stages. It is then on profile 1, or, where
+profile 1 fails its CRC, on the profile it runs. G4 to G9 then do what
 profile 1 says (see [The buttons, G4 to G9](#the-buttons-g4-to-g9)). A mouse asleep at the stop is
 asked a second time, once the first request has woken it.
 
@@ -329,10 +367,11 @@ live. Against a mouse left in host mode by something else, it falls back to
 a live write, which takes no backup. The reply says which happened. With a
 game profile loaded, in host mode, it is that profile's own rate instead. On
 a mouse whose onboard profile Gearbench does not write yet, in host mode,
-the rate is sent live alone and kept for the model, and sent again at each
-setup in host mode (see [Host mode](#host-mode)). Outside host mode it is refused. The
+the rate is sent live alone and kept for the model (see [Host
+mode](#host-mode)). Outside host mode it is refused. A mouse without
+onboard profiles has the rate set live, and the row says so. The
 PRO X SUPERLIGHT 2 models and the PRO X2 SUPERSTRIKE list rates up to
-2000 Hz, or 8000 Hz on later firmware: the row offers 125 to 1000 Hz. While
+2000 Hz, or 8000 Hz on later firmware: the row lists 125 to 1000 Hz. While
 the mouse runs a higher rate, the row shows the rate profile 1 stores, or a
 dash where profile 1 stores none of these. `gearbench-ctl mouse` shows the
 rate the mouse runs.
@@ -348,9 +387,9 @@ are sent live, and nothing is written to the mouse's onboard memory.
   `gearbench-ctl mouse-dpi-stages` and `gearbench-ctl mouse-rate`, and the
   stage and rate rows on the Mouse tab, save to the game profile and leave
   profile 1 as it is. The reply says so. A profile with no stages of its own
-  starts from profile 1's. Left out, `--default` and `--shift` stay on
-  profile 1's default and shift DPIs, or on their places in the list when
-  those DPIs are gone. With host mode off, and on the G305, the commands and
+  starts from profile 1's. Left out, `--default` and `--shift` keep the
+  DPIs they had (profile 1's, on a profile with no stages of its own), or
+  their places in the list when those DPIs are gone. With host mode off, and on the G305, the commands and
   rows go on as with no game profile loaded.
 - The rows show the profile's own while it is loaded, and the Game profile
   row at the top of the DPI stages group says whose they are.
@@ -367,17 +406,17 @@ are sent live, and nothing is written to the mouse's onboard memory.
   stages, the DPI goes to its default stage. When the profile unloads, or
   one without its own stages takes its place, the DPI goes back to where it
   was before the profile loaded. None of these flashes the stage's color.
-- The DPI buttons, the paddle and the tray menu use the profile's own
+- The DPI buttons, the DPI shift button and the tray menu use the profile's own
   stages. A DPI chosen under them, with a button, the tray or `mouse-dpi`,
   is put back after a power cycle while the profile stays loaded. The DPI
   remembered for the desktop is left as it was.
 - An edit to the loaded profile's stages, or `gearbench-ctl reload` after a
   hand edit to its file, leaves the mouse on its DPI while the new list still
-  holds it. When the stage it is on changes value, it goes to the stage at the
-  same place in the list, and where the new list ends before that place, its
-  DPI stays as it is. With the paddle held, letting go puts the mouse on the
-  DPI it had before the paddle, followed through the edit the same way, as on
-  profile 1. If the mouse
+  holds it. When the stage it is on changes value or is removed, it goes to
+  the stage at the same place in the list, and where the new list ends
+  before that place, its DPI stays as it is. With the DPI shift button held,
+  letting go puts the mouse on the DPI it had before the button was pressed,
+  followed through the edit the same way, as on profile 1. If the mouse
   refused the profile's stages when it loaded and has not taken them since,
   the edit moves it as a load does. A stage a hand edit puts between the
   sensor's steps, or outside its range, is taken at the nearest DPI the
@@ -387,9 +426,9 @@ are sent live, and nothing is written to the mouse's onboard memory.
   not yet tested included. On a mouse not yet tested, the stage and rate rows
   stay on while they edit a game profile.
 - A profile's own stages and rate do not apply on the G305, on another mouse
-  with no host mode (its lookup of the button reports was refused, or found
-  none), or with `mouse-host off`. Such a mouse runs an onboard profile. The
-  G305, the G502 X PLUS and the G502 HERO run profile 1, and the two commands
+  with no host mode (its lookup of the button reports was refused or found
+  none, or it has no onboard profiles), or with `mouse-host off`. Such a
+  mouse runs an onboard profile, if it has any. The G305, the G502 X PLUS and the G502 HERO run profile 1, and the two commands
   and the rows write it; the reply says so. A mouse not yet tested keeps the
   profile it runs: the commands are refused, with nothing written to its
   onboard profile, and the rows are grayed out (see [Mouse models](https://github.com/gearbench/gearbench/wiki/Mouse-models)).
@@ -412,15 +451,16 @@ row in the Mouse tab's Lighting group, set the mouse's own color and effect,
 live as you drag. `mouse-effect` without `--color` keeps the mouse's color,
 or uses blue, `#0080ff`, where it has none. The Effect row shows the effect last set, which the daemon
 does not read from the mouse. It shows Static for a color of its own, or
-when none has been set since the daemon started. The mouse's color is not
-stored: `gearbench-ctl mouse` reports what was last written since the daemon
+when none has been set since the daemon started. Under Off, and under an
+effect with no color of its own such as Cycle, the picker is grayed out
+and says why, as on the Keyboard tab. The mouse's color is not stored: `gearbench-ctl mouse` reports what was last written since the daemon
 started.
 
-`gearbench-ctl mouse-sync on`, or the Mouse tab's Follow the keyboard switch,
-Follow the G915 with a G915 leading, makes every mouse with lights follow the
+`gearbench-ctl mouse-sync on`, or the Mouse tab's Follow the keyboard switch
+(Follow the G915 while a G915 leads), makes every mouse with lights follow the
 keyboard that leads. Such a mouse shows the background under Per-key,
-the Static color under Static and, steady, under the animations, and
-black under `disabled`. Live previews go to the mouse too. While a game
+the Static color under Static and, without the animation, under the
+animations, and black under `disabled`. Live previews go to the mouse too. While a game
 profile with a mouse color is loaded, the mouse shows that color instead,
 and a change to the keyboard's color leaves the mouse as it is. A mouse
 with no
@@ -429,7 +469,8 @@ lighting Gearbench drives, such as the G305, is left as it is, and
 scales its color by the keyboard's brightness. At 50%, the default, the
 mouse shows half of each color, and at 100% the color itself. A G213
 Prodigy has no brightness Gearbench can set, so while it is the leader the
-mouse shows each color whole. The mouse goes off with the screen lock. It dims
+mouse shows each color whole. With Lights off when locked on, as it is by
+default, the mouse goes off with the screen lock. It dims
 with the keyboard's idle dimming once nothing on the desktop, the mouse
 included, has been touched for the keyboard's Dim after time (see [Idle, lock
 and suspend](https://github.com/gearbench/gearbench/wiki/Idle,-lock-and-suspend)).
@@ -482,10 +523,13 @@ took.
 
 The Onboard profile 1 group on the Mouse tab shows what profile 1 holds: its
 stages and rate in one line, whatever a game profile's rows above show; the
-button write on the G502 X PLUS; and the backup. When a write failed and
-profile 1 could not be read back, or profile 1 fails its CRC, the Stages and
-rate row says so before the stages. Until that is settled, the Programmable
-buttons row says the buttons are not known and suggests neither write.
+buttons, with their write on the G502 X PLUS and, in host mode, on the G502
+HERO; and the backup. When a write failed and profile 1 could not be read
+back, or profile 1 fails its CRC, the Stages and rate row says so before the
+stages. Until that is settled, on a mouse whose onboard profile Gearbench
+writes, the Programmable buttons row and the `programmable buttons:` line of
+`gearbench-ctl mouse` say the buttons are not known and suggest neither
+write.
 
 Every write:
 
@@ -504,31 +548,36 @@ Every write:
   instead. In host mode, where no profile runs, the daemon takes the stages
   and rate from profile 1 at once, except any a loaded game profile has of
   its own. The mouse runs profile 1 when the daemon stops. The reply says
-  what holds while the daemon runs and what changes once it stops. After a
-  restore or a report rate change in host mode, the reply also says if the
-  mouse did not take the report rate. After the other writes in host mode,
-  it says if the mouse stopped answering. If the mouse did not answer, the
-  daemon sends the rate once it does. Otherwise the rate waits for the
-  mouse's next setup, as after it is switched off and on.
+  what holds while the daemon runs and what changes once it stops. In host
+  mode the reply also says if the mouse stopped answering after the write
+  or the live send of the report rate failed. If the mouse did not answer, the
+  daemon sends the rate once it does. Otherwise the daemon sets the mouse
+  up again a moment later, and that setup sends the rate again.
 
-The window locks those rows while a write is on its way, with a spinner
-beside the heading of the group whose row started it: Tuning for the
-Report rate, DPI stages for the stages, Onboard profile 1 for its own
-rows. A screen reader hears where the write goes, onboard profile 1 or
-the game profile. A toast says when the write is in effect. A write takes
-about a second when the mouse answers.
+The window locks the Report rate row, the DPI stages rows and Onboard
+profile 1's buttons and backup while a write is on its way and until the
+mouse is read back after it, with a
+spinner beside the heading of the group whose row started it: Tuning for
+the Report rate, DPI
+stages for the stages, Onboard profile 1 for its own rows. A screen reader
+hears where the write goes, onboard profile 1 or the game profile. A toast
+says when the write is in effect; in host mode, while the mouse runs another
+profile, or when a game profile's own stages or rate are saved, that is
+behind the toast's Details button. A write takes about a second when the
+mouse answers.
 
-The daemon keeps the mouse on profile 1. G HUB can leave the G502 X PLUS on
-profile 2, where G4 and G5 are back and forward again and nothing written to
-profile 1 shows. At attach and after each power-on, the daemon switches it
-back, which writes nothing to the mouse's memory, and puts the remembered
-DPI back. The journal notes the switch, and warns with the reason if it does
-not take. The daemon never switches to a profile 1 that fails its CRC, since
-what the mouse would run from it is not known. The journal and
-`gearbench-ctl status` say so, and say that writing the newest good backup
-over it with Restore profile backup… mends it. Outside host mode, where that
-other profile then runs, `gearbench-ctl status` says the mouse runs another
-profile and the Mouse tab shows a banner. Before a write, the Enable… and
+The daemon keeps the mouse on profile 1. Another program that drives these
+devices can leave the G502 X PLUS on profile 2, where G4 and G5 are back and
+forward again and nothing written to profile 1 shows. At attach and after
+each power-on, the daemon switches it back, which writes nothing to the
+mouse's memory, and puts the remembered DPI back. The journal notes the
+switch, and warns with the reason if it does not take. The daemon never
+switches to a profile 1 that fails its CRC, since what the mouse would run
+from it is not known. The journal and `gearbench-ctl status` say so, and say
+to write the newest good backup over it with Restore profile backup… before
+switching the mouse off. Outside host mode, where that other profile then
+runs, `gearbench-ctl status` says the mouse runs another profile and the
+Mouse tab shows a banner. Before a write, the Enable… and
 Restore profile backup… dialogs say that the write is not in effect while
 that profile runs. `gearbench-ctl mouse` names the profile on its `running:`
 line. In host mode no profile runs, and the daemon tries the switch again
@@ -536,8 +585,8 @@ when host mode ends.
 
 The enable write and the fallback live in the mouse's own memory, and no
 Gearbench setting records them. The mouse keeps either on another computer
-and through a reinstall of Gearbench. A different G502 X PLUS is on its
-factory profile until it gets its own write. `mouse-rate` and
+and through a reinstall of Gearbench. A different G502 X PLUS keeps what its
+own memory holds until it gets its own write. `mouse-rate` and
 `mouse-dpi-stages` change their own bytes and carry the button entries
 across.
 
@@ -550,22 +599,24 @@ Re-apply…, which writes the same entries again.
 
 In host mode, `gearbench-ctl mouse` starts the line by saying G4 to G9 come
 in the mouse's button reports. The row says first that G4 to G9 reach
-Gearbench directly. The group's description says the mouse runs profile 1
-without Gearbench. The row then has Write fallback… in place of Enable…, in
+Gearbench directly. The row then has Write fallback… in place of Enable…, in
 the accent color until profile 1 holds the fallback. Its dialog says what
-the write does and that every profile sector is backed up first.
+the write does and that every profile sector is backed up first. While the
+mouse does not answer and host mode is not set up on it yet, the line and
+the row read as outside host mode.
 
 On a mouse whose onboard profile Gearbench does not write yet, such as the
 G502 X LIGHTSPEED, the `programmable buttons:` line names no write. It gives
-each of the mouse's buttons and its job in profile 1, and says why. Outside
+each of the mouse's buttons and its job in profile 1, and the report's last
+line, `writes:`, says why. Outside
 host mode the `bindings:` line says the bindings work in host mode only, and
 the `in profile 1:` lines under it give each button's job. The Programmable
-buttons row gives the same buttons and jobs and offers neither write: its
-buttons are grayed out, neither in the accent color. In host mode the row
+buttons row gives the same buttons and jobs, and its write button is grayed
+out and not in the accent color. In host mode the row
 says first that the buttons reach Gearbench directly. Once Gearbench stops,
 this mouse runs the profile it ran before, since Gearbench does not switch
-it to profile 1. While profile 1 fails its CRC, the row gives no jobs and
-says the buttons are not known.
+it to profile 1. While profile 1 fails its CRC, as a blank one does, the
+line and the row still give the jobs.
 
 If a mouse refused the switch back to onboard mode, or answered and did not
 take it, it stays in host mode with its programmable buttons doing nothing.
@@ -605,10 +656,12 @@ Until the mouse moves, clicks or reports, the daemon sends it nothing on its
 own but a probe: 30 s after it went quiet, then at doubling intervals up to
 two minutes. It sends none while the mouse's receiver says the link is down.
 A command that writes to it, such as `gearbench-ctl mouse-dpi`, still tries
-it. `gearbench-ctl mouse` and the Mouse tab send it nothing: they show what
+it. A color or effect for a G502 LIGHTSPEED, a PRO WIRELESS or a mouse still
+showing its own lighting waits until the mouse answers.
+`gearbench-ctl mouse` and the Mouse tab send it nothing: they show what
 was last read from it. `gearbench-ctl mouse`, and the window's 5 s read on
-any tab while the window is on screen, bring its next probe within 30 s
-unless its receiver says the link is down. The G502 X PLUS's receiver says
+any tab while the window is on screen, bring the next probe of the mouse
+they show within 30 s unless its receiver says the link is down. The G502 X PLUS's receiver says
 when the mouse is switched on, and the daemon sets the mouse up again at
 once, lighting and DPI included.
 
@@ -624,4 +677,6 @@ A mouse off when the daemon starts is set up as soon as its receiver says it
 is switched on, or it moves, clicks or reports. Failing that, it is looked
 for again after 10 s, then less often, up to every two minutes. With no
 other mouse attached, `gearbench-ctl mouse`, or the window's 5 s read on any
-tab while the window is on screen, brings the next try within 30 s.
+tab while the window is on screen, brings the next try within 30 s. A mouse
+that could not be set up is tried again as soon as its receiver or cable is
+plugged back in.

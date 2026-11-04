@@ -22,6 +22,7 @@
 - [The Astro A50 X and A50 Gen 5](https://github.com/gearbench/gearbench/wiki/The-Astro-A50-X-and-A50-Gen-5)
 - [The PRO X 2, G522 and G325 LIGHTSPEED](https://github.com/gearbench/gearbench/wiki/The-PRO-X-2,-G522-and-G325-LIGHTSPEED)
 - [Spatial sound](https://github.com/gearbench/gearbench/wiki/Spatial-sound)
+- [Outputs](https://github.com/gearbench/gearbench/wiki/Outputs)
 
 **Around the desktop**
 

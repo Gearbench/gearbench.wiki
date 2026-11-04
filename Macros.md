@@ -1,10 +1,11 @@
-![The Macros tab: a macro of keys, a click and a line of text](https://github.com/gearbench/gearbench/raw/v1.2.1/docs/images/macros.png)
+![The Macros tab: a macro of keys, a click and a line of text](https://github.com/gearbench/gearbench/raw/v1.3.0/docs/images/macros.png)
 
 A G key or a mouse button bound to `macro:NAME` runs a macro: a list of
 steps, kept as one JSON file per macro in `~/.config/gearbench/macros/`.
 
 The Macros tab has the list of macros on the left, with New and Delete…, and
-one macro's editor on the right: its Name and Repeat rows and its Steps.
+one macro's editor on the right: its Name and Repeat rows and its Steps,
+with Run and Save in a bar that stays at the bottom.
 Pick a step type from the dropdown and press Add, or press Record…. A Key,
 Key down or Key up step has Change… to pick another key; the other steps are
 edited on their rows. A step's menu, at the row's end, has Move up, Move
@@ -13,11 +14,13 @@ row to take that row's place. Undo, on the message that says a step was
 removed, puts it back if the macro is below the 64-step limit and no step
 has been removed, moved or replaced since. Opening a macro, New and a
 recording replace the steps. Each macro in the list says which keys and
-buttons run it, and in which profile; deleting a macro names them. While
-`config.json` cannot be read, the daemon may hold bindings the window does
-not. A macro the window finds bound to no key or button then says nothing of
-which run it, and deleting it says only that the file is removed. Run and
-Save stay in a bar at the bottom.
+buttons run it, and in which profile, such as "G1 on M1" or, for a binding
+on the G-Shift layer, "G502 X PLUS G4 with G-Shift on M1"; deleting a macro
+names them. While
+`config.json` or the loaded game profile's file cannot be read, or before the
+window has read the game profiles, which it does once the daemon answers, the
+daemon may hold bindings the window does not. A macro the window finds bound to no key or button then says nothing of
+which run it, and deleting it says only that the file is removed.
 
 A file that cannot be read costs only that macro, and the Macros tab lists it
 in a dimmed row, with the reason. Two files can hold one name, compared as
@@ -57,7 +60,7 @@ A macro file looks like this:
 | `key_up` | `value` | releases them, in reverse |
 | `text` | `value` | types a string, one tap per character |
 | `delay` | `ms` | waits |
-| `click` | `button` | presses and releases `left`, `right`, `middle`, `side` or `extra` on the virtual mouse |
+| `click` | `button` | presses and releases `left`, `right`, `middle`, `side` or `extra` on the virtual mouse; the window calls `side` Back and `extra` Forward |
 | `click_down` | `button` | presses that button and holds it |
 | `click_up` | `button` | releases it |
 
@@ -87,12 +90,13 @@ pressed, in reverse order, when:
 - the macro is deleted or saved over while it runs, or its key no longer
   runs it after a rebind, an M profile switch, or a game profile loading or
   unloading;
-- the screen locks or blanks, the machine is about to suspend, or another
-  account or a text console takes the screen;
+- the screen locks, GNOME blanks the screen, the machine is about to suspend,
+  or another account or a text console takes the screen;
 - Stop or `gearbench-ctl macro-stop` stops it.
 
-A Toggle or Once macro a G key started keeps running while the keyboard is
-switched off or out of range.
+A Toggle or Once macro a G key started keeps running while its keyboard or
+headset is switched off or out of range. A While held one a headset's G key
+started stops at the end of the pass in progress, as if its key had come up.
 
 A macro that presses without releasing is allowed. The editor warns about
 it under the steps, and about a release of a key no earlier step left down,
@@ -113,9 +117,9 @@ Text steps send key codes, so what they type depends on your keyboard
 layout; they assume US ANSI. A text step takes only what that layout types:
 letters, digits, its punctuation, space, tab and newline. Any other
 character is refused when the macro is saved; in the window, Save and Run
-say which step by the number on its row. The pack and G HUB imports, in the
-window and on the command line, show a newline in a text step as ⏎ and a
-tab as ⇥.
+say which step by the number on its row and which character by its place
+in the text. The pack import, in the window and
+on the command line, shows a newline in a text step as ⏎ and a tab as ⇥.
 
 ## Repeat modes and limits
 
@@ -130,7 +134,7 @@ times a second. End a repeating macro with a delay longer than 0 ms, or a
 game may read a release and the next press as no release at all; the editor
 warns when it does not.
 
-One macro runs at a time: a new press cancels the one running. A toggled
+One macro runs at a time: starting one cancels the one running. A toggled
 macro has no key held down, so `gearbench-ctl status` names the macro
 running, `gearbench-ctl macros` stars it, and the window shows a banner with
 Stop.
@@ -138,8 +142,9 @@ Stop.
 The limits are 1,000 characters in a name, 64 steps, 256 characters in a
 text step, 60 s in a delay, and 50 ms between the starts of two passes.
 
-No macro starts while the screen is locked or blank, or while the machine is
-about to suspend. The journal says why a macro stopped or did not start, and
+No macro starts while the screen is locked, while GNOME has blanked it, or
+while the machine is about to suspend. The journal says when a lock, a blank
+or a suspend stops a macro or keeps a key or button from starting one, and
 Run and `macro-run` are refused with the reason. A G key bound to a key
 still works while the screen is locked.
 
@@ -163,19 +168,19 @@ the window with unsaved changes asks first. Save writes the open macro
 without asking, and asks only when its name belongs to another macro. Names
 match the way the files are named, so "my macro" belongs to "My Macro".
 Changing the name and saving renames the macro, and every binding that names
-it follows, except in a file changed on disk, one that could not be read or one
-whose save failed: that file keeps the old name, with a warning in the
-journal. A name cannot hold a control character, such as ESC, and a file
+it follows, except in a file changed on disk since the daemon read it, one
+that could not be read, one listed dimmed because another file of the same
+name is read instead, or one whose save failed: that file keeps the old
+name. The journal warns of each, but the rename does not read a game
+profile file listed dimmed, other than the loaded profile's: the journal
+names that file only as skipped. A name cannot hold a control character, such as ESC, and a file
 whose macro's name holds one, or runs past 1,000 characters, cannot be read;
 the white space at a name's two ends is cut off first. A save the daemon
 refuses stays in the editor, unsaved, with the reason. While a save or a
 delete is on its way, the list, New, Delete… and Save are grayed out. One the
 daemon does not answer keeps them grayed out until the daemon answers a
-request sent after it, or that one goes unanswered too. The macro files are
-then read, and a toast says whether the save or the delete went through, or
-that the files could not be read. When the `macros` folder cannot be listed,
-that save or delete gets no toast, and the tab shows the folder as one
-dimmed row.
+later request, or that one goes unanswered too. The tab then says whether it
+went through, or why the macros could not be read.
 
 ## Running a macro
 
@@ -187,8 +192,8 @@ runs, whatever started it, and its Stop stops any of them.
 
 A macro run this way has no key held down, so Once and While held run one pass,
 and Toggle runs until it is stopped: by Stop, `gearbench-ctl macro-stop`,
-another macro, a save or delete of it, a lock, a blank, a suspend, a switch
-to another session, or the daemon stopping. Rebinding a key or switching
+another macro, a save or delete of it, a lock, GNOME's screen blank, a
+suspend, a switch to another session, or the daemon stopping. Rebinding a key or switching
 profile leaves it running.
 
 `gearbench-ctl macro-run NAME` runs a saved macro the same way, and `--delay
@@ -228,19 +233,21 @@ the dialog is recorded.
   AltGr is Alt: AltGr+Q is `alt+q`, as the Press a key dialog binds it. A
   modifier pressed alone is recorded like any other key, keeping its side:
   tapped, the left Shift is `key shift` and the right `key rshift`; held, it
-  is `key_down`, the time, `key_up`. A Super tapped alone goes to GNOME's
+  is `key_down`, a delay, `key_up`. A Super tapped alone goes to GNOME's
   Activities overview and is not recorded.
 - A modifier held over a click is recorded where it went down and where it
   came up, and the macro plays it that way. Held over keys typed one after
   another, it goes into each key's step instead: Shift held over A and then
-  B records `key shift+a`, a delay and `key shift+b`. When a modifier has
-  been recorded on its own and is still held, a key pressed under it leaves
-  that modifier out of its step: Shift held, a click, then A held under it
-  records `key_down shift`, the click, `key_down a`, `key_up a` and, where
-  Shift came up, `key_up shift`, with the delays between them. When keys
-  overlap under a modifier, as in fast typing, a key's `key_up` can leave
-  the modifier out, or the modifier can get a `key_down` or `key_up` step of
-  its own, as it does when a click follows a capital with Shift still down.
+  B records `key shift+a`, a delay and `key shift+b`. When a left modifier
+  has been recorded on its own, as when a click came under it, and is still
+  held, it stays out of the steps of keys pressed under it and comes up at
+  its own `key_up`. A right one stays in their steps, spelled without its
+  side: the right Shift held over a click and a held A records
+  `key_down rshift`, the click, `key_down shift+a`, `key_up shift+a` and
+  `key_up rshift`. When keys overlap under a modifier, as in fast typing, a
+  key's `key_up` can leave the modifier out, or the modifier can get a
+  `key_down` or `key_up` step of its own, as it does when a click follows a
+  capital with Shift still down.
 - A key or button released in under 35 ms, with nothing recorded in between,
   is one `key` or `click` step. Held longer, it becomes a `_down` step, a
   delay and an `_up` step. Auto-repeat is dropped.
@@ -260,7 +267,7 @@ the dialog is recorded.
   is recorded as held when you press Stop, unless fewer than three steps are
   left before the limit: then it is left out, and nothing says so. A
   modifier still held after the key it went with, as Shift after a capital,
-  is left out at Stop.
+  with nothing recorded since, is left out at Stop.
 
 Stop hands the steps to the editor, replacing what is there, and asks first
 if the editor holds any steps. A recording with no steps replaces nothing: a

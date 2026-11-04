@@ -2,8 +2,9 @@ These live under `~/.config/gearbench/`
 (`$XDG_CONFIG_HOME/gearbench/` when that is an absolute path):
 
 - `config.json`: the three M profiles, each with its lighting for each
-  keyboard model, its G-key and MR layer bindings and its bindings for each
-  mouse model; which M profile is in use, and the game profile loaded by
+  keyboard model, its G-key and G-Shift layer bindings, and its bindings for each
+  mouse model and for that model's G-Shift layer (`mouse_shift`); which M
+  profile is in use, and the game profile loaded by
   hand, which the next start loads again; and each keyboard model's
   brightness and the saved colors. It also keeps the settings the window and
   the commands set: `mouse_sync_color`, `headset_sync_color`,
@@ -14,40 +15,51 @@ These live under `~/.config/gearbench/`
   `mouse_selected`, the mouse picked last on the Mouse tab or with
   `mouse-select`, which the next start picks again. `sync_keyboard` is the
   keyboard model that leads (see [More than one keyboard](https://github.com/gearbench/gearbench/wiki/The-keyboard#more-than-one-keyboard) for
-  what follows it), or null for the keyboard connected first since the
-  daemon started. `follow_leader` holds each keyboard model's follow switch
+  what follows it), or null for the one connected first since the daemon
+  started of those still connected. `follow_leader` holds each keyboard model's follow switch
   by its id, true or false, which the window's follow switch and
   `keyboard-follow` set; a model not in it follows. `keyboard_link_notices`,
   on by default and set only by hand, has the keyboard's receiver say when
-  the keyboard goes off or comes back.
+  the keyboard goes off or comes back. `battery_notices` holds each device's
+  low-battery notices, `30/15`, `10/5`, `off` or `30/15-urgent`, by its
+  model's id, as in `"c33e": "10/5"`, or by a headset's key, the one
+  `spatial.json` uses, as in `"a50": "off"`. [Low battery](https://github.com/gearbench/gearbench/wiki/Battery-and-DPI-notices#low-battery)
+  says what each does. A device not in it takes
+  `30/15`. A device or a setting this version does not know stays in the
+  file, the setting read as `30/15`. `never_dim_with_game_profile`, false
+  by default, keeps the keyboards from dimming or going dark for idleness
+  while a game profile is loaded (see
+  [Idle, lock and suspend](https://github.com/gearbench/gearbench/wiki/Idle,-lock-and-suspend)).
 - `profiles/`: the game profiles, one JSON file each, named after the
   profile: its name in lowercase, with its letters and digits kept and each
   run of anything else between them made one hyphen, as in `arc-raiders.json`
   for Arc: Raiders. A name with no letter or digit gets `profile-` and a short
   hash instead, and one that comes out longer than 200 bytes is cut short and
   given a hash at its end. Each file holds the profile's name, the programs
-  that load it, its lighting for each keyboard model, its G-key and MR layer
-  bindings, per mouse model its bindings and its own DPI stages and
-  report rate, and the color a mouse that follows the keyboard shows while
-  it is loaded.
-  Gearbench 1.1.0 reads a game profile with a mouse color, shows the
-  keyboard's color on a mouse that follows the keyboard, and leaves the
-  mouse color out when
-  it next saves that profile.
+  that load it, its lighting for each keyboard model, its G-key and G-Shift layer
+  bindings, per mouse model its bindings, those of its G-Shift layer and its
+  own DPI stages and report rate, and the color a mouse and a headset's
+  lights that follow the keyboard show while it is loaded.
 - `macros/`: the macros, one JSON file each.
 - `backup/`: a mouse's onboard sectors, saved before each write, and
-  copies of `config.json`, each game profile's file and `g432-eq.json` as
-  an earlier Gearbench wrote them, made once just before each file's first
-  save in this version's format. They are `config.v1.json`, `profiles.v1/`
-  and `g432-eq.v1.json`, or `config.v2.json` and `profiles.v2/` for a file
-  of version 2. If a copy cannot be made, nothing is saved and the message
-  gives the copy's path and why.
+  copies of `config.json` and each game profile's file as an earlier
+  Gearbench wrote them, made once just before each file's first save in
+  this version's format. They are `config.v3.json` and `profiles.v3/` for a
+  file Gearbench 1.1.0, 1.2.0 or 1.2.1 saved, and `config.v1.json` and
+  `profiles.v1/` for one of version 1.
+  If a copy cannot be made, nothing is saved and the message gives the
+  copy's path and why.
   `mouse-restore` takes the newest backup only if it is a regular file, or a
-  link to one, of exactly the mouse's sector size, 255 bytes, whose CRC
-  checks.
-- `spatial.json`: Gearbench Spatial's head, room and headset picked, written by the window
-  and `gearbench-ctl headset-spatial`, never by the daemon (see [Spatial
-  sound](https://github.com/gearbench/gearbench/wiki/Spatial-sound)).
+  link to one, of exactly the sector size the mouse gives (255 bytes on a
+  G305 or a G502 X PLUS), whose CRC checks.
+- `spatial.json`: Gearbench Spatial's head and room, and the headset picked,
+  which it and Outputs play to while more than one is plugged in, written by
+  the window and `gearbench-ctl headset-spatial`, never by the daemon (see
+  [Spatial sound](https://github.com/gearbench/gearbench/wiki/Spatial-sound)).
+- `outputs.json`: the balance Outputs keeps and the default output you had when
+  you switched it on, written by the window, `gearbench-ctl headset-outputs on`
+  and the Outputs service while it runs, never by the daemon (see
+  [Outputs](https://github.com/gearbench/gearbench/wiki/Outputs)).
 - `g432-eq.json`: Logitech G432 Equalizer's presets, the shipped three and
   those saved as new, and the one that plays, written by the window and
   `gearbench-ctl g432-eq`, never by the daemon (see
@@ -66,20 +78,24 @@ These live under `~/.config/gearbench/`
   and `gearbench-ctl g432-headset-presets`, never by the daemon (see [Other
   Logitech G headsets](https://github.com/gearbench/gearbench/wiki/The-Logitech-G432#other-logitech-g-headsets)). A missing one reads
   as the model's three starting presets; one that cannot be read, or holds a
-  preset that does not read, is kept as the A50's below is.
+  preset that does not read, is kept as the A50 Gen 4's below is.
 - `g933-eq-picked.json`, `g935-eq-picked.json` and `g633-eq-picked.json`: the
   preset picked on that model, its name and gains, written by the daemon
   when you pick one, which it sends again each time the headset connects;
-  Flat and `gearbench-ctl g432-headset-eq --flat` remove it.
+  Flat and `gearbench-ctl g432-headset-eq --flat` remove it. While it, or
+  a folder above it, is a link to something not there, such as a dotfiles
+  folder not mounted yet, the headset is sent no equalizer as it connects.
+  Flat then removes a link to the file itself, and says the pick could not
+  be removed while a folder's link is the one that is not there.
 - `a50x-eq.json`, `a50gen5-eq.json`, `pro_x_2-eq.json`, `g522-eq.json` and
   `g325-eq.json`: the preset library of the A50 X, the A50 Gen 5, the PRO X
   2, the G522 and the G325, each model's its own, written by the window and
   `gearbench-ctl audio-presets`, never by the daemon (see [The Astro A50 X
   and A50 Gen 5](https://github.com/gearbench/gearbench/wiki/The-Astro-A50-X-and-A50-Gen-5)). A missing one reads as the model's three starting
   presets. One that cannot be
-  read, or holds a preset that does not read, is kept as the A50's below
-  is.
-- `a50-eq.json`: the A50's preset library, written by the window,
+  read, or holds a preset that does not read, is kept as the A50 Gen 4's
+  below is.
+- `a50-eq.json`: the Astro A50 Gen 4's preset library, written by the window,
   `gearbench-ctl headset-eq --save-as`, `headset-library` and
   `headset-import --library`, never by the daemon (see [The preset library](https://github.com/gearbench/gearbench/wiki/The-headset#the-preset-library)). One
   that cannot be read, or is of another version, is never written over: the
@@ -92,20 +108,17 @@ These live under `~/.config/gearbench/`
 This version keeps the lighting of `config.json` and of each game profile,
 and the brightness, for each keyboard model, and the mouse bindings for each
 mouse model. Settings a Gearbench from before 1.1.0 saved load as the G915's, and
-their mouse bindings as the G502 X PLUS's. Gearbench 1.1.0 reads the
-`config.json` and game profiles this version saves, leaving out what it does
-not know. The exception is a file that binds a key under a name 1.1.0 does
-not know, such as G515-F1, G915X-G1 or G933-G1. Gearbench 1.1.0 refuses that file and
-writes nothing over it, and no backup is made for it. To go back to 1.1.0, first
-clear those keys in each M profile and game profile, as with
-`gearbench-ctl bind G515-F1 clear` and again with `--mr`. A headset's G key
-cleared that way stays in the file, bound to `none`, which 1.1.0 refuses too:
-delete its line from `config.json` and each game profile's file by hand. A Gearbench
-from before 1.1.0 cannot read the files once this version has saved them:
-it starts on its defaults and
-writes nothing over them. To go back to one, copy `backup/config.v1.json`
-over `config.json`, and each file in `backup/profiles.v1/` over the file of
-that name in `profiles/`.
+their mouse bindings as the G502 X PLUS's. The files are version 4, which no
+earlier Gearbench reads: once this version has saved them, Gearbench 1.2.1
+or an earlier one starts on its defaults, lists each game profile as one it
+cannot read, and writes nothing over them. To go back to 1.2.1, 1.2.0 or 1.1.0,
+copy `backup/config.v3.json` over `config.json`, and each file in
+`backup/profiles.v3/` over the file of that name in `profiles/`; for a
+Gearbench from before 1.1.0, do the same with `config.v1.json` and
+`profiles.v1/`. What changed since the copies were made is lost. Gearbench
+1.1.0 refuses a copy that binds a key under a name it does not know, such
+as G515-F1, G915X-G1 or G933-G1, and writes nothing over it: delete each
+such key's line from it by hand first.
 
 Each JSON file is read only if it is a regular file, or a link to one, of at
 most 1 MiB, that names each field once in each object. Anything else, a
@@ -140,35 +153,33 @@ sandbox applies nothing is saved. Set it for the manager too, with
 `ManagerEnvironment=` in `~/.config/systemd/user.conf`, or leave it unset.
 
 The A50's settings are in its base station, and the G432 keeps its sidetone
-itself. Of the headsets' settings, this folder keeps each model's equalizer
-presets, in its own `-eq.json` file such as `a50-eq.json` or `g432-eq.json`;
-the preset picked on a G933, G935 or G633, in its `-eq-picked.json`; a
-headset's G-key bindings, in `config.json` and each game profile's file; and
-whether the headsets' lights follow the keyboard, in `config.json`. The
-daemon's control socket is
+itself. The daemon's control socket is
 `$XDG_RUNTIME_DIR/gearbench.sock`, which refuses a request over 1 MiB, and
 its lock, which keeps a second daemon from starting, is
 `$XDG_RUNTIME_DIR/gearbench.lock`. Gearbench Spatial's PipeWire
 configuration, written each time its service starts the output, is
 `$XDG_RUNTIME_DIR/gearbench-spatial.conf`. The daemon refuses a
 `$XDG_RUNTIME_DIR` that another account owns or that other accounts may
-write in, and so does switching on or off the equalizer that runs on the
-computer for the G432 and its relatives, or switching on their noise
-suppression, since another account could put its own file in place of one
-of Gearbench's there. The daemon and those switches also refuse one below,
+write in, since another account could put its own file in place of one
+of Gearbench's there. So do switching on or off the equalizer that runs on
+the computer for the G432's family, switching on the noise
+suppression that runs on the computer for any headset, and Outputs, whose
+service fails at its start. The daemon, those switches and Outputs also refuse one
+below,
 or reached through, a folder other accounts may write in without the sticky
 bit, or a folder or link that an account other than yours or root owns,
-since another account could swap it for its own. The service checks
-`$XDG_RUNTIME_DIR` before each start, and makes it when it is missing. The
-`/run/user/<uid>` your login gets is none of these.
+since another account could swap it for its own. `gearbench.service`
+checks `$XDG_RUNTIME_DIR` before each start, and makes it when it is
+missing. The `/run/user/<uid>` your login gets is none of these.
 
 The headsets' audio files: `install.sh` writes
 `~/.config/alsa-card-profile/mixer/profile-sets/gearbench-astro-a50.conf`,
 `gearbench-astro-a50x.conf` beside it,
 `~/.config/wireplumber/wireplumber.conf.d/60-gearbench-astro-a50.conf`,
 `60-gearbench-logitech-g432.conf`, `60-gearbench-hidpp-headsets.conf` and
-`60-gearbench-astro-a50x.conf` beside it, and
-`~/.config/systemd/user/gearbench-spatial.service`; the package installs the
+`60-gearbench-astro-a50x.conf` beside it,
+`~/.config/systemd/user/gearbench-spatial.service` and
+`~/.config/systemd/user/gearbench-outputs.service`; the package installs the
 same under `/usr/share/alsa-card-profile/`, `/usr/share/wireplumber/` and
 `/usr/lib/systemd/user/`, with the spatial data in
 `/usr/share/gearbench/spatial`. When `XDG_CONFIG_HOME` is an absolute
@@ -185,26 +196,33 @@ Every keyboard change and every mouse binding is saved as it is made, and a
 color being dragged is saved at the release. Lighting and bindings go to the
 loaded game profile's own file, or to the M profile in `config.json` when
 none is loaded. The brightness, the saved colors, and the switches and times
-of "Idle, lock and suspend" go to `config.json` whatever is loaded. The
+of [Idle, lock and suspend](https://github.com/gearbench/gearbench/wiki/Idle,-lock-and-suspend) go to `config.json` whatever is loaded. The
 mouse's stages and rate go to the loaded game profile's file on a mouse with
 host mode and `mouse-host on`, and otherwise to its onboard profile 1. On a
 mouse whose onboard profile Gearbench does not write yet, that write is
 refused, and a rate set in host mode goes to `config.json` in its place. The
 mouse's own color and effect are not stored. A change on the A50 Gen 4's
 page waits for Save (see [Saving](https://github.com/gearbench/gearbench/wiki/The-headset#saving)), except to a library preset, which goes to
-`a50-eq.json` as it is made (see [The preset library](https://github.com/gearbench/gearbench/wiki/The-headset#the-preset-library)), and to Game output,
-Chat output and Mic input, which set GNOME's volumes as the slider moves
+`a50-eq.json` as it is made (see [The preset library](https://github.com/gearbench/gearbench/wiki/The-headset#the-preset-library)), to Noise
+suppression, which acts at once (see [Noise suppression](https://github.com/gearbench/gearbench/wiki/The-headset#noise-suppression)),
+to Battery notices, which goes to `config.json` as it is picked, and to Game
+output, Chat output and Mic input, which set GNOME's volumes as the slider moves
 (see [Status and battery](https://github.com/gearbench/gearbench/wiki/The-headset#status-and-battery) and [Mic input](https://github.com/gearbench/gearbench/wiki/The-headset#mic-input)). The G432's page has no
 Save: a G432 change takes effect at once, its equalizer's presets go to
 `g432-eq.json` as they change, and the adapter keeps its sidetone. On the
-page of one of the G432's relatives, a change takes effect at once too, and
+page of another headset of the G432's family, a change takes effect at once too, and
 the presets go to a file of the model's own, such as `g733-eq.json`; on a
 G933, G935 or G633, a preset picked goes to the model's `-eq-picked.json`,
-such as `g933-eq-picked.json`, as it is picked. The A50 X's page has no Save either:
-a change goes to the headset at once, and a library preset goes to
-`a50x-eq.json` as it is made. In the
-Spatial sound group, on any headset's page, the switch acts at once, and
-Headset it plays to, Head and Room go to `spatial.json` as they are chosen.
+such as `g933-eq-picked.json`, as it is picked. The page of the A50 X, the
+A50 Gen 5, the PRO X 2, the G522 and the G325 has no Save either: a change
+goes to the headset at once on a model whose changes are tested, and a
+library preset goes to a file of the model's own, such as `a50x-eq.json`, as
+it is made. On any headset's page, the Headset for
+computer sound group's Headset goes to `spatial.json` as it is chosen; in
+the Spatial sound group the switch acts at once, and Head and Room go to
+`spatial.json` as they are chosen.
+In the Outputs group, the switch and a program's move act at once, and the
+Outputs service keeps the balance in `outputs.json` as it settles.
 
 You can edit a file by hand, and the daemon does not write over your edit,
 apart from `g933-eq-picked.json`, `g935-eq-picked.json` and
@@ -215,10 +233,10 @@ window shows a banner with Reload…. For a macro's
 file, that covers a save, a rename or a delete of it, from the Macros tab,
 the G HUB import or the pack's; a macro's file deleted by hand is written
 again by a save. With the Game profiles dialog open, which covers the
-banner, the refusal also shows over the dialog. While the file the lighting
-on show is saved to, `config.json` or the loaded game profile's, is refused
-this way, a color or paint dragged in the window is refused too and shows
-nothing on the keyboard. The M keys still switch profile meanwhile. Which
+banner, the refusal also shows over the dialog. While saves to the file that
+holds the lighting you see are refused this way, a color or paint dragged in
+the window is refused too and shows nothing on the keyboard. That file is
+`config.json` or the loaded game profile's. The M keys still switch profile meanwhile. Which
 one is active is saved to `config.json`, so it goes unsaved only while
 `config.json` is the refused file.
 
@@ -247,14 +265,21 @@ If `config.json` cannot be read at a reload, nothing changes, and the reply,
 `gearbench-ctl status` and the window's banner give the file's error. Fix
 the file and reload, or run `gearbench-ctl save` to keep what the daemon
 holds, unless the daemon has been on its defaults since a start that could
-not read the file: then `save` is refused.
+not read the file: then `save` is refused. If the file could not be opened,
+as with `Permission denied`, `gearbench-ctl save` reads it first and fails
+until it can be read again: fix it, then reload, or save over it.
 
 If the loaded profile's file cannot be read, the profile keeps what it held,
-and the reply, `gearbench-ctl status` and the window's banner give the
-file's error until a reload reads it or `gearbench-ctl save` writes over it.
-Until then a change to that profile is refused: fix the file and reload, or
-run `gearbench-ctl save` to keep what the daemon holds. If its file has
-gone, the profile is unloaded and not loaded again at the next start.
+a change to it is refused, and the reply, `gearbench-ctl status` and the
+window's banner give the file's error. Fix the file and reload, or run
+`gearbench-ctl save` to keep what the daemon holds. If the file could not be
+opened, as with `Permission denied`, `gearbench-ctl save` reads it first
+and fails until it can be read again: fix it, then reload, or save over it.
+If the error says the
+profiles folder could not be listed, only fixing the folder and reloading
+helps: `gearbench-ctl save` writes through that folder and fails. If its file
+has gone,
+the profile is unloaded and not loaded again at the next start.
 
 At a start, a profile loaded by hand whose name was edited in its file loads
 under the new name when that file is the one named for the profile in
@@ -268,11 +293,11 @@ A `lights_off_when_locked`, `mouse_sync_color`, `headset_sync_color`,
 `follow_leader`, `dpi_notices`, `mouse_host_mode` or `tray` changed in the
 file takes effect at a reload as `lock-lights`, `mouse-sync`,
 `headset-sync`, `keyboard-follow`, `dpi-notices`, `mouse-host` or `tray`
-would, and `idle_dim_after`, `idle_off_after` or `never_dim` as `idle`
-would. A `sync_keyboard` changed in the file makes the
-keyboard it names lead, or with null the one connected first, as
-`sync-keyboard` or the Leader row in the Keyboard tab's Lighting group
-does. A `mouse_selected` changed in the file
+would, and `idle_dim_after`, `idle_off_after`, `never_dim` or
+`never_dim_with_game_profile` as `idle` would. A `sync_keyboard` changed in
+the file makes the keyboard it names lead, or with null the one connected
+first, as `sync-keyboard` or the Leader row in the Keyboard tab's Lighting
+group does. A `mouse_selected` changed in the file
 picks that mouse, as at a start. Otherwise the mouse's onboard profile is
 left alone. In host mode the loaded game profile's own DPI stages and rate follow
 its file, and on a mouse whose onboard profile Gearbench does not write yet,

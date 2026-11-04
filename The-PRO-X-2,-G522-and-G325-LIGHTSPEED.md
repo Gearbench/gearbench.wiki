@@ -14,22 +14,28 @@ Its page is the A50 X's (see [The Astro A50 X and A50 Gen 5](https://github.com/
 rows each model has:
 
 - The model's name, with Status, which says Through its receiver, or On its
-  cable for the G522 on its cable, and Battery.
+  cable for the G522 on its cable; Battery; Not yet tested on this model,
+  with its Device report button; Read only, while Gearbench changes nothing
+  on it; and Battery notices.
 - Microphone: Sidetone: your voice in the earcups, from 0 to 100% on the PRO
-  X 2 and from 0 to 9 on the G522 and the G325; Noise suppression on the
-  PRO X 2 and the G325; Mic input (see [Mic input](https://github.com/gearbench/gearbench/wiki/The-headset#mic-input)); and Input level (see
-  [Input level](https://github.com/gearbench/gearbench/wiki/The-headset#input-level)).
+  X 2 and from 0 to 9 on the G522 and the G325; Noise suppression, the
+  headset's own on the PRO X 2 and the G325 and the computer's on the G522,
+  with Test the microphone under it on the G522 (see [Noise
+  suppression](https://github.com/gearbench/gearbench/wiki/The-headset#noise-suppression)); Mic input (see [Mic
+  input](https://github.com/gearbench/gearbench/wiki/The-headset#mic-input)); and Input level (see [Input level](https://github.com/gearbench/gearbench/wiki/The-headset#input-level)).
 - Equalizer: Headphones. On the PRO X 2, the five bands the headset keeps
   in itself, at 80, 240 and 750 Hz and 2.2 and 6.6 kHz, from -12 to +12
-  dB, which Gearbench shows and does not change; its library on this
+  dB, which Gearbench shows and does not change, as the group's line says; its library on this
   computer keeps presets of these five bands, in whole dB. On the G522 and the G325, the ten
   bands it plays, from 20 Hz to 20 kHz, each from -6 to +6 dB.
 - Settings: Auto sleep, the minutes the headset waits idle before it
   sleeps, from 1 to 255, or Never at 0, a number you type or step with
   its buttons, sent once you stop, as the Keyboard tab's idle times are;
   Eco mode, the headset's battery saver, on the G522 and the G325; and Put
-  back.
-- Spatial sound.
+  back…, which asks first, as on the A50 X's page.
+- Headset for computer sound, while more than one headset is plugged in or
+  once you have picked one, then Outputs and Spatial sound, as on the A50 X's
+  page.
 
 Each model's library starts with Media, Gaming and Everyday for the
 headphones, in the model's own bands; on the PRO X 2 and the G522 they are
@@ -53,7 +59,9 @@ writes to the headset is grayed out; `gearbench-ctl audio` says the
 headset is not answering and gives the same readings, and the tray keeps
 its battery line. Gearbench asks again after 5 seconds, then less often, up to
 once a minute, and reads the headset once it answers. When the headset
-goes away, its receiver says so, and the page shows it asleep at once. On
+goes away, the page shows it asleep as soon as its receiver says so, or
+as soon as the headset does not answer a read, as after the computer
+resumes. On
 its cable, the G522 is read the same way with no receiver between, and
 unplugging the cable is the headset gone. With its receiver plugged in too,
 Gearbench reads the G522 on its cable; plugged in while the headset is in

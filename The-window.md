@@ -1,10 +1,9 @@
-![The window on its Keyboard tab, with its four tabs and the main menu's button](https://github.com/gearbench/gearbench/raw/v1.2.1/docs/images/hero.png)
+![The window on its Keyboard tab: its four tabs, the main menu's button at the top right, and a G915 painted key by key](https://github.com/gearbench/gearbench/raw/v1.3.0/docs/images/hero.png)
 
-The four tabs at the top, the main menu at the top right.
-
-Open the window with `gearbench-ctl gui`, from Gearbench in the app grid, or
-with Open Gearbench in the tray icon's menu. It has four tabs, Keyboard,
-Mouse, Headset and Macros, and always opens on the Keyboard tab.
+Open the window with `gearbench-ctl gui`, from Gearbench among your
+applications, or with Open Gearbench in the tray icon's menu. It has four
+tabs, Keyboard, Mouse, Headset and Macros, and always opens on the Keyboard
+tab.
 
 The window shows the daemon's live state, so a change made with an M key or
 with `gearbench-ctl` shows in it too. An M key, a program, the tray icon's
@@ -27,7 +26,7 @@ that base station every 5 s on its own (see [Status and battery](https://github.
 
 The main menu, at the top right, has six entries:
 
-- Game profiles… opens the Game profiles dialog (see [Game profiles](https://github.com/gearbench/gearbench/wiki/Game-profiles)).
+- Game profiles opens the Game profiles dialog (see [Game profiles](https://github.com/gearbench/gearbench/wiki/Game-profiles)).
 - Import from G HUB… brings over G HUB's profiles, bindings and macros (see
   [Moving from G HUB](https://github.com/gearbench/gearbench/wiki/Moving-from-G-HUB)).
 - Import pack… opens the profiles and macros pack, as the button of that
@@ -42,7 +41,7 @@ The main menu, at the top right, has six entries:
   opens what a bug report needs, with Copy Text and Save As: the version,
   the daemon's `status` reply and its problems, whether you may open each
   device's hidraw node and `/dev/uinput`, what systemd and PipeWire say of
-  spatial sound, and the daemon's last 30 journal lines, with your home
+  spatial sound, and the last 30 journal lines of the daemon and of systemd about it, with your home
   folder written as `~`.
 
 ## The device tabs
@@ -54,12 +53,21 @@ Until the window has seen a device, its tab shows Looking for the keyboard…
 (or the mouse, or the headset), then Keyboard not available (or Mouse, or
 Headset) with the reason. The reasons include no device found, a device or
 receiver that does not answer, a device found that could not be set up and
-no permission to open its node. No permission means its udev rule is
-missing or not applied, or another account or a text console has the seat.
+no permission to open its node, the file under `/dev` that Gearbench opens to
+talk to it. No permission means its udev rule is missing or not applied, or
+another account or a text console has the screen.
+With no headset plugged in, the Headset tab's reason is No headset found;
+plug one in, an Astro A50 Gen 4's switch on PC. Whatever the Headset tab
+says there, the Outputs and Spatial sound groups show under it, since
+Outputs and Gearbench Spatial run without a headset and without the daemon
+(see [Outputs](https://github.com/gearbench/gearbench/wiki/Outputs)). Headset for computer sound shows above them while
+more than one headset is plugged in or once you have picked one.
 While the daemon does not answer, the tab says Waiting for the daemon….
 With the window on screen, a mouse can take up to about 40 s to appear after
 you switch it on. Once the window has seen a device, the tab keeps its rows
-after the device goes, until the window closes.
+after the device goes, until the window closes. On the Headset tab, a
+headset's page goes with the headset, but for the Astro A50 Gen 4's, which
+shows while no headset is plugged in.
 
 Once a device is seen, the tab's first group is named after it; before
 that it has the tab's name. On every tab and headset page, the first group's
@@ -67,13 +75,15 @@ Status row has a green check mark while the device is there. It has a red
 error sign and says why once the device is gone or while the daemon does not
 answer; no message pops up for it. When a device the daemon has reached
 stops answering, the row has an amber warning sign and says what to do:
-press a key on the keyboard, move the mouse or switch it on. A device the
+press a key on the keyboard, move the mouse or switch it on. A keyboard on
+its cable, which it leaves when switched off, says Not answering instead,
+with the `journalctl` command that says why. A device the
 daemon has not reached, such as one switched off when its receiver was
 plugged in or when the daemon started, shows the daemon's reason instead.
 The keyboard's Status row then has an amber warning sign, and the mouse's a
 red error sign, even with its receiver plugged in. The row says On its cable
-or Through its receiver, with the `/dev/hidraw` node in its tooltip. A
-headset's says On its cable, or Through its base station, its receiver or
+or Through its receiver, with the `/dev/hidraw` node in its tooltip and, for
+a screen reader, in its description after the route. A headset's says On its cable, or Through its base station, its receiver or
 its USB adapter. Before the first answer, a headset page's row says Looking
 for the headset…, with a spinner where the sign goes.
 
@@ -86,30 +96,35 @@ it links there. Its settings and lighting go with it.
 
 Some models were built without one on hand, and some of those, such as the
 G815, the PRO WIRELESS or the G522 LIGHTSPEED, have not been tested on one
-yet. For those, the first group also has a Not yet tested on this model row. A device report from yours shows what works and what to fix. The
-row's Device report button opens the form in your browser, and
-`gearbench-ctl report`, run in a terminal, prints what to paste into it (see
-[Reporting a device](https://github.com/gearbench/gearbench/wiki/Reporting-a-device)). What Gearbench writes to such a model, and what it
-refuses until a test, is in "The models and their ids". On a mouse, each
-write to its onboard memory is refused, with nothing written.
+yet. For those, the first group also has a Not yet tested on this model
+row. What Gearbench writes to such a model, and what it refuses until a
+test, is in [The models and their ids](https://github.com/gearbench/gearbench/wiki/The-models-and-their-ids). On a
+mouse, each write to its onboard memory is refused, with nothing written. A
+device report from yours shows what works and what to fix. The row's Device
+report button opens the form in your browser, and `gearbench-ctl report`,
+run in a terminal, prints what to paste into it (see
+[Reporting a device](https://github.com/gearbench/gearbench/wiki/Reporting-a-device)).
 
-![A PRO X SUPERLIGHT's group on the Mouse tab, with the row Not yet tested on this model and its Device report button](https://github.com/gearbench/gearbench/raw/v1.2.1/docs/images/untested-row.png)
+![A PRO X SUPERLIGHT's group on the Mouse tab, with the row Not yet tested on this model and its Device report button](https://github.com/gearbench/gearbench/raw/v1.3.0/docs/images/untested-row.png)
 
 The Battery row gives the percentage, with the state after a comma when the
-device is not on battery, in the tray menu's words: 64%, 64%, charging, or
-Fully charged. It is amber below 30% and red below 15% while not plugged in.
-It says Not read while the device answers but has given no reading, and
+device is not on battery, in the tray menu's words: "64%", "64%, charging",
+or "Fully charged". Its icon is amber below 30% and red below 15% while not
+plugged in, or below 10% and 5% for a device whose notices are set to At
+10% and 5%. The row says Not read while the device answers but has given
+no reading, and
 shows a dash with no device there. A keyboard on its cable that gives no
 reading shows a power plug and On its cable. The G305 reports only a coarse
 level, shown as "about 90%". The G915 and the G915 TKL report only their
 voltage; the percentage comes from Logitech's own curves for the G915, one
 on battery and one charging. The charging curve ends at 91%, so above 4.10 V
 while charging, the G915 and the G915 TKL read "charging, nearly full", with
-no number. `gearbench-ctl status` prints the voltage beside the reading. A
-G515 LIGHTSPEED TKL or PRO X TKL through its receiver, or a G915 X
-LIGHTSPEED model on either route, reports its own percentage and tells
-Gearbench each time it changes. The Battery row and the tray then show the
-new level at once.
+no number. `gearbench-ctl status` prints the voltage beside each reading
+that has one, a mouse's or a headset's too, and `gearbench-ctl mouse`
+beside the mouse's. A G515 LIGHTSPEED TKL through its receiver, or a PRO X
+TKL or a G915 X LIGHTSPEED model on either route, reports its own
+percentage and tells Gearbench each time it changes. The Battery row and
+the tray then show the new level within a few seconds.
 
 The G502 X PLUS's battery is the last level it reported by itself, or the
 level read before its first report. The G305's is the level last read from
@@ -119,17 +134,38 @@ not today. The tray, `gearbench-ctl status` and `mouse` show it the same
 way. A keyboard or mouse that has gone, or one the daemon cannot be asked
 about, shows no reading.
 
+A device with a battery has a Battery notices row, after the Not yet tested
+row where there is one: At 30% and 15%, At 10% and 5%, Off, or At 30% and
+15%, urgent (see [Low battery](https://github.com/gearbench/gearbench/wiki/Battery-and-DPI-notices#low-battery)). Where the desktop warns of
+the device's battery too, the row leaves the urgent choice out and says
+"KDE Plasma also warns, so no urgent choice". Where urgent is the setting
+already, the row keeps it and says "KDE Plasma also warns, so 15% is not
+urgent". On GNOME, both lines name GNOME. The tooltip then gives the
+reason: an urgent notice would come on top of the desktop's own. The row
+shows while the device is attached.
+
+The Firmware row of a keyboard or mouse gives the version of the firmware
+it runs, such as U1 69.00.B0009, and `gearbench-ctl status` prints it on a
+`firmware:` line. Gearbench reads it as the device attaches, and not again
+until it attaches again. Some devices have no Firmware row and work all the
+same: one with no version to give, and, until it attaches again, one that
+refused the question or gave an answer cut short, or a mouse that did not
+answer it. The journal says why for each but one with no version to give.
+The row goes
+once the device has gone, and while the daemon does not answer.
+
 While the keyboard is away or not answering, a banner says Changes are saved
 and will show when the G915 is back, with your keyboard's model in place of
 G915. The Mouse tab shows the same banner while the mouse does not answer.
 Its rows for what the mouse holds, such as DPI and the lighting, are grayed
 out; Host mode and the button rows, which Gearbench keeps, stay live.
 
-The first group of the Headset tab's A50 page belongs to the base station.
-Its Status row shows a green check mark with Through its base station, and
-an amber warning sign with Switched off or out of range, Switched off,
-docked, or The Astro A50 Gen 4's base station is not answering; unplug it and
-plug it back in. It shows a red error sign with the reason once the base
+The first group of the Headset tab's A50 page is titled with the model,
+Astro A50 Gen 4. Its Status row shows a green check mark with Through its
+base station, and an amber warning sign with "Switched off or out of range;
+switch it on, or bring it near its base station", "Switched off, docked", or
+"The Astro A50 Gen 4's base station is not answering; unplug it and plug it
+back in". It shows a red error sign with the reason once the base
 station is gone or while the daemon does not answer. The rows that change the
 base station's settings are grayed out while it does not answer or while it
 saves. See [Status and battery](https://github.com/gearbench/gearbench/wiki/The-headset#status-and-battery) under "The headset".
@@ -140,11 +176,11 @@ A banner under the header stays up while one of these lasts:
 
 - The daemon is not running. The banner says the G keys type their onboard
   bindings while the daemon is down, or may type nothing if it was killed.
-  It has Start it, which runs `systemctl --user start gearbench`. While that
+  It has Start daemon, which runs `systemctl --user start gearbench`. While that
   runs, the banner says Starting the Gearbench daemon… with no button. After
   a failed start, the banner gives what systemctl said, or says that
-  systemctl did not finish in 30 s or that the daemon exited at once or did
-  not listen within 5 s.
+  systemctl took over 30 s or that the daemon exited at once or was
+  not ready within 5 s.
 - The daemon runs but did not answer in time, busy with a mouse profile
   write, for example, or sent a reply that could not be read. The banner has
   no button, since starting the daemon again would do nothing.
@@ -185,19 +221,30 @@ daemon lists for a mouse:
   could not be set up, unless the tab already gives it as the reason it
   shows no mouse
 
+The Headset tab has one too, over every headset's page, with a line for each
+problem the daemon lists for a headset: one whose node Gearbench has no
+permission to open, one that could not be set up, one that does not answer,
+one switched off or out of range, and a second headset of the G432's family
+that is not driven. Where the tab
+gives one of them as the reason it shows no headset, the banner leaves that
+one out.
+
 A refused change comes back as a toast. A refusal too long for a toast shows
 its first clause, or That did not work, with the whole of it behind Details.
 A change the daemon refuses because `config.json`, the loaded game profile's
 file or a macro's file was edited on disk, or because one of the first two
 could not be read, goes on the banner with Reload… instead. The Game
 profiles dialog covers that banner, so while the dialog is open the refusal
-also comes back over it as a toast. While the window itself cannot read one
-of the first two, it sends no binding, keyboard color or keyboard effect
-change, Save as… or Save to M profile, and says why in a toast. A device
+also comes back over it as a toast. While the window itself cannot read
+`config.json` or the loaded game profile's file, it sends no binding,
+keyboard color or keyboard effect change, Save as… or Save to M profile.
+While it cannot read `config.json`, it sends no new Name for the M profile
+either. Each time, it says why in a toast, and the row over the drawn
+keyboard starts with "Not sent" and names the file. A device
 failure is said in plain words, with the raw error behind Details, under the
 words. A note too long for a toast, such as the one a mouse write gives in
-host mode, shows its first sentence or a short summary, with the whole note
-behind Details. A dropdown entry that needs explaining has a tooltip.
+host mode, shows its first sentence or clause or a short summary, with the
+whole note behind Details. A dropdown entry that needs explaining has a tooltip.
 
 ## Closing the window
 
@@ -210,22 +257,25 @@ window open; close the window again. A change refused then keeps the window
 open, shows the reason and puts the row back. The next close asks again
 about unsaved macro changes, even those you chose to discard. A change the
 daemon never got, because it is not running or its socket could not be used,
-keeps the window open too, under the banner that says so. A failure then
-does not keep the window open for a Spatial sound action, a volume set on
-Game output, Chat output or Mic input, or a change to the G432's equalizer,
-its Noise suppression or a preset library. Macro changes made while it waits
-are asked about before the window closes, unless a macro save or delete is
-still on its way.
+keeps the window open too, under the banner that says so. So does a change
+the window makes on this computer itself that fails then, with the reason
+shown: a Spatial sound action, a change in the Outputs group, a volume set
+on Game output, Chat output or Mic input, a switch of the computer's Noise
+suppression, or a change to the G432's equalizer or a preset library. A
+G432 equalizer change that is saved but not set on the equalizer does not
+keep the window open, since the change stands. Macro changes made while it
+waits are asked about before the window closes, unless a macro save or
+delete is still on its way.
 
 ## The color picker
 
 The Keyboard and Mouse tabs and a headset's Lighting group use the same
-color picker, in the Color row: Brush under Per-key, and First color, with a
-Second color row under it, under Pulsar point. Click the row to
+color picker, in the Color row. Under Per-key that row is titled Brush; under
+Pulsar point it is First color, with a Second color row below it. Click the row to
 open it: a square for saturation and value over a strip for hue, then the
 Hex row and the Saved colors row. As you drag, the color shows live on the
-mouse, and on a keyboard lit key by key under Static; on the G213 it shows
-when you let go. A keyboard
+mouse, and on a keyboard lit key by key under Static; on the G213 and a
+headset it shows when you let go. A keyboard
 color is saved when you let go, the
 Brush only with the keys it paints.
 
@@ -243,6 +293,7 @@ The Hex row takes six hex digits, `#0080ff` or `0080ff`; three digits,
 + in the Saved colors row keeps the current color, and a click on a saved
 color applies it. Every picker shows the same list, so a color saved on the
 Keyboard tab is there on the Mouse tab too. The row holds 24 colors; + on
-a full row drops the oldest and names it. A `config.json` edited by hand to list more cannot be read. To remove
-one, right-click it, or focus it and press Delete, Backspace, the Menu key
-or Shift+F10; the window asks first.
+a full row drops the oldest and names it. To remove one, right-click it, or
+focus it and press Delete, Backspace, the Menu key or Shift+F10; the window
+asks first. A `config.json` edited by hand to list more than 24 cannot be
+read.

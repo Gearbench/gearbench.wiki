@@ -10,12 +10,12 @@ any program you run can read your typing on them; Gearbench drops those
 reports unread. They are the node through its receiver of the G515
 LIGHTSPEED TKL, the PRO X TKL LIGHTSPEED, the G915 X LIGHTSPEED and the G915
 X LIGHTSPEED TKL, and the control interface on its cable of the G815, the
-G813 and the G213 Prodigy. On Linux 7.3 or later, going by the kernel's
-source, the G915 TKL's and the G913 TKL's own node behind its receiver is
-one too. Pair
-no other keyboard to the receiver of one of these keyboards. Going by the
-kernel's source, a keyboard paired there after it could have its keystrokes
-arrive on the node of the one paired first.
+G813 and the G213 Prodigy, whose interface is taken to be one as the G815's
+is. On Linux 7.3 or later, going by the kernel's source, the G915 TKL's and
+the G913 TKL's own node behind its receiver is one too. Pair
+nothing else to the receiver of one of these keyboards. Going by the
+kernel's source, a keyboard or mouse paired there after it could have the
+keystrokes it sends arrive on the node of the one paired first.
 
 The control interface of the G502 HERO, the G502 X, the G203 LIGHTSYNC and
 the G102 LIGHTSYNC carries the keystrokes the mouse sends for a button its onboard profile binds
@@ -24,13 +24,22 @@ behind its receiver. A program you run can read those the same way.
 
 The control interface of the G515 TKL, of the G515 LIGHTSPEED TKL on its
 cable and of the G915 X, G316 X and G512 X models carries each press and
-release of Ctrl, Shift, Alt, Super and FN once a program asks the keyboard
-for them. Gearbench asks each time it
-sets one of these keyboards up, to light its FN keys, and reads only FN. The
-keyboard keeps sending them until it loses power, even after Gearbench
-stops: switched off, or unplugged where it has no battery. A G915 X
-LIGHTSPEED kept sending them with its cable unplugged and plugged back in.
-Any program you run can ask for them itself.
+release of Ctrl, Shift, Alt and Super, and of FN while its custom
+assignments are on, once a program asks the keyboard for them. Gearbench
+asks each time it sets one of these keyboards up, to light its FN keys, and
+reads only FN. Even after Gearbench stops, the keyboard is taken to keep
+sending them until it loses power: switched off, or unplugged where it has
+no battery. A wired G515 TKL did, and a G915 X LIGHTSPEED kept sending them
+with its cable unplugged and plugged back in; the others are taken to. Any
+program you run can ask for them itself. It can also set one of these
+keyboards' keys to come there in place of typing, read them and type them
+back, so the control interface can carry what you type. F1 to F4 came there
+on a wired G515 TKL; other keys are taken to do the same.
+
+While Gearbench runs, the control interface of the G915 TKL, the G913 TKL
+and the PRO X TKL LIGHTSPEED is taken to carry each press of an F key, since
+Gearbench types those keys itself. Any program you run can make the keyboard
+send them there.
 
 `70-gearbench-uinput.rules` lets any program you run create a virtual
 keyboard.
@@ -51,10 +60,15 @@ the seat. So put only your own account in the group. To set it up:
    what you type or press, into `/etc/udev/rules.d/`. A copy there overrides
    the installed rule by name, and a reinstall or upgrade leaves it alone.
 2. In each copy, put `GROUP="<group>", MODE="0660"` in place of
-   `TAG+="uaccess"`, and put only your own account in that group.
-3. Run `sudo udevadm control --reload`, then plug the devices in again. The
-   access the installed rules gave lasts until each device is plugged in
-   again, and to `/dev/uinput` until the machine restarts.
+   `TAG+="uaccess"`.
+3. Put only your own account in that group.
+4. Run `sudo udevadm control --reload`, then restart the machine. The access
+   the installed rules gave lasts until each device is plugged in again, and
+   to `/dev/uinput` until the machine restarts. The daemon gets a group your
+   account has just joined when your user manager next starts: at your next
+   login once every session of yours has ended or, with lingering on, when
+   the machine next restarts. Plugged in again before that, the keyboards and
+   mice the copies cover are not driven.
 
 With the steam-devices package installed, its own rule grants
 `/dev/uinput` too; the uinput rule's comment says what to do about it.
@@ -68,13 +82,15 @@ Each rule and what it grants:
   buttons too and, going by the kernel's source, the keystrokes of a button
   its onboard profile binds to a key. The G502 X PLUS's event node, where the
   daemon reads G4 to G9 with host mode off, carries the same through the
-  receiver. It is readable by the `gearbench` group and writable by root
-  alone. A program that could write it could move the pointer and click,
+  receiver, and its pointer's node on its cable, interface 00, is granted the
+  same way. Each is readable by the `gearbench` group and writable by root
+  alone. A program that could write one could move the pointer and click,
   and, through the receiver, type. A program of any account in the group
   that has it open can still take the mouse from your session until it lets
-  go, or change what its buttons send until the mouse is plugged in again.
-  No other node of the devices is granted. With
-  host mode on, the default, G4 to G9 come in the mouse's button reports.
+  go, or change what its buttons send until the mouse is plugged in again,
+  going by the kernel's source. No other node of the devices is granted.
+  With host mode on, the default, G4 to G9 come in the mouse's button
+  reports.
   The group is still needed for G4 to G9 whenever host mode does not take,
   and for the warning about a keyboard paired to the mouse's receiver (see
   [The mouse](https://github.com/gearbench/gearbench/wiki/The-mouse)).
@@ -95,17 +111,17 @@ Each rule and what it grants:
   Alt, Super and FN keys you press, as said above. Through its receiver, the
   rule grants the G515 LIGHTSPEED TKL's own node, which also carries what you
   type on the keyboard, so a program you run can read it.
-- `70-g915-tkl.rules` lets you open the G915 TKL's control interface on its
-  cable and through its receiver. Which interfaces those are has not been
+- `70-g915-tkl.rules` lets you open the control interface of the G915 TKL
+  and of the G913 TKL, on its cable and through its receiver. Which interfaces those are has not been
   checked on the hardware. The rule's comment says how to check them and, if
   one is not 02, how to take back the rule's grant of interface 02 there
   with a copy in `/etc/udev/rules.d/`. On a kernel that gives the keyboard a
   node of its own behind its receiver, Linux 7.3 or later going by the
   kernel's source, the rule grants that node. That node also carries what
   you type on the keyboard, so a program you run can read it.
-- `70-g815.rules` lets you open the G815's control interface on its cable.
-  That interface also carries what you type on the G815, so a program you
-  run can read it. Which of its interfaces is the control one has not been
+- `70-g815.rules` lets you open the G815's control interface on its cable,
+  and the G813's, which has the same id. That interface also carries what
+  you type on the keyboard, so a program you run can read it. Which of its interfaces is the control one has not been
   checked on the hardware.
 - `70-pro-x-tkl.rules` lets you open the PRO X TKL LIGHTSPEED's control
   interface on its cable, taken to be 02 as on the G515 TKL. Which interface
@@ -119,8 +135,9 @@ Each rule and what it grants:
   interface 02, as on the wired G515 TKL. Which interface that is has been
   checked on the G915 X LIGHTSPEED alone. Each rule's comment says how to
   check it and, if it is not 02, how to take back the rule's grant with a
-  copy in `/etc/udev/rules.d/`. The control interface also carries the Ctrl,
-  Shift, Alt, Super and FN keys you press, as said above. Through its
+  copy in `/etc/udev/rules.d/`. On the G915 X LIGHTSPEED the control
+  interface also carries the Ctrl, Shift, Alt, Super and FN keys you press,
+  as said above, and on the others it is taken to. Through its
   receiver, `70-g915-x.rules` grants the G915 X LIGHTSPEED's and the G915 X
   LIGHTSPEED TKL's own node, which also carries what you type on the
   keyboard, so a program you run can read it.
@@ -145,11 +162,12 @@ Each rule and what it grants:
   `70-g502x-lightspeed.rules` does for its mouse. Which of its cable's
   interfaces is the control one has not been checked on the hardware.
 - `70-g502-lightspeed.rules` lets you open the G502 LIGHTSPEED's own node
-  through its receiver, and its control interface on its cable. Which of its
-  cable's interfaces is the control one has not been checked on the hardware.
-  Its receiver pairs one device, so no keyboard can share its node. Going by
-  the kernel's source, the node still carries the keystrokes of a button
-  bound to a key.
+  through its receiver, and its control interface on its cable. Which of
+  its cable's interfaces is the control one has not been checked on the
+  hardware. Its c539 receiver pairs one device, so no keyboard can share
+  its node; on a POWERPLAY mat's c53a the other slot is the mat's own chip,
+  which the rule does not grant. Going by the kernel's source, the node
+  still carries the keystrokes of a button bound to a key.
 - `70-pro-wireless.rules` does the same for the PRO WIRELESS, on the
   interface its firmware gives the control protocol.
 - `70-g903-hero.rules` does the same for the G903 LIGHTSPEED HERO, on the
@@ -171,33 +189,31 @@ Each rule and what it grants:
   which carries its sidetone, its volume wheel and its mute, and no
   keystrokes. Its audio needs no udev rule; it has a WirePlumber rule (see
   [The Logitech G432](https://github.com/gearbench/gearbench/wiki/The-Logitech-G432)).
-- `70-hidpp-headsets.rules` does the same for the G432's relatives (see
+- `70-hidpp-headsets.rules` does the same for the rest of the G432's family (see
   [Other Logitech G headsets](https://github.com/gearbench/gearbench/wiki/The-Logitech-G432#other-logitech-g-headsets)): the one control interface of the G431's and
   G433's adapters, the G633's and G635's cables and the G533's, G535's,
   G733's, G933's, G935's and PRO X Wireless's receivers. On the G432 that
-  interface carries no keystrokes; the others' are assumed alike, for their
-  first test to check.
+  interface carries no keystrokes; the others' are assumed alike.
 - `70-astro-a50x.rules` and `70-astro-a50-gen5.rules` let you open the
   control interface, 08, of the A50 X's and the A50 Gen 5's base station,
-  which carries its settings and no keystrokes. The A50 X's audio has a
-  WirePlumber rule (see [The Astro A50 X and A50 Gen 5](https://github.com/gearbench/gearbench/wiki/The-Astro-A50-X-and-A50-Gen-5)).
+  which carries its settings and no keystrokes. The A50 X's audio has an
+  ALSA profile set and a WirePlumber rule (see [The Astro A50 X and A50 Gen 5](https://github.com/gearbench/gearbench/wiki/The-Astro-A50-X-and-A50-Gen-5)).
 - `70-lightspeed-headsets.rules` lets you open the control interface,
   03, of the PRO X 2 LIGHTSPEED's, G522 LIGHTSPEED's and G325 LIGHTSPEED's
-  receivers and of the G522 on its cable, which carries the headset's
-  volume and mute keys beside it and no keystrokes, as one owner's listing
-  of a G325's receiver shows; each model's first test checks it.
+  receivers and of the G522 on its cable. On a G325's receiver, as one
+  owner listed it, that interface also carries the headset's volume and mute
+  keys, and no keystrokes; each model's first test checks its own.
 - `70-gearbench-uinput.rules` lets you open `/dev/uinput`, where the daemon
   makes the virtual keyboard and mouse that bindings and macros type
   through. It is the line the steam-devices package ships. The rule's
   comment has the trade-off and, for a machine several people use, a group
-  grant to use instead. The rule is in `/usr/lib/udev/rules.d/` with the
-  package or `/usr/local/lib/udev/rules.d/` from a checkout. Without the
-  rule, a bound key types nothing. A G915 TKL or PRO X TKL keeps its own
-  profile, so Gearbench drives none of its lighting or keys; the other
-  devices' lighting works. `gearbench-ctl status` lists `no virtual keyboard`
-  and the window shows a banner. The daemon tries again every 30 seconds, so
-  a rule added later needs no restart of the service.
+  grant to use instead. Without the rule, a bound key types nothing. A G915
+  TKL or PRO X TKL keeps its own profile, so Gearbench drives none of its
+  lighting or keys; the other devices' lighting works.
+  `gearbench-ctl status` lists `no virtual keyboard` and the window shows a
+  banner. The daemon tries again every 30 seconds, so a rule added later
+  needs no restart of the service.
 
 Removing the rules does not take away the access they gave (see [Upgrading
-and removing](https://github.com/gearbench/gearbench/wiki/Upgrading-and-removing)). Report privately, as [SECURITY.md](https://github.com/gearbench/gearbench/blob/v1.2.1/SECURITY.md) says, any
+and removing](https://github.com/gearbench/gearbench/wiki/Upgrading-and-removing)). Report privately, as [SECURITY.md](https://github.com/gearbench/gearbench/blob/v1.3.0/SECURITY.md) says, any
 way around what these rules grant.

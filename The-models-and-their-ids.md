@@ -2,7 +2,7 @@ Gearbench attaches to the models below by their product ids, and to no
 other. Several mice and several keyboards can be attached at once (see [More
 than one keyboard](https://github.com/gearbench/gearbench/wiki/The-keyboard#more-than-one-keyboard)). Gearbench drives no device over Bluetooth,
 and the A50 Gen 4's base station only with its switch on PC. The G305
-has no lights and no buttons to bind.
+has no lighting you can set and no buttons to bind.
 
 | Device | Ids | How it was built |
 | --- | --- | --- |
@@ -20,14 +20,14 @@ has no lights and no buttons to bind.
 | G213 Prodigy | 046d:c336 on its cable | from a published listing of its features, G HUB's description of it and the key layout and lighting areas G HUB draws for it |
 | G502 X PLUS | 046d:4099 on receiver 046d:c547, 046d:c095 on its cable | on a G502 X PLUS |
 | G305 | 046d:4074 on receiver 046d:c53f | on a G305 |
-| G502 HERO | 046d:c08b on its cable | from published logs of the mouse, then tested on a G502 SE HERO on 2026-10-17 and, its lighting included, on 2026-10-18 |
+| G502 HERO | 046d:c08b on its cable | from published logs of the mouse, its firmware and G HUB's description of it, then tested on a G502 SE HERO on 2026-10-17 and, its lighting included, on 2026-10-18 |
 | G502 X LIGHTSPEED | 046d:409f on receiver 046d:c547, 046d:c098 on its cable | from G HUB's description of the model and a published listing of its features |
 | PRO X SUPERLIGHT | 046d:4093 on receiver 046d:c547, 046d:c094 on its cable | from its firmware, a published listing of its features and G HUB's description of it |
 | G502 X | 046d:c099 on its cable | from a published log of one unit and published listings of its features |
 | G502 X PLUS MILLENNIUM FALCON | 046d:40b2 on receiver 046d:c547 (assumed), 046d:c09e on its cable | from G HUB's description of it, which matches the G502 X PLUS's; no published source lists its features, so all of them are assumed |
-| G502 LIGHTSPEED | 046d:407f on receiver 046d:c539, 046d:c08d on its cable | from G HUB's description of it and published logs of the mouse |
+| G502 LIGHTSPEED | 046d:407f on receiver 046d:c539 or a POWERPLAY mat's 046d:c53a, 046d:c08d on its cable | from G HUB's description of it and published logs of the mouse |
 | PRO WIRELESS | 046d:4079 on receiver 046d:c539, 046d:c088 on its cable | from its firmware, a published log of the mouse and G HUB's description of it |
-| G903 LIGHTSPEED HERO | 046d:4087 on receiver 046d:c539, 046d:c091 on its cable | from its firmware, a published log of the mouse and G HUB's description of it; it is not the older G903, which Gearbench does not match |
+| G903 LIGHTSPEED HERO | 046d:4087 on receiver 046d:c539 or a POWERPLAY mat's 046d:c53a, 046d:c091 on its cable | from its firmware, a published log of the mouse and G HUB's description of it; it is not the older G903, which Gearbench does not match |
 | PRO X SUPERLIGHT 2, PRO X SUPERLIGHT 2 SE | 046d:40a9 on receiver 046d:c54d, 046d:c09b on its cable | from published listings and logs of its features and G HUB's description of it |
 | PRO X SUPERLIGHT 2 DEX | 046d:40b8 on receiver 046d:c54d, 046d:c0a0 on its cable | from a published listing and log of its features and G HUB's description of it |
 | PRO X SUPERLIGHT 2c | 046d:40b7 on receiver 046d:c54d (assumed), 046d:c09f on its cable | from G HUB's description of it, which matches the PRO X SUPERLIGHT 2's; no published source lists its features, so all of them are assumed |
@@ -35,7 +35,7 @@ has no lights and no buttons to bind.
 | G203 LIGHTSYNC, G102 LIGHTSYNC | 046d:c092 and 046d:c09d on its cable | from a published listing of its features, published logs of two units and G HUB's description of it |
 | Astro A50 Gen 4 | 9886:002c, its base station | on an A50 |
 | G432 | 046d:0a9c, its USB adapter | from what others report of the headset, then tested on one on 2026-10-17 and 2026-10-18 |
-| G431, G433 | 046d:0a9b and 046d:0a6d, each its USB adapter | from the G432's code, which another program drives the three with alike, and G HUB's description of each |
+| G431, G433 | 046d:0a9b and 046d:0a6d, each its USB adapter | from G HUB's description of each and the G432's code, since another program drives the three alike |
 | G633, G635 | 046d:0a5c and 046d:0a89 (the G633s's too), each on its cable | from G HUB's description of each and another program's driver for them |
 | G533, G535 | 046d:0a66 and 046d:0ac4, each its receiver | from G HUB's description and battery curves of each, a published listing of the G535's features and another program's drivers |
 | G733 | 046d:0ab5, 046d:0afe and 046d:0b1f, each its receiver | from G HUB's description and battery curves of each id and published listings of its features |
@@ -54,9 +54,10 @@ LIGHTSPEED, on its cable and through its receiver. Five others have been
 tested in part:
 
 - The G502 HERO: its DPI, its lighting, the report rate and onboard
-  profile 1 as the mouse holds them, and the stage write to profile 1.
-  Built and not yet tested: G4 to G9 in host mode and its other writes to
-  profile 1.
+  profile 1 as the mouse holds them, and the stage write to profile 1 with
+  host mode off. Built and not yet tested: G4 to G9 in host mode, and the
+  stage write in host mode and its other writes to profile 1, which
+  Gearbench makes all the same (see [The G502 HERO](https://github.com/gearbench/gearbench/wiki/Mouse-models#the-g502-hero)).
 - The Astro A50 Gen 4: the battery, the microphone, the three equalizer
   presets, the base station's settings, Game and Chat as two outputs, and
   Gearbench Spatial, its 7.1 output for games. The library of your own
@@ -79,12 +80,13 @@ tested in part:
   lights, G1 to G3, and the three settings it keeps, its auto shut-off,
   startup effect and own lighting. Built and not yet tested: its lights
   following the keyboard.
-- The Astro A50 X: the battery, every setting, both equalizers and their
-  presets, the stream mix and the microphone's boom, read and changed, and
-  each change still there after the base station was unplugged. Game and
-  Chat were tested as two outputs, on a copy of its audio profile. Built and
-  not yet tested: Gearbench Spatial on A50 X Game, the preset library on this
-  computer and a slider that follows a drag live.
+- The Astro A50 X: the battery and the microphone's boom, read; every
+  setting, both equalizers and their presets and the stream mix, read and
+  changed, each change still there after the base station was unplugged.
+  Game and Chat were tested as two outputs, on a copy of its audio profile.
+  Gearbench Spatial on A50 X Game was tested on a checkout (2026-10-22);
+  the release's install is not yet tested. Built and not yet tested: the
+  preset library on this computer and a slider that follows a drag live.
 
 The others have not been tested on one yet. Until one has, its tab and the
 journal ask for a device report from it (see [Reporting a device](https://github.com/gearbench/gearbench/wiki/Reporting-a-device)). So do
@@ -94,10 +96,11 @@ journal ask for a device report from it (see [Reporting a device](https://github
 
 - Each mouse among them: nothing to the mouse's onboard memory until that
   write has been tested on the hardware (see [Host mode](https://github.com/gearbench/gearbench/wiki/The-mouse#host-mode)).
-- The G502 HERO: Gearbench does write its onboard profile 1, though only its
-  stage write has been tested (see [The G502 HERO](https://github.com/gearbench/gearbench/wiki/Mouse-models#the-g502-hero)).
-- The G915 TKL, the G815 and the PRO X TKL LIGHTSPEED: nothing to their
-  onboard memory.
+- The G915 TKL and the G815: nothing to their onboard memory.
+- The PRO X TKL LIGHTSPEED: Gearbench sets its brightness each time it
+  lights the board, as on the G915. Its lighting is the G515's, and a G515
+  stores each level it is sent, so it may too (see [Brightness](https://github.com/gearbench/gearbench/wiki/The-keyboard#brightness)).
+  Nothing else is written to its onboard memory.
 - The G515 LIGHTSPEED TKL and the G515's newer relatives (the G915 X, G316 X
   and G512 X keyboards), except the G915 X LIGHTSPEED: Gearbench still sets
   their brightness, on the strength of the wired G515 TKL's test, though a
@@ -108,9 +111,12 @@ journal ask for a device report from it (see [Reporting a device](https://github
   LIGHTSPEED: Gearbench changes nothing on them until each write is tested
   (see [The Astro A50 X and A50 Gen 5](https://github.com/gearbench/gearbench/wiki/The-Astro-A50-X-and-A50-Gen-5) and [The PRO X 2, G522 and G325
   LIGHTSPEED](https://github.com/gearbench/gearbench/wiki/The-PRO-X-2,-G522-and-G325-LIGHTSPEED)).
-- The G432's relatives among them: Auto shut-off, Startup effect and Save as
+- The rest of the G432's family among them: Auto shut-off, Startup effect and Save as
   its own lighting… wait for a test on the model, since the headset keeps
-  what they set (see [Other Logitech G headsets](https://github.com/gearbench/gearbench/wiki/The-Logitech-G432#other-logitech-g-headsets)).
+  what they set. The equalizer of a headset that reports the first version
+  of its equalizer, as the G935 in one published listing does, waits too,
+  since that version may keep the gains it is sent (see [Other Logitech G
+  headsets](https://github.com/gearbench/gearbench/wiki/The-Logitech-G432#other-logitech-g-headsets)).
 
 Each model's own section says what it does and lacks:
 

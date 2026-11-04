@@ -1,16 +1,12 @@
-The keyboard's lights go off while the screen is locked or blank, and a
-mouse or a headset's lights synced to the keyboard go off with them; a mouse
-with its own color keeps it. While the screen is still locked, any input brings them back: a
-key, the pointer, or a G, M or MR key. After 30 s without input they dim to
-half, and after 60 s they go off again, even while a game keeps the screen
-from going idle. Unlocking brings them back. A keyboard dimmed or turned off
-by its own idle dimming stays so until the next keypress, a lighting change,
-new idle times or Never dim turned on. It also comes back when it is set up
-again, after it is switched off and on, links to its receiver again or the
-computer resumes. A mouse or a headset's lights synced to the keyboard come
-back with any input. The brightness
-you chose is not touched: dim is half of every color. A lighting change made
-while the lights are down is saved and shows in full once they are back.
+The keyboard's lights go off, where it lists Off, while the screen is
+locked or blank, and a mouse or a headset's lights that follow the keyboard
+go off with them; a mouse with its own color keeps it. While the screen is
+still locked, any input brings them back: a key, the pointer, or a G, M or
+MR key. After 30 s without input they dim to half, and after 60 s they go
+off again, even while a game keeps the screen from going idle. Unlocking
+brings them back. The brightness you chose is not touched: dim is half of
+every color. A lighting change made while the lights are down is saved and
+shows in full once they are back.
 
 This is on by default. `gearbench-ctl lock-lights off`, or the Lights off
 when locked switch on the Keyboard tab, turns it off. It follows GNOME:
@@ -29,21 +25,30 @@ locked.
 
 The keyboard also dims when left alone: a minute after the last keypress it
 dims to half, and five minutes after that its lights go off. The next
-keypress brings them back. Two keyboards connected dim together, once
-neither has been typed on for that minute, and a key on either, or one
-switched back on or plugged in again, brings both back. So does a lighting
-change from the window or `gearbench-ctl`, which counts as activity at the
-keyboard: made while the keyboard is lit, it starts the count to the dim
-again, so the keyboard does not dim while you edit its lighting with the
-mouse. Reading the settings or
+keypress brings them back, and so does setting the keyboard up again:
+switched off and on, linked to its receiver again, or the computer resumed.
+With more than one keyboard connected, they dim together, once none has
+been typed on for that minute, and a key on any, or one switched back on or
+plugged in again, brings them all back. So does a lighting change from the
+window or `gearbench-ctl`, which counts as activity at the keyboard: made
+while the keyboard is lit, it starts the count to the dim again, so the
+keyboard does not dim while you edit its lighting with the mouse. Reading
+the settings or
 changing the mouse does not count. `gearbench-ctl idle --dim-after SECONDS
---off-after SECONDS` changes the two times, 10 to 3600 s each, and
+--off-after SECONDS` changes the two times, 10 to 3600 s each.
 `gearbench-ctl idle --never-dim on` keeps the lights from dimming or going
-off. New times given while the keyboard is dimmed or dark wake it. The
+off, and lights a keyboard already dimmed or dark.
+`gearbench-ctl idle --never-dim-with-game-profile on` does the same
+while a game profile is loaded, and lights a keyboard that dimmed or went
+dark before the profile loaded; once none is loaded, the keyboard dims again the Dim
+after time after a keypress. The screen lock still turns the lights off.
+New times given while the keyboard is dimmed or dark wake it. The
 Keyboard tab has the same under the Lights off when locked switch: Never dim,
-and Dim after and Lights off after, which are grayed out while Never dim is
-on. A time is sent once it has stayed put for 0.6 s, or when the window
-closes.
+Dim after, Lights off after and Never dim with a game profile, the last three
+grayed out while Never dim is on. A time is sent once it has stayed put for
+0.6 s, or when the window closes. The times are saved either way; when the
+keyboard did not get them, a toast says why: it refused them, is not attached
+or not answering, or has no lighting Gearbench drives.
 
 When the idle dimming and the screen lock overlap, the darker of the two
 shows. Locking over a dimmed keyboard turns it off. Unlocking without a key,
@@ -53,7 +58,7 @@ locked wakes both. A lighting change while locked wakes the keyboard from
 its idle dimming but not from the lock: it is saved, and shows at the
 unlock.
 
-A mouse synced to the keyboard dims with it only when you have left both
+A mouse that follows the keyboard dims with it only when you have left both
 alone. While you use the mouse it stays lit, even with the keyboard dimmed
 or dark. Once nothing on the desktop has been touched for the keyboard's Dim
 after time, a minute by default, the mouse takes the keyboard's level: half
@@ -70,24 +75,24 @@ follows it does.
 A new Dim after or Never dim starts the mouse over, lit, and so does its
 Follow switch turned on or off while no headset's lights follow the keyboard.
 A headset's Follow switch starts its lights over the same way while the
-mouse's is off. With the keyboard on and in range, a new Lights off
-after wakes it if it has dimmed or gone off, as a new Dim after does, and a
-mouse that follows it lights with it. With the keyboard off or out of range, a new
-Lights off after alone changes only when the mouse goes off. A mouse already
-off comes back to half for a longer time that has not run out yet, and goes
-off once that time runs out. A longer time that has run out already leaves
-the mouse off. Never dim
-keeps the mouse lit too. The mouse also goes off with the screen lock, the
-blank and a suspend, and shows the darker of the lock's level and this one.
+mouse's is off. With the keyboard on and in range, a mouse that follows it
+lights with it when a new Lights off after wakes the keyboard. With the
+keyboard off or out of range, a new Lights off after alone moves only the
+time the mouse goes off: a mouse already off comes back to half while the
+longer time has not run out, and goes off when it does. Never dim keeps the
+mouse lit too, and so does a game profile loaded while Never dim with a game
+profile is on. With Lights off when locked on, the mouse also goes off with
+the screen lock, the blank and a suspend, and shows the darker of the lock's
+level and this one.
 Gearbench learns that the desktop is idle from Mutter's idle monitor:
 without `python3-gi`, or under a desktop that is not GNOME, a mouse that
 follows the keyboard stays lit while the keyboard dims.
 
-A lock, a blank or a suspend also stops a running macro, keeps any macro
+A lock, GNOME's screen blank or a suspend also stops a running macro, keeps any macro
 from starting until the screen is back, and releases what the G keys, MR and
-the mouse buttons hold, whatever the switch says (see [Macros](https://github.com/gearbench/gearbench/wiki/Macros)). A DPI shift
-paddle held down through any of them still puts the DPI back when you let go
-of it.
+the mouse buttons hold, whatever the switch says (see [Macros](https://github.com/gearbench/gearbench/wiki/Macros)). A
+button bound to DPI shift and held through any of them still puts the DPI
+back when you let go of it.
 
 Switching to another account or a text console does the same, and until
 your session is back on the screen no G key or mouse button binding types
