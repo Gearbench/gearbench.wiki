@@ -98,6 +98,12 @@ Gearbench Chat or Media, or on Gearbench Game for a program moved or set
 there, pauses, and stays paused until you play it again. Each program
 keeps the output you moved it to for the next time Outputs is on.
 
+GNOME's Sound settings, when they are open as the output picked there is
+unplugged, pick another output themselves, such as Gearbench Spatial, and
+that one stays the default output when the headset is back, with Outputs
+on or off (measured on GNOME Settings 50.3, 2026-11-11). Pick the headset
+again in Sound settings, or close them before you unplug it.
+
 WirePlumber keeps that choice, in
 `~/.local/state/wireplumber/stream-properties` (under `$XDG_STATE_HOME`
 where that is set), and Gearbench shows it only in the program's Apps row,

@@ -1,4 +1,4 @@
-![The Headset tab on the Astro A50 Gen 4: its status group, Microphone and Equalizer](https://github.com/gearbench/gearbench/raw/v1.3.0/docs/images/headset.png)
+![The Headset tab on the Astro A50 Gen 4: its status group, Microphone and Equalizer](https://github.com/gearbench/gearbench/raw/v1.3.1/docs/images/headset.png)
 
 The Headset tab has a page for each of three families of headset, the A50
 Gen 4's, the G432's and the A50 X's, and Gearbench drives one headset of each
@@ -275,7 +275,8 @@ rows under it edit the active preset:
   band's width as a multiple of its frequency (1/Q), where 2.0 is wide and
   0.5 narrow. Bands 1 and 5 are shelves and have no width. A gain is sent
   after 0.3 s at rest, a frequency or a width after 0.6 s. A frequency or a
-  width typed outside its range, or a word, puts back the value the row showed.
+  width typed outside its range, or a word, puts back the value the row showed,
+  and so does one still being typed when the rows gray out.
 
 The window waits up to 10 seconds for the base station to answer a write to
 a preset: a gain, a frequency, a width, the name, Reset to default or an

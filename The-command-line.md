@@ -33,8 +33,9 @@ not show. The formatted output prints each such character as its escape,
 them itself. The names of running programs, and of the streams and the outputs
 in the reports of Gearbench Spatial and Outputs, show U+FFFD in place of such a
 character, in the window too. A stream's or output's name over 100 characters
-is cut to its first 99 and an ellipsis. G HUB's names are changed as they are
-read (see [Moving from G HUB](https://github.com/gearbench/gearbench/wiki/Moving-from-G-HUB)).
+is cut to its first 99 and an ellipsis, and a line that lists streams or
+programs names the first eight, then how many more. G HUB's names are changed
+as they are read (see [Moving from G HUB](https://github.com/gearbench/gearbench/wiki/Moving-from-G-HUB)).
 
 The daemon and its state:
 

@@ -40,4 +40,4 @@ With Gearbench installed:
 
 [Reporting a device](https://github.com/gearbench/gearbench/wiki/Reporting-a-device) has what the report asks
 each device and its `--json` form. Report a security problem privately
-instead, as [SECURITY.md](https://github.com/gearbench/gearbench/blob/v1.3.0/SECURITY.md) says.
+instead, as [SECURITY.md](https://github.com/gearbench/gearbench/blob/v1.3.1/SECURITY.md) says.

@@ -145,7 +145,7 @@ time a profile loads or unloads for it.
 
 ## The Game profiles dialog
 
-![The Game profiles dialog with the Arc Raiders profile open: its name, the program PioneerGame.exe, Add a running program, Add by name, Mouse color and Delete profile](https://github.com/gearbench/gearbench/raw/v1.3.0/docs/images/game-profiles.png)
+![The Game profiles dialog with the Arc Raiders profile open: its name, the program PioneerGame.exe, Add a running program, Add by name, Mouse color and Delete profile](https://github.com/gearbench/gearbench/raw/v1.3.1/docs/images/game-profiles.png)
 
 Game profiles in the main menu, or Manage… beside the Game profile heading,
 lists every game profile. The filter at the top shows the profiles whose
@@ -369,7 +369,7 @@ hand edit that leaves a profile's file unreadable ends no hold-off. Nor does
 it unload a profile its program loaded while that program runs or has focus:
 the profile keeps what it held. While that profile stays loaded,
 `gearbench-ctl status` and the window's banner give the file's error until a reload reads it or, unless the profiles
-folder could not be listed or the file could not be opened, `gearbench-ctl save` writes over it. A held-off
+folder could not be listed, the file could not be opened, its folder cannot be written or a folder (or a link to one) is at its name, `gearbench-ctl save` writes over it. A held-off
 profile is not loaded, so its file gets only a dimmed row in the window and
 a warning in the journal.
 

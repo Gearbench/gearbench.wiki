@@ -34,12 +34,13 @@ with its cable unplugged and plugged back in; the others are taken to. Any
 program you run can ask for them itself. It can also set one of these
 keyboards' keys to come there in place of typing, read them and type them
 back, so the control interface can carry what you type. F1 to F4 came there
-on a wired G515 TKL; other keys are taken to do the same.
+on a wired G515 TKL and G1 to G9 on a G915 X LIGHTSPEED on its cable; other
+keys are taken to do the same.
 
-While Gearbench runs, the control interface of the G915 TKL, the G913 TKL
-and the PRO X TKL LIGHTSPEED is taken to carry each press of an F key, since
-Gearbench types those keys itself. Any program you run can make the keyboard
-send them there.
+While Gearbench has the G915 TKL, the G913 TKL or the PRO X TKL LIGHTSPEED
+in host mode, that keyboard's control interface is taken to carry each press
+of an F key, since Gearbench types those keys itself. Any program you run can
+make the keyboard send them there.
 
 `70-gearbench-uinput.rules` lets any program you run create a virtual
 keyboard.
@@ -215,5 +216,5 @@ Each rule and what it grants:
   needs no restart of the service.
 
 Removing the rules does not take away the access they gave (see [Upgrading
-and removing](https://github.com/gearbench/gearbench/wiki/Upgrading-and-removing)). Report privately, as [SECURITY.md](https://github.com/gearbench/gearbench/blob/v1.3.0/SECURITY.md) says, any
+and removing](https://github.com/gearbench/gearbench/wiki/Upgrading-and-removing)). Report privately, as [SECURITY.md](https://github.com/gearbench/gearbench/blob/v1.3.1/SECURITY.md) says, any
 way around what these rules grant.

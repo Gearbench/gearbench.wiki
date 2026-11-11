@@ -15,7 +15,7 @@ before, so a saved volume or a program's saved choice still points at the
 same output. WirePlumber reads
 the rule when it starts, as with the A50's files (see [Game and Chat](https://github.com/gearbench/gearbench/wiki/The-headset#game-and-chat)).
 
-![The Headset tab on the G432, picked on its switcher beside the Astro A50 Gen 4: Microphone with Sidetone and Noise suppression, and Equalizer](https://github.com/gearbench/gearbench/raw/v1.3.0/docs/images/g432.png)
+![The Headset tab on the G432, picked on its switcher beside the Astro A50 Gen 4: Microphone with Sidetone and Noise suppression, and Equalizer](https://github.com/gearbench/gearbench/raw/v1.3.1/docs/images/g432.png)
 
 The Headset tab shows the G432's page while its adapter is plugged in. With
 a second headset plugged in that the tab shows on another page, a switcher
@@ -418,7 +418,7 @@ shift included. The G keys group has a Layer row as the Mouse tab's Buttons
 group does, for the G-Shift bindings; on G-Shift each list starts with Same as
 Base and has no G-Shift (hold), as a button's does.
 
-![The Headset tab on the G933, picked on its switcher beside the Astro A50 Gen 4: the equalizer in the headset playing its Gaming preset, Lighting and G keys](https://github.com/gearbench/gearbench/raw/v1.3.0/docs/images/g933.png)
+![The Headset tab on the G933, picked on its switcher beside the Astro A50 Gen 4: the equalizer in the headset playing its Gaming preset, Lighting and G keys](https://github.com/gearbench/gearbench/raw/v1.3.1/docs/images/g933.png)
 
 ```
 gearbench-ctl g432-auto-off 30                              off after 30 minutes of silence

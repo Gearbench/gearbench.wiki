@@ -1,4 +1,4 @@
-![The Macros tab: a macro of keys, a click and a line of text](https://github.com/gearbench/gearbench/raw/v1.3.0/docs/images/macros.png)
+![The Macros tab: a macro of keys, a click and a line of text](https://github.com/gearbench/gearbench/raw/v1.3.1/docs/images/macros.png)
 
 A G key or a mouse button bound to `macro:NAME` runs a macro: a list of
 steps, kept as one JSON file per macro in `~/.config/gearbench/macros/`.
@@ -16,10 +16,11 @@ has been removed, moved or replaced since. Opening a macro, New and a
 recording replace the steps. Each macro in the list says which keys and
 buttons run it, and in which profile, such as "G1 on M1" or, for a binding
 on the G-Shift layer, "G502 X PLUS G4 with G-Shift on M1"; deleting a macro
-names them. While
-`config.json` or the loaded game profile's file cannot be read, or before the
-window has read the game profiles, which it does once the daemon answers, the
-daemon may hold bindings the window does not. A macro the window finds bound to no key or button then says nothing of
+names them. Past eight, each says the first eight and how many more. While
+`config.json` or the loaded game profile's file cannot be read, while a game
+profile's file is listed dimmed, or before the window has read the game
+profiles, which it does once the daemon answers, the daemon or that file may
+hold bindings the window does not. A macro the window finds bound to no key or button then says nothing of
 which run it, and deleting it says only that the file is removed.
 
 A file that cannot be read costs only that macro, and the Macros tab lists it

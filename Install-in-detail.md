@@ -33,7 +33,7 @@ and on Fedora 44. On Arch Linux the suite is not run: there, the install from
 a git checkout and the package's install are checked in a clean container at
 each change.
 
-On 2026-10-28, and again for this release on 2026-11-03, it was tested on
+On 2026-10-28, and again for this release on 2026-11-11, it was tested on
 three more systems, each a virtual machine with a G305 mouse on its receiver
 and a G432 headset passed through to it.
 No keyboard was. On each, the package installed from its file and the

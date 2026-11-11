@@ -1,4 +1,4 @@
-![The Mouse tab: a G502 X PLUS's DPI, report rate and DPI stages](https://github.com/gearbench/gearbench/raw/v1.3.0/docs/images/mouse.png)
+![The Mouse tab: a G502 X PLUS's DPI, report rate and DPI stages](https://github.com/gearbench/gearbench/raw/v1.3.1/docs/images/mouse.png)
 
 The Mouse tab covers every mouse attached. From the top:
 
@@ -22,7 +22,7 @@ keeps working whichever one is shown, and a DPI button acts on the mouse it
 is on. If the chosen mouse goes away, the tab shows it again when it is
 back, and Gearbench keeps the choice for its next start.
 
-![The top of the Mouse tab with two mice attached: its switcher on the G502 X PLUS, beside the G502 HERO](https://github.com/gearbench/gearbench/raw/v1.3.0/docs/images/mouse-switcher.png)
+![The top of the Mouse tab with two mice attached: its switcher on the G502 X PLUS, beside the G502 HERO](https://github.com/gearbench/gearbench/raw/v1.3.1/docs/images/mouse-switcher.png)
 
 To reach one mouse whatever the tab shows, as a script should, name it. Each
 command for one mouse takes `--mouse` with a model name or product id, as in

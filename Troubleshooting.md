@@ -13,6 +13,7 @@ Find what you see, then the section that fixes it:
 | A change is refused and a banner offers Reload… | see [Settings files](https://github.com/gearbench/gearbench/wiki/Settings-files) |
 | GNOME lists one `Headphones – Astro A50` entry, not Astro A50 Game and Astro A50 Chat | see [Game and Chat](https://github.com/gearbench/gearbench/wiki/The-headset#game-and-chat) |
 | The Gearbench Spatial switch shows an amber or red sign, or a game plays on it in stereo | see [Spatial sound](https://github.com/gearbench/gearbench/wiki/Spatial-sound) |
+| A headset plugged back in is no longer the default output, and another, such as Gearbench Spatial, is | see [Outputs](https://github.com/gearbench/gearbench/wiki/Outputs) |
 | No sidetone heard on a G432 | see [The Logitech G432](https://github.com/gearbench/gearbench/wiki/The-Logitech-G432) |
 | Input level says why it cannot read | see [Input level](https://github.com/gearbench/gearbench/wiki/The-headset#input-level) |
 | No tray icon | see [The tray icon](https://github.com/gearbench/gearbench/wiki/The-tray-icon) |
@@ -43,7 +44,7 @@ Report a problem at https://github.com/gearbench/gearbench/issues, with the
 Debugging Information page's text. The project takes issues, not pull
 requests. For a device Gearbench does not drive yet, or one that misbehaves,
 send a device report (see [Reporting a device](https://github.com/gearbench/gearbench/wiki/Reporting-a-device)). Report a security problem
-privately instead, as [SECURITY.md](https://github.com/gearbench/gearbench/blob/v1.3.0/SECURITY.md) says.
+privately instead, as [SECURITY.md](https://github.com/gearbench/gearbench/blob/v1.3.1/SECURITY.md) says.
 
 ## No virtual keyboard
 

@@ -110,7 +110,9 @@ program's first 15 bytes as its process name, so under Proton
 G HUB profiles would load for one program, as two profiles of one
 application do, the program goes to the one G HUB had active for that
 application, else to the first in the list. The other comes without it.
-In both cases the review page and the command line say which.
+In both cases the review page and the command line say which. Only where two
+profiles you replace each wait for the other's programs, the line on a program
+one of them cannot load says just that another game profile loads it.
 
 ## Names Gearbench already has
 

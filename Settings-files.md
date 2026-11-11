@@ -163,8 +163,8 @@ configuration, written each time its service starts the output, is
 write in, since another account could put its own file in place of one
 of Gearbench's there. So do switching on or off the equalizer that runs on
 the computer for the G432's family, switching on the noise
-suppression that runs on the computer for any headset, and Outputs, whose
-service fails at its start. The daemon, those switches and Outputs also refuse one
+suppression that runs on the computer for any headset, and Gearbench Spatial
+and Outputs, whose services fail at their start. All of them also refuse one
 below,
 or reached through, a folder other accounts may write in without the sticky
 bit, or a folder or link that an account other than yours or root owns,
@@ -267,7 +267,11 @@ the file and reload, or run `gearbench-ctl save` to keep what the daemon
 holds, unless the daemon has been on its defaults since a start that could
 not read the file: then `save` is refused. If the file could not be opened,
 as with `Permission denied`, `gearbench-ctl save` reads it first and fails
-until it can be read again: fix it, then reload, or save over it.
+until it can be read again: fix it, then reload, or save over it. If a folder
+or a link to one stands at its path, it is a link into a folder that is not
+there, as a dotfiles folder not mounted, or its folder cannot be written, as
+a read-only mount, `gearbench-ctl save` has nowhere to write: fix that, then
+reload.
 
 If the loaded profile's file cannot be read, the profile keeps what it held,
 a change to it is refused, and the reply, `gearbench-ctl status` and the
@@ -275,6 +279,9 @@ window's banner give the file's error. Fix the file and reload, or run
 `gearbench-ctl save` to keep what the daemon holds. If the file could not be
 opened, as with `Permission denied`, `gearbench-ctl save` reads it first
 and fails until it can be read again: fix it, then reload, or save over it.
+A folder at the file's name, or a link to one, fails the save too: move it
+away first. So does a folder that cannot be written, as a read-only mount:
+make it writable first.
 If the error says the
 profiles folder could not be listed, only fixing the folder and reloading
 helps: `gearbench-ctl save` writes through that folder and fails. If its file
