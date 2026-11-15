@@ -8,8 +8,9 @@ Some of the nodes the rules grant (the files under `/dev` that programs open
 to talk to a device) also carry what you type. With their rules installed,
 any program you run can read your typing on them; Gearbench drops those
 reports unread. They are the node through its receiver of the G515
-LIGHTSPEED TKL, the PRO X TKL LIGHTSPEED, the G915 X LIGHTSPEED and the G915
-X LIGHTSPEED TKL, and the control interface on its cable of the G815, the
+LIGHTSPEED TKL, the PRO X TKL LIGHTSPEED, the PRO X 60 LIGHTSPEED, the G915 X
+LIGHTSPEED and the G915 X LIGHTSPEED TKL, and the control interface on its
+cable of the G815, the
 G813 and the G213 Prodigy, whose interface is taken to be one as the G815's
 is. On Linux 7.3 or later, going by the kernel's source, the G915 TKL's and
 the G913 TKL's own node behind its receiver is one too. Pair
@@ -22,8 +23,9 @@ the G102 LIGHTSYNC carries the keystrokes the mouse sends for a button its onboa
 to a key, and so, going by the kernel's source, does the node of each mouse
 behind its receiver. A program you run can read those the same way.
 
-The control interface of the G515 TKL, of the G515 LIGHTSPEED TKL on its
-cable and of the G915 X, G316 X and G512 X models carries each press and
+The control interface of the G515 TKL, of the G515 LIGHTSPEED TKL and the
+PRO X 60 LIGHTSPEED on their cables and of the G915 X, G316 X and G512 X
+models carries each press and
 release of Ctrl, Shift, Alt and Super, and of FN while its custom
 assignments are on, once a program asks the keyboard for them. Gearbench
 asks each time it sets one of these keyboards up, to light its FN keys, and
@@ -131,6 +133,13 @@ Each rule and what it grants:
   copy in `/etc/udev/rules.d/`. Through its receiver, the rule grants the
   keyboard's own node, which also carries what you type on the keyboard, so
   a program you run can read it.
+- `70-pro-x-60.rules` lets you open the PRO X 60 LIGHTSPEED's control
+  interface on its cable, interface 02, as a device report of one read it.
+  That interface carries FN as you press it while the keyboard's custom
+  assignments are on, and is taken to carry the Ctrl, Shift, Alt and Super
+  keys you press too, as said above. Through its receiver, the rule grants the
+  keyboard's own node, which also carries what you type on the keyboard, so
+  a program you run can read it.
 - `70-g915-x.rules`, `70-g316-x.rules` and `70-g512-x.rules` let you open
   the control interface of the G515's newer relatives on their cable,
   interface 02, as on the wired G515 TKL. Which interface that is has been
@@ -216,5 +225,5 @@ Each rule and what it grants:
   needs no restart of the service.
 
 Removing the rules does not take away the access they gave (see [Upgrading
-and removing](https://github.com/gearbench/gearbench/wiki/Upgrading-and-removing)). Report privately, as [SECURITY.md](https://github.com/gearbench/gearbench/blob/v1.3.1/SECURITY.md) says, any
+and removing](https://github.com/gearbench/gearbench/wiki/Upgrading-and-removing)). Report privately, as [SECURITY.md](https://github.com/gearbench/gearbench/blob/v1.3.2/SECURITY.md) says, any
 way around what these rules grant.

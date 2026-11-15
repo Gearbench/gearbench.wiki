@@ -127,6 +127,72 @@ keyboard may store it as a G515 does (see [Brightness](https://github.com/gearbe
 writes nothing else to its onboard memory and does not drive it over
 Bluetooth.
 
+## The PRO X 60 LIGHTSPEED
+
+A PRO X 60 LIGHTSPEED works on its cable and through its receiver. It was
+built from two device reports of one (2026-11-14, see [Reporting a
+device](https://github.com/gearbench/gearbench/wiki/Reporting-a-device)), the key layout G HUB draws for it and its
+setup guide, and tested on that keyboard the same day, on its cable and
+through its receiver.
+
+Gearbench drives it as it drives the G515: per-key lighting, the effects it
+reports (static, breathe, cycle, wave and ripple), brightness, the FN keys
+lit while FN is held (see [The FN keys](https://github.com/gearbench/gearbench/wiki/The-keyboard#the-fn-keys)) and Game Mode's state.
+Its wave runs in each of the six directions.
+Its tab draws its 61 keys, with Esc where a larger board has the backtick
+key. Groups leaves out F keys, G keys, Arrows, Keypad, Media and Logo. The
+switches, buttons and volume roller on its edges have no light and are not
+drawn. A color a profile holds for a key it lacks, such as an F key or an
+arrow, stays in the profile and is not sent.
+
+None of its keys binds: it has no G keys and no F row, so its tab has no
+Bind toggle, and Gearbench writes none of its custom assignments. It has no
+M keys or MR: its M profiles are switched from the M profile group and the
+tray icon's menu (see [M profiles](https://github.com/gearbench/gearbench/wiki/The-keyboard#m-profiles)).
+
+The tab's Custom assignments row says whether the keyboard's custom
+assignments are on, with the shortcut that turns them the other way, FN+A.
+Each turn brings a
+notice (see [Custom assignments](https://github.com/gearbench/gearbench/wiki/Battery-and-DPI-notices#custom-assignments) under "Battery and
+DPI notices"). Turned on, they stay on through a power-off.
+Its FN keys light only while its custom
+assignments are on, as a G915 X LIGHTSPEED's do: if holding FN lights
+nothing, press FN+A. The Game Mode row says
+whether Game Mode is on, once its Game Mode switch has been moved after
+Gearbench last set the keyboard up; until then it reads "Not known until
+the keyboard's Game Mode switch is moved". With Game Mode on, the keyboard's Super
+and Menu keys do nothing.
+
+While Gearbench runs, the keyboard is in its host mode, as a G515 is, and
+Gearbench puts it back in its onboard mode when it stops (see [The G915 X,
+G316 X and G512 X models](#the-g915-x-g316-x-and-g512-x-models)). Each of its
+FN shortcuts types or does what its keycap prints, and its volume roller
+changes the system volume; that was tested with Gearbench not running.
+While Gearbench runs, FN+Z and
+FN+X step the brightness, and Gearbench keeps the level they set. FN+S, FN+D
+and FN+F pick an onboard profile and leave Gearbench's lighting in place.
+FN+C, the keyboard's animation key, starts the keyboard's own animation in
+place of Gearbench's lighting. Under a static color or painted keys,
+Gearbench then sends its lighting again, so the board goes back to it
+within a moment. While one of Gearbench's animations runs, Gearbench
+cannot tell the keyboard's animation from its own and sends nothing, and
+what the board shows then has not been tested. The keyboard was read
+doing this under a static color on its cable; Gearbench's answer has not
+been tested on one yet.
+
+Its group has a Battery row with the charge the keyboard reports. Through
+its receiver it works on a node of its own, with the G915's low-battery
+notices. With its udev rule installed, any program you run can read what you
+type on it through that node; Gearbench drops those reports unread. [The
+udev rules](https://github.com/gearbench/gearbench/wiki/The-udev-rules) says how to limit that grant to one group's
+accounts on a machine several people use. The keyboard keeps its brightness
+when switched off, as a G515 does, so Gearbench sends it a level only when
+the level changes (see
+[Brightness](https://github.com/gearbench/gearbench/wiki/The-keyboard#brightness)). It writes nothing else to its onboard memory,
+does not set its report rate and does not drive it over Bluetooth. Not yet
+tested on one: its idle dimming and its low-battery notices under Gearbench,
+and a switch to Bluetooth and back.
+
 ## The G915 X, G316 X and G512 X models
 
 The G515's newer relatives work too: the G915 X, the G915 X LIGHTSPEED and
@@ -172,8 +238,8 @@ F12 bind, is grayed out with "Bindings wait for a test on this model" on its
 row. `gearbench-ctl bind` saves a binding and says so; meanwhile the keys
 send what the keyboard sends for them in its host mode, described below.
 
-While Gearbench runs, it puts each of these keyboards and each G515 in the
-keyboard's own host mode, as G HUB does. It puts the keyboard back in its
+While Gearbench runs, it puts each of these keyboards, each G515 and the PRO
+X 60 LIGHTSPEED in the keyboard's own host mode, as G HUB does. It puts the keyboard back in its
 onboard mode when it stops, except at a shutdown or reboot, which leaves it
 in host mode with its lights off. The keyboard starts in its onboard mode
 each time it is switched on, and a keyboard with no battery each time it is

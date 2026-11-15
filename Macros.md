@@ -1,4 +1,4 @@
-![The Macros tab: a macro of keys, a click and a line of text](https://github.com/gearbench/gearbench/raw/v1.3.1/docs/images/macros.png)
+![The Macros tab: a macro of keys, a click and a line of text](https://github.com/gearbench/gearbench/raw/v1.3.2/docs/images/macros.png)
 
 A G key or a mouse button bound to `macro:NAME` runs a macro: a list of
 steps, kept as one JSON file per macro in `~/.config/gearbench/macros/`.

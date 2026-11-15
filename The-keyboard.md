@@ -1,4 +1,4 @@
-![The Keyboard tab: a G915 painted key by key](https://github.com/gearbench/gearbench/raw/v1.3.1/docs/images/keyboard.png)
+![The Keyboard tab: a G915 painted key by key](https://github.com/gearbench/gearbench/raw/v1.3.2/docs/images/keyboard.png)
 
 This section and the ones under it cover the G915 and the Keyboard tab's
 controls for every model. Each other model's section under "Keyboard models"
@@ -36,8 +36,8 @@ Active row switches the M profile and the Name row renames the one shown.
 `gearbench-ctl m-profile 2` does what M2 does (`profile 2`, its name in
 Gearbench 1.1.0, too).
 
-A keyboard with no M keys, such as the G515, the PRO X TKL, the G213 or the
-G915 X LIGHTSPEED, has the same three M profiles. Switch them from its M
+A keyboard with no M keys, such as the G515, the PRO X TKL, the PRO X 60, the
+G213 or the G915 X LIGHTSPEED, has the same three M profiles. Switch them from its M
 profile group or, while the keyboard is attached, from the tray icon's menu,
 whose M profile submenu lists them with the active one marked. The daemon
 saves the active M profile, and a game profile loaded by hand, as they
@@ -225,9 +225,10 @@ macros work on the mouse's G4 to G9.
   G-Shift and each MR LED that shows it, whatever key or button holds it. A
   G key or MR still held through it does nothing until you release it and
   press it again.
-- The Game Mode button is the keyboard's own Game Mode, which Gearbench
-  does not touch. Game Mode turns off the Super key: if Super does nothing,
-  the Activities overview included, press the Game Mode button again.
+- The Game Mode button, a switch on a PRO X 60 LIGHTSPEED, is the
+  keyboard's own Game Mode, which Gearbench does not touch. Game Mode turns
+  off the Super key: if Super does nothing, the Activities overview
+  included, press the Game Mode button again, or move the switch back.
 - With the daemon stopped, the keyboard runs its onboard profiles. A G915's
   G1 to G5 then type F1 to F5 on M1, 1 to 5 on M2 and 6 to 0 on M3. A G915
   TKL's or PRO X TKL's F1 to F12 type F1 to F12. At a shutdown or reboot the
@@ -377,9 +378,10 @@ The Brightness row, or `gearbench-ctl brightness`, sets the backlight,
 rounded down to a level the keyboard keeps: on the G915, 0, 12, 25, 50 or
 100%. The keyboard's own brightness key works too, and the daemon saves the
 level it sets. On a G515 that is FN+F8, which steps through 100, 50, 25, 13
-and 0%.
+and 0%. On a PRO X 60 LIGHTSPEED, FN+Z steps it down and FN+X up.
 
-A G515 TKL and a G915 X LIGHTSPEED keep their brightness when switched off,
+A G515 TKL, a PRO X 60 LIGHTSPEED and a G915 X LIGHTSPEED keep their
+brightness when switched off,
 and the G515 LIGHTSPEED TKL is taken to do the same. So Gearbench sends one
 of them a level only when the level changes. The 13% that a G515's FN+F8 or
 a G915 X LIGHTSPEED's Brightness button sets stays 13%; the Brightness row
@@ -396,8 +398,8 @@ between, unless Gearbench restarts before it connects again: then it can
 keep the level of the keyboard it followed as its own. Gearbench also reads
 and keeps the level of each of the G515's other newer relatives, the G915
 X, the G915 X LIGHTSPEED TKL and the G316 X and G512 X models, when it
-connects. Whether they keep their brightness when switched off is not
-known. A PRO X TKL LIGHTSPEED has the G515's brightness feature: Gearbench
+connects. Whether they keep their brightness when
+switched off is not known. A PRO X TKL LIGHTSPEED has the G515's brightness feature: Gearbench
 writes its level each time it lights the board and does not read it back,
 and whether it keeps the level when switched off is not known.
 
@@ -428,11 +430,22 @@ the backtick and 1 to 3, F3 to F12 and, on the 75, Print Screen, Page Up
 and Page Down. It has been tested on a G915 X LIGHTSPEED, and on none of the
 others yet.
 
-A G915 X LIGHTSPEED's FN keys do not light while its custom assignments
-are off, since it tells Gearbench that FN is held only while they are on;
-each of these keyboards, the G515s included, is taken to do the same. When
-FN+F1 turns the custom assignments off, the FN keys go back to the
-profile's colors at once.
+A PRO X 60 LIGHTSPEED lights the keys whose caps print an FN function, and
+FN itself: Esc, 1 to 0, - and =, and Backspace; U, I, O, P, [ and ]; S, D, F,
+J, K, L, ; and '; and Z, X, C, V, N, M, comma, period and slash. A stays as
+it is: FN with A is the shortcut for its custom assignments. This has been
+tested on one, on its cable and through its receiver.
+
+The FN keys of a G915 X LIGHTSPEED and of a PRO X 60 LIGHTSPEED do not light
+while the keyboard's custom assignments are off, since it tells Gearbench
+that FN is held only while they are on; the others here, the G515s included,
+are taken to do the same. When the keyboard's shortcut, FN+F1, or FN+A on a
+PRO X 60 LIGHTSPEED, turns the custom assignments off, the FN keys go back
+to the profile's colors at once. If holding FN lights nothing, look at the
+tab's Custom assignments row or `gearbench-ctl status`: each says whether
+they are on and names the shortcut that turns them on. While they are off
+on one of these keyboards, each adds "holding FN lights no keys until they
+are on".
 
 To see FN, Gearbench has each of these keyboards send it Ctrl, Shift, Alt,
 Super and FN as you press them. For what that lets other programs read, see
@@ -454,8 +467,8 @@ keyboards dim together (see [Idle, lock and suspend](https://github.com/gearbenc
 with more than one keyboard plugged in and switched on, it sets up the one
 picked to lead first, if it is among them, then the others in this order:
 the G915, the wired G515 TKL, the G515 LIGHTSPEED TKL, the G915 TKL, the
-G815, the PRO X TKL LIGHTSPEED, the G515's newer relatives (the G915 X,
-G316 X and G512 X models) and the G213 Prodigy. With none of them picked,
+G815, the PRO X TKL LIGHTSPEED, the PRO X 60 LIGHTSPEED, the G515's newer
+relatives (the G915 X, G316 X and G512 X models) and the G213 Prodigy. With none of them picked,
 the first in that order leads.
 
 A keyboard switched off with its receiver plugged in is set up once it is
@@ -485,7 +498,7 @@ button, grayed out with Switched off under its name; it can be picked once
 it is switched on. One switched off while Gearbench drives it keeps a button
 that can be picked, and its Status row says it is asleep or switched off.
 
-![The top of the Keyboard tab with two keyboards plugged in: the G915 grayed and switched off, the G515 TKL connected](https://github.com/gearbench/gearbench/raw/v1.3.1/docs/images/keyboard-switcher.png)
+![The top of the Keyboard tab with two keyboards plugged in: the G915 grayed and switched off, the G515 TKL connected](https://github.com/gearbench/gearbench/raw/v1.3.2/docs/images/keyboard-switcher.png)
 
 Each M profile and each game profile keeps its lighting for each keyboard
 model, the same on its cable and its receiver. A keyboard with no lighting of its

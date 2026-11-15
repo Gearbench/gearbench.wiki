@@ -12,6 +12,7 @@ has no lighting you can set and no buttons to bind.
 | G915 TKL, G913 TKL | 046d:c343 on its cable; 046d:c545, or 046d:408e on receiver 046d:c545 where the kernel gives the keyboard a node of its own (see [The udev rules](https://github.com/gearbench/gearbench/wiki/The-udev-rules)) | from its firmware, the key layout Logitech's G HUB draws for it and published listings of its features |
 | G815, G813 | 046d:c33f on its cable | from published listings and logs of its features and its quick-start guide |
 | PRO X TKL LIGHTSPEED | 046d:c352 on its cable, 046d:40b0 on receiver 046d:c547 | from a published listing of its features, the key layout G HUB draws for it and its setup guide |
+| PRO X 60 LIGHTSPEED | 046d:c351 on its cable, 046d:40af on receiver 046d:c547 | from two device reports of one (2026-11-14), the key layout G HUB draws for it and its setup guide, then tested on that one the same day |
 | G915 X | 046d:c359 on its cable | from a published listing of its features, its setup guide and the key layout G HUB draws for it |
 | G915 X LIGHTSPEED | 046d:c356 on its cable, 046d:40b5 on receiver 046d:c547 | from published listings of its features and the key layout G HUB draws for it, then tested on one on 2026-10-23 |
 | G915 X LIGHTSPEED TKL | 046d:c357 on its cable, 046d:40b6 on its receiver, taken to be a 046d:c547 | from the G915 X LIGHTSPEED's features, which G HUB's description of it matches, and the key layout G HUB draws for it |
@@ -49,8 +50,9 @@ has no lighting you can set and no buttons to bind.
 | G325 LIGHTSPEED | 046d:0b21, its receiver | from published logs of its features and messages and G HUB's description of it |
 
 These have been tested on the hardware: the G915, the G502 X PLUS and the
-G305, which Gearbench was built on; the wired G515 TKL; and the G915 X
-LIGHTSPEED, on its cable and through its receiver. Five others have been
+G305, which Gearbench was built on; the wired G515 TKL; and the PRO X 60
+LIGHTSPEED and the G915 X LIGHTSPEED, each on its cable and through its
+receiver. Five others have been
 tested in part:
 
 - The G502 HERO: its DPI, its lighting, the report rate and onboard
@@ -121,9 +123,9 @@ journal ask for a device report from it (see [Reporting a device](https://github
 Each model's own section says what it does and lacks:
 
 - the G915: see [The keyboard](https://github.com/gearbench/gearbench/wiki/The-keyboard)
-- the thirteen other keyboards, under "Keyboard models": see [The G515 TKL
+- the fourteen other keyboards, under "Keyboard models": see [The G515 TKL
   and G515 LIGHTSPEED TKL](https://github.com/gearbench/gearbench/wiki/Keyboard-models#the-g515-tkl-and-g515-lightspeed-tkl), [The G915 TKL](https://github.com/gearbench/gearbench/wiki/Keyboard-models#the-g915-tkl), [The G815](https://github.com/gearbench/gearbench/wiki/Keyboard-models#the-g815), [The PRO X TKL
-  LIGHTSPEED](https://github.com/gearbench/gearbench/wiki/Keyboard-models#the-pro-x-tkl-lightspeed), [The G915 X, G316 X and G512 X models](https://github.com/gearbench/gearbench/wiki/Keyboard-models#the-g915-x-g316-x-and-g512-x-models) and [The G213 Prodigy](https://github.com/gearbench/gearbench/wiki/Keyboard-models#the-g213-prodigy)
+  LIGHTSPEED](https://github.com/gearbench/gearbench/wiki/Keyboard-models#the-pro-x-tkl-lightspeed), [The PRO X 60 LIGHTSPEED](https://github.com/gearbench/gearbench/wiki/Keyboard-models#the-pro-x-60-lightspeed), [The G915 X, G316 X and G512 X models](https://github.com/gearbench/gearbench/wiki/Keyboard-models#the-g915-x-g316-x-and-g512-x-models) and [The G213 Prodigy](https://github.com/gearbench/gearbench/wiki/Keyboard-models#the-g213-prodigy)
 - the G502 X PLUS and the G305: see [The mouse](https://github.com/gearbench/gearbench/wiki/The-mouse)
 - each other mouse, under "Mouse models": see [The G502 HERO](https://github.com/gearbench/gearbench/wiki/Mouse-models#the-g502-hero), [The G502 X
   LIGHTSPEED](https://github.com/gearbench/gearbench/wiki/Mouse-models#the-g502-x-lightspeed), [The PRO X SUPERLIGHT](https://github.com/gearbench/gearbench/wiki/Mouse-models#the-pro-x-superlight), [The G502 X](https://github.com/gearbench/gearbench/wiki/Mouse-models#the-g502-x), [The G502 X PLUS

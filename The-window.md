@@ -1,4 +1,4 @@
-![The window on its Keyboard tab: its four tabs, the main menu's button at the top right, and a G915 painted key by key](https://github.com/gearbench/gearbench/raw/v1.3.1/docs/images/hero.png)
+![The window on its Keyboard tab: its four tabs, the main menu's button at the top right, and a G915 painted key by key](https://github.com/gearbench/gearbench/raw/v1.3.2/docs/images/hero.png)
 
 Open the window with `gearbench-ctl gui`, from Gearbench among your
 applications, or with Open Gearbench in the tray icon's menu. It has four
@@ -105,7 +105,7 @@ report button opens the form in your browser, and `gearbench-ctl report`,
 run in a terminal, prints what to paste into it (see
 [Reporting a device](https://github.com/gearbench/gearbench/wiki/Reporting-a-device)).
 
-![A PRO X SUPERLIGHT's group on the Mouse tab, with the row Not yet tested on this model and its Device report button](https://github.com/gearbench/gearbench/raw/v1.3.1/docs/images/untested-row.png)
+![A PRO X SUPERLIGHT's group on the Mouse tab, with the row Not yet tested on this model and its Device report button](https://github.com/gearbench/gearbench/raw/v1.3.2/docs/images/untested-row.png)
 
 The Battery row gives the percentage, with the state after a comma when the
 device is not on battery, in the tray menu's words: "64%", "64%, charging",

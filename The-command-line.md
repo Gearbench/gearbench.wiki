@@ -55,7 +55,11 @@ gearbench-ctl battery-notices 10/5 --mouse G305   a device's low-battery notices
 `gearbench-ctl daemon` refuses to start as root: run it as yourself, not
 with `sudo`. It refuses while another daemon runs too, the service's
 included, and names the lock it found. Stop the service first
-(`systemctl --user stop gearbench`).
+(`systemctl --user stop gearbench`). As root with no account behind it, as
+after `su`, `headset-spatial`, `headset-outputs`, `headset-volume`,
+`headset-noise`, `g432-eq` and `gui` refuse to run, since the sound server's
+programs they start could read your account's settings as root: run them as
+yourself.
 
 The keyboard (see [The keyboard](https://github.com/gearbench/gearbench/wiki/The-keyboard) and [Idle, lock and suspend](https://github.com/gearbench/gearbench/wiki/Idle,-lock-and-suspend)):
 

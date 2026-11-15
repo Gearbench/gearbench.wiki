@@ -6,7 +6,7 @@ KDE Plasma's panel has one. Stock GNOME has none: there the icon does not
 show, and nothing else changes. `gearbench-ctl status` says which on its
 `tray icon` line.
 
-![A drawing of the tray icon's four looks on a dark top bar: Gearbench's own icon with nothing wrong, a low battery, the warning sign for a device that does not answer, and the error sign for any other problem](https://github.com/gearbench/gearbench/raw/v1.3.1/docs/images/tray-icon.png)
+![A drawing of the tray icon's four looks on a dark top bar: Gearbench's own icon with nothing wrong, a low battery, the warning sign for a device that does not answer, and the error sign for any other problem](https://github.com/gearbench/gearbench/raw/v1.3.2/docs/images/tray-icon.png)
 
 The icon is Gearbench's own, a headset around a small screen. It turns into:
 
@@ -25,7 +25,7 @@ Where the tray shows tooltips, pointing at the icon gives the problems and
 the batteries, a line each. Ubuntu's tray shows no tooltips; the menu has
 both.
 
-![A drawing of Gearbench's tray menu under its icon: two battery lines, Open Gearbench, five DPI stages and three switches](https://github.com/gearbench/gearbench/raw/v1.3.1/docs/images/tray-menu.png)
+![A drawing of Gearbench's tray menu under its icon: two battery lines, Open Gearbench, five DPI stages and three switches](https://github.com/gearbench/gearbench/raw/v1.3.2/docs/images/tray-menu.png)
 
 A click opens the menu:
 

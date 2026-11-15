@@ -28,12 +28,13 @@ types itself on the G915 TKL, G913 TKL and PRO X TKL LIGHTSPEED, and drops
 the rest unread.
 
 - What you type, on the G815, G813 and G213 Prodigy keyboards; through
-  their receivers, on the G515 LIGHTSPEED TKL, PRO X TKL LIGHTSPEED, G915 X
-  LIGHTSPEED and G915 X LIGHTSPEED TKL, and on Linux 7.3 or later the G915
-  TKL and G913 TKL; on the G502 HERO, G502 X, G203 LIGHTSYNC and G102
+  their receivers, on the G515 LIGHTSPEED TKL, PRO X TKL LIGHTSPEED, PRO X 60
+  LIGHTSPEED, G915 X LIGHTSPEED and G915 X LIGHTSPEED TKL, and on Linux 7.3
+  or later the G915 TKL and G913 TKL; on the G502 HERO, G502 X, G203 LIGHTSYNC and G102
   LIGHTSYNC mice; and on each mouse through its receiver.
-- The modifier keys you press, on the G515 TKL, the G515 LIGHTSPEED TKL on
-  its cable and the G915 X, G316 X and G512 X models: each press and release
+- The modifier keys you press, on the G515 TKL, the G515 LIGHTSPEED TKL and
+  the PRO X 60 LIGHTSPEED on their cables and the G915 X, G316 X and G512 X
+  models: each press and release
   of Ctrl, Shift, Alt and Super, and of FN while its
   [custom assignments](https://github.com/gearbench/gearbench/wiki/Battery-and-DPI-notices#custom-assignments) are on, once a
   program asks the keyboard for them. Gearbench asks each time it sets the

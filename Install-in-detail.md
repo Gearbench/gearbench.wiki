@@ -33,7 +33,7 @@ and on Fedora 44. On Arch Linux the suite is not run: there, the install from
 a git checkout and the package's install are checked in a clean container at
 each change.
 
-On 2026-10-28, and again for this release on 2026-11-11, it was tested on
+On 2026-10-28, and again on 2026-11-11, it was tested on
 three more systems, each a virtual machine with a G305 mouse on its receiver
 and a G432 headset passed through to it.
 No keyboard was. On each, the package installed from its file and the
@@ -41,6 +41,13 @@ install from a git checkout both started the daemon, which found the two
 devices. The window showed them, a press of the G305's DPI button stepped
 its DPI, Gearbench Game played on the G432 under Outputs, and Spatial sound
 linked to the G432.
+
+For this release, on 2026-11-15, the same checks ran with nobody at the
+devices. On each of the three the package installed from its file and the
+install from a git checkout both started the daemon, which found the G432,
+and on Fedora the G305, asleep on the other two. The window showed what the
+daemon found, and Gearbench Game played to the G432 under Outputs. No button was pressed
+and nobody listened.
 
 | System | Desktop | Kernel | PipeWire | WirePlumber | Python |
 | --- | --- | --- | --- | --- | --- |

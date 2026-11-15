@@ -68,7 +68,7 @@ refused for an attached device the desktop warns of. The settings are kept in
 
 ## DPI changes
 
-![A drawing of a DPI notice from Gearbench: G502 X PLUS: 3200 DPI](https://github.com/gearbench/gearbench/raw/v1.3.1/docs/images/dpi-notice.png)
+![A drawing of a DPI notice from Gearbench: G502 X PLUS: 3200 DPI](https://github.com/gearbench/gearbench/raw/v1.3.2/docs/images/dpi-notice.png)
 
 A notice gives the mouse and its new DPI when a button bound to `dpi-up`,
 `dpi-down` or `dpi-cycle` steps the DPI (G8 and G7 on the G502 X PLUS unless
@@ -88,8 +88,8 @@ or on, a notice names the keyboard and says which: "G915 X LIGHTSPEED:
 custom assignments off". The line under it says what the keys Gearbench set
 to report to it do until the shortcut turns them back. For that keyboard it
 reads "Its G keys send F13 to F21 until FN+F1 turns them on". Where turning
-them changes no key, as on a model whose keys do not bind yet, the line
-names the shortcut alone. A
+them changes no key, as on a model whose keys do not bind yet or one with no
+key that binds, the line names the shortcut alone. A
 second press within 1.5 s changes the notice in place, and Gearbench takes
 it down 5 s after the last, as with a DPI notice. Starting Gearbench or
 connecting a keyboard posts none. The notice has no switch of its own.

@@ -73,7 +73,8 @@ on standard error, below it. For each device, the block lists:
 
 It also gives what PipeWire, the sound server, says of each Logitech or
 Astro sound card: its profiles, the one in use and its output's volume, read
-with `pw-dump` where that is installed. `--json` adds the factory profiles in
+with `pw-dump` where that is installed, and not as root with no account
+behind it, as after `su`. `--json` adds the factory profiles in
 the onboard memory, the read-only copies every unit of a model carries, and
 each question and answer in hexadecimal.
 
@@ -94,6 +95,6 @@ place of `hidrawN`.
 
 The exit status is 0 when the report was printed, whatever it could not read.
 It is 1 when no Logitech device is on USB and no Logitech or Astro sound card
-was read from PipeWire (the error gives the cause when `pw-dump` is missing
-or fails). It is also 1 when the report stopped before a question that is
+was read from PipeWire (the error gives the cause when `pw-dump` is missing,
+fails or was not run). It is also 1 when the report stopped before a question that is
 not on its list, with that question unsent: a fault in Gearbench to report.

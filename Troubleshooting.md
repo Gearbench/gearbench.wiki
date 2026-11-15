@@ -6,7 +6,7 @@ Find what you see, then the section that fixes it:
 | A tab says Keyboard not available, Mouse not available or Headset not available | see [The device tabs](https://github.com/gearbench/gearbench/wiki/The-window#the-device-tabs) |
 | A banner says the daemon is not running or did not answer, or names another program that drives these devices | see [Banners and messages](https://github.com/gearbench/gearbench/wiki/The-window#banners-and-messages) |
 | A banner says the Gearbench focus extension is not running, or a game profile does not load while its game has focus | see [Following the game in front](https://github.com/gearbench/gearbench/wiki/Game-profiles#following-the-game-in-front) and [Hold-offs and Keep loaded](https://github.com/gearbench/gearbench/wiki/Game-profiles#hold-offs-and-keep-loaded) |
-| Super does nothing, the Activities overview included | see [How the keys behave](https://github.com/gearbench/gearbench/wiki/The-keyboard#how-the-keys-behave) (the Game Mode button) |
+| Super does nothing, the Activities overview included | see [How the keys behave](https://github.com/gearbench/gearbench/wiki/The-keyboard#how-the-keys-behave) (the Game Mode button or switch) |
 | The keyboard's lights dimmed or went off | see [Idle, lock and suspend](https://github.com/gearbench/gearbench/wiki/Idle,-lock-and-suspend) |
 | G4 to G9 do nothing | see [Host mode](https://github.com/gearbench/gearbench/wiki/The-mouse#host-mode) and [The buttons, G4 to G9](https://github.com/gearbench/gearbench/wiki/The-mouse#the-buttons-g4-to-g9) |
 | The G502 X PLUS's wheel scrolls about an eighth as far per notch | see [Asleep or switched off](https://github.com/gearbench/gearbench/wiki/The-mouse#asleep-or-switched-off) |
@@ -44,7 +44,7 @@ Report a problem at https://github.com/gearbench/gearbench/issues, with the
 Debugging Information page's text. The project takes issues, not pull
 requests. For a device Gearbench does not drive yet, or one that misbehaves,
 send a device report (see [Reporting a device](https://github.com/gearbench/gearbench/wiki/Reporting-a-device)). Report a security problem
-privately instead, as [SECURITY.md](https://github.com/gearbench/gearbench/blob/v1.3.1/SECURITY.md) says.
+privately instead, as [SECURITY.md](https://github.com/gearbench/gearbench/blob/v1.3.2/SECURITY.md) says.
 
 ## No virtual keyboard
 

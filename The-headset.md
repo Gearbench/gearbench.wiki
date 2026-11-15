@@ -1,4 +1,4 @@
-![The Headset tab on the Astro A50 Gen 4: its status group, Microphone and Equalizer](https://github.com/gearbench/gearbench/raw/v1.3.1/docs/images/headset.png)
+![The Headset tab on the Astro A50 Gen 4: its status group, Microphone and Equalizer](https://github.com/gearbench/gearbench/raw/v1.3.2/docs/images/headset.png)
 
 The Headset tab has a page for each of three families of headset, the A50
 Gen 4's, the G432's and the A50 X's, and Gearbench drives one headset of each

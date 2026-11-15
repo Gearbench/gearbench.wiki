@@ -18,8 +18,9 @@ yet.
 ## Keyboards
 
 Gearbench writes nothing to the onboard memory of the G915 TKL or the G815.
-The PRO X TKL LIGHTSPEED may store the brightness Gearbench sets, as a G515
-does; nothing else is written to its onboard memory.
+The PRO X 60 LIGHTSPEED keeps the brightness Gearbench sets through a
+power-off, as a G515 does, and the PRO X TKL LIGHTSPEED may; nothing else is
+written to their onboard memory.
 
 | Device | Tested on the hardware | What Gearbench drives |
 | --- | --- | --- |
@@ -29,6 +30,7 @@ does; nothing else is written to its onboard memory.
 | G915 TKL and G913 TKL (cable or receiver) | No | F1 to F12 as G keys, M1 to M3, MR, per-key lighting, animations, brightness, battery |
 | G815 and G813 (cable) | No | G1 to G5, M1 to M3, MR, per-key lighting, animations, brightness |
 | PRO X TKL LIGHTSPEED (cable or receiver) | No | F1 to F12 as G keys, per-key lighting, animations, brightness, battery |
+| PRO X 60 LIGHTSPEED (cable or receiver) | Yes | per-key lighting, animations, brightness, FN keys lit while FN is held, battery, Game Mode's state; none of its keys binds; its lighting sent again after the keyboard's own animation key is not tested on it yet |
 | G915 X (cable) | No | per-key lighting, animations, brightness, FN keys lit while FN is held, Game Mode's state; G1 to G9 bind after they are tested on the model |
 | G915 X LIGHTSPEED (cable or receiver) | Yes | G1 to G9, per-key lighting, animations, brightness, FN keys lit while FN is held, battery, Game Mode's state; wave's six directions are not tested on it yet |
 | G915 X LIGHTSPEED TKL (cable or receiver) | No | per-key lighting, animations, brightness, FN keys lit while FN is held, battery, Game Mode's state; F1 to F12 bind after they are tested on the model |
