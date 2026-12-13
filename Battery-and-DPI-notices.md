@@ -68,7 +68,7 @@ refused for an attached device the desktop warns of. The settings are kept in
 
 ## DPI changes
 
-![A drawing of a DPI notice from Gearbench: G502 X PLUS: 3200 DPI](https://github.com/gearbench/gearbench/raw/v1.3.2/docs/images/dpi-notice.png)
+![A drawing of a DPI notice from Gearbench: G502 X PLUS: 3200 DPI](https://github.com/gearbench/gearbench/raw/v1.3.3/docs/images/dpi-notice.png)
 
 A notice gives the mouse and its new DPI when a button bound to `dpi-up`,
 `dpi-down` or `dpi-cycle` steps the DPI (G8 and G7 on the G502 X PLUS unless

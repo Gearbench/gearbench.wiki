@@ -218,11 +218,16 @@ G915 X and G915 X LIGHTSPEED; for F1 to F12, G915XTKL-F1 to G915XTKL-F12,
 G316X-F1 to G316X-F12 on both G316 X models, G512X75-F1 to G512X75-F12 and
 G512X98-F1 to G512X98-F12. The setting that makes a key report to Gearbench
 has been tested on the G915 X LIGHTSPEED alone, and its G1 to G9 take their
-bindings. Gearbench sets all nine to report to it, bound or not, so while they are set, a G key left unbound does nothing. Without Gearbench, G1, G2, G8 and
-G9 send F13, F14, F20 and F21. G3 to G7 were read sending F15 to F19 only in
-the keyboard's host mode, described below. GNOME takes F13 for Settings
-(G1), F20 for mic mute (G8) and F21 for the touchpad (G9). To have G1 open
-Settings again, bind it to F13.
+bindings. A G915 X's G1 to G9 take theirs too, not yet tested on that
+model: a device report of one (2026-12-01) lists the features the setting
+needs and has its G keys where the G915 X LIGHTSPEED's are. On both,
+Gearbench sets all nine to report to it, bound or not, so while they are
+set, a G key left unbound does nothing. Without Gearbench, a G915 X
+LIGHTSPEED's G1, G2, G8 and G9 send F13, F14, F20 and F21. G3 to G7 were
+read sending F15 to F19 only in the keyboard's host mode, described below.
+GNOME takes F13 for Settings (G1), F20 for mic mute (G8) and F21 for the
+touchpad (G9). To have G1 open Settings again, bind it to F13. What a G915
+X's G keys send without Gearbench has not been read.
 Gearbench sets the G keys back when it stops and while another account or a
 text console has the screen, and sets none of them while it has no virtual
 keyboard (see [No virtual keyboard](https://github.com/gearbench/gearbench/wiki/Troubleshooting#no-virtual-keyboard)). The G keys then send
@@ -230,12 +235,11 @@ what they send without Gearbench, as given above. A crash or a kill stops
 Gearbench without setting the G
 keys back and leaves them doing nothing until it starts again or the keyboard
 loses power, its cable out and the keyboard switched off. When FN+F1 turns
-the keyboard's custom assignments off, G1 to G9 send F13 to F21 too, bound
-or not, until FN+F1 turns them back on. Each turn brings a notice (see
+a G915 X LIGHTSPEED's custom assignments off, G1 to G9 send F13 to F21 too,
+bound or not, until FN+F1 turns them back on. Each turn brings a notice (see
 [Custom assignments](https://github.com/gearbench/gearbench/wiki/Battery-and-DPI-notices#custom-assignments) under "Battery and DPI notices").
-On the others, the tab's Bind G keys, or Bind F keys on a model whose F1 to
-F12 bind, is grayed out with "Bindings wait for a test on this model" on its
-row. `gearbench-ctl bind` saves a binding and says so; meanwhile the keys
+On the others, whose F1 to F12 bind, the tab's Bind F keys is grayed out
+with "Bindings wait for a test on this model" on its row. `gearbench-ctl bind` saves a binding and says so; meanwhile the keys
 send what the keyboard sends for them in its host mode, described below.
 
 While Gearbench runs, it puts each of these keyboards, each G515 and the PRO

@@ -13,7 +13,7 @@ has no lighting you can set and no buttons to bind.
 | G815, G813 | 046d:c33f on its cable | from published listings and logs of its features and its quick-start guide |
 | PRO X TKL LIGHTSPEED | 046d:c352 on its cable, 046d:40b0 on receiver 046d:c547 | from a published listing of its features, the key layout G HUB draws for it and its setup guide |
 | PRO X 60 LIGHTSPEED | 046d:c351 on its cable, 046d:40af on receiver 046d:c547 | from two device reports of one (2026-11-14), the key layout G HUB draws for it and its setup guide, then tested on that one the same day |
-| G915 X | 046d:c359 on its cable | from a published listing of its features, its setup guide and the key layout G HUB draws for it |
+| G915 X | 046d:c359 on its cable | from a published listing of its features, its setup guide and the key layout G HUB draws for it; its G keys from a device report of one (2026-12-01) |
 | G915 X LIGHTSPEED | 046d:c356 on its cable, 046d:40b5 on receiver 046d:c547 | from published listings of its features and the key layout G HUB draws for it, then tested on one on 2026-10-23 |
 | G915 X LIGHTSPEED TKL | 046d:c357 on its cable, 046d:40b6 on its receiver, taken to be a 046d:c547 | from the G915 X LIGHTSPEED's features, which G HUB's description of it matches, and the key layout G HUB draws for it |
 | G316 X, G316 X 98 | 046d:c361 and 046d:c36b on its cable | from its firmware and the key layout G HUB draws for it, which is the 98% board for both |

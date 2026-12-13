@@ -145,7 +145,7 @@ time a profile loads or unloads for it.
 
 ## The Game profiles dialog
 
-![The Game profiles dialog with the Arc Raiders profile open: its name, the program PioneerGame.exe, Add a running program, Add by name, Mouse color and Delete profile](https://github.com/gearbench/gearbench/raw/v1.3.2/docs/images/game-profiles.png)
+![The Game profiles dialog with the Arc Raiders profile open: its name, the program PioneerGame.exe, Add a running program, Add by name, Mouse color and Delete profile](https://github.com/gearbench/gearbench/raw/v1.3.3/docs/images/game-profiles.png)
 
 Game profiles in the main menu, or Manage… beside the Game profile heading,
 lists every game profile. The filter at the top shows the profiles whose

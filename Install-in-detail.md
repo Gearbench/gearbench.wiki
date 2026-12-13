@@ -42,12 +42,15 @@ devices. The window showed them, a press of the G305's DPI button stepped
 its DPI, Gearbench Game played on the G432 under Outputs, and Spatial sound
 linked to the G432.
 
-For this release, on 2026-11-15, the same checks ran with nobody at the
+For release 1.3.2, on 2026-11-15, the same checks ran with nobody at the
 devices. On each of the three the package installed from its file and the
 install from a git checkout both started the daemon, which found the G432,
 and on Fedora the G305, asleep on the other two. The window showed what the
 daemon found, and Gearbench Game played to the G432 under Outputs. No button was pressed
 and nobody listened.
+
+Release 1.3.3, which changes one keyboard's bindings, was not run on
+them.
 
 | System | Desktop | Kernel | PipeWire | WirePlumber | Python |
 | --- | --- | --- | --- | --- | --- |

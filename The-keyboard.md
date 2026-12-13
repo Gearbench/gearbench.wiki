@@ -1,4 +1,4 @@
-![The Keyboard tab: a G915 painted key by key](https://github.com/gearbench/gearbench/raw/v1.3.2/docs/images/keyboard.png)
+![The Keyboard tab: a G915 painted key by key](https://github.com/gearbench/gearbench/raw/v1.3.3/docs/images/keyboard.png)
 
 This section and the ones under it cover the G915 and the Keyboard tab's
 controls for every model. Each other model's section under "Keyboard models"
@@ -64,12 +64,12 @@ On other keyboards:
   keys.
 - A G515's F1 to F12 bind the same way once their hardware test passes (see
   [The G515 TKL and G515 LIGHTSPEED TKL](https://github.com/gearbench/gearbench/wiki/Keyboard-models#the-g515-tkl-and-g515-lightspeed-tkl)), with no MR key.
-- A G915 X LIGHTSPEED's G1 to G9 bind now, as G915X-G1 to G915X-G9, with no
-  MR key: one of its own G keys, a mouse button or a headset's G key bound to
+- A G915 X's and a G915 X LIGHTSPEED's G1 to G9 bind now, as G915X-G1 to
+  G915X-G9, with no MR key: one of its own G keys, a mouse button or a headset's G key bound to
   `g-shift` (below) shifts them. While Gearbench has set them to report, one left unbound does nothing.
-- The keys of the G515's other newer relatives, the G915 X, G915 X
-  LIGHTSPEED TKL, G316 X, G316 X 98, G512 X 75 and G512 X 98, wait for their
-  own hardware test.
+- The keys of the G515's other newer relatives, the G915 X LIGHTSPEED TKL,
+  G316 X, G316 X 98, G512 X 75 and G512 X 98, wait for their own hardware
+  test.
 
 Click a G key for the Press a key dialog:
 
@@ -498,7 +498,7 @@ button, grayed out with Switched off under its name; it can be picked once
 it is switched on. One switched off while Gearbench drives it keeps a button
 that can be picked, and its Status row says it is asleep or switched off.
 
-![The top of the Keyboard tab with two keyboards plugged in: the G915 grayed and switched off, the G515 TKL connected](https://github.com/gearbench/gearbench/raw/v1.3.2/docs/images/keyboard-switcher.png)
+![The top of the Keyboard tab with two keyboards plugged in: the G915 grayed and switched off, the G515 TKL connected](https://github.com/gearbench/gearbench/raw/v1.3.3/docs/images/keyboard-switcher.png)
 
 Each M profile and each game profile keeps its lighting for each keyboard
 model, the same on its cable and its receiver. A keyboard with no lighting of its

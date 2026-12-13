@@ -225,5 +225,5 @@ Each rule and what it grants:
   needs no restart of the service.
 
 Removing the rules does not take away the access they gave (see [Upgrading
-and removing](https://github.com/gearbench/gearbench/wiki/Upgrading-and-removing)). Report privately, as [SECURITY.md](https://github.com/gearbench/gearbench/blob/v1.3.2/SECURITY.md) says, any
+and removing](https://github.com/gearbench/gearbench/wiki/Upgrading-and-removing)). Report privately, as [SECURITY.md](https://github.com/gearbench/gearbench/blob/v1.3.3/SECURITY.md) says, any
 way around what these rules grant.
